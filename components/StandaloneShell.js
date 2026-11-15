@@ -390,7 +390,7 @@ export default function StandaloneShell() {
 
   return (
     <div
-      className="studio-ambient relative flex h-screen flex-col overflow-hidden bg-[var(--bg-app)] text-white"
+      className="studio-ambient relative flex h-screen flex-col  bg-[var(--bg-app)] text-white"
       onDragOver={handleDragOver}
       onDragEnter={handleDragEnter}
       onDragLeave={handleDragLeave}
@@ -649,7 +649,7 @@ export default function StandaloneShell() {
 
       <StudioTabMoodStrip aesthetic={STUDIO_AESTHETICS[activeTab]} />
 
-      <div className="relative z-10 min-h-0 flex-1 overflow-hidden">
+      <div className="relative z-10 min-h-0 flex-1 ">
         {activeTab === 'image' && (
           <ImageStudio
             apiKey={studioKey}
