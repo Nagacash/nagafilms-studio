@@ -1436,6 +1436,7 @@ export default function VideoStudio({
           </div>
         ) : (
           <StudioEmptyState
+            docked
             label="Video studio"
             title="Make a video in three steps"
             subtitle="From a prompt or a reference image to a finished clip."

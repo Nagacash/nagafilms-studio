@@ -349,6 +349,7 @@ export default function LipSyncStudio({
   const firstModel = currentModels[0];
 
   const [selectedModelId, setSelectedModelId] = useState(firstModel?.id ?? "");
+  const lipCost = creditLabel(liveLipModels.find((m) => m.id === selectedModelId));
   const [selectedResolution, setSelectedResolution] = useState(
     firstModel?.inputs?.resolution?.default ?? "480p",
   );
@@ -845,6 +846,7 @@ export default function LipSyncStudio({
           </div>
         ) : (
           <StudioEmptyState
+            docked
             label="Lip sync"
             title="Make a portrait speak"
             subtitle="Animate a portrait or sync lips to your own audio."
@@ -861,30 +863,23 @@ export default function LipSyncStudio({
       <div className="absolute bottom-4 w-full max-w-[95%] lg:static lg:order-1 lg:w-[400px] lg:max-w-none lg:shrink-0 lg:h-full lg:p-3 lg:pr-0 z-40 animate-fade-in-up" style={{ animationDelay: "0.2s" }}>
         <div className="w-full bg-[#0a0a0a]/80 backdrop-blur-3xl rounded-[1.75rem] border border-white/10 p-4 flex flex-col gap-2 shadow-2xl lg:h-full lg:justify-between">
           <StudioSpecStrip label="Lip sync" items={[selectedModelId, selectedResolution]} />
-          {/* Mode toggle row */}
-          <div className="flex items-center gap-2 px-3">
-            <button
-              type="button"
-              onClick={switchToImage}
-              className={`px-3 py-1 rounded-xl text-xs font-bold transition-all border ${
-                inputMode === "image"
-                  ? "border-accent/60 bg-accent/5 text-accent"
-                  : "border-white/[0.03] bg-white/[0.03] text-white/40 hover:border-white/20 hover:text-white"
-              }`}
-            >
-              🖼 Portrait Image
-            </button>
-            <button
-              type="button"
-              onClick={switchToVideo}
-              className={`px-3 py-1 rounded-xl text-[10px] font-bold transition-all border ${
-                inputMode === "video"
-                  ? "border-accent/60 bg-accent/5 text-accent"
-                  : "border-white/[0.03] bg-white/[0.03] text-white/40 hover:border-white/20 hover:text-white"
-              }`}
-            >
-              🎬 Video
-            </button>
+          {/* Mode toggle: segmented control */}
+          <div className="flex items-center gap-1 rounded-2xl bg-white/[0.04] p-1 ring-1 ring-white/[0.07]">
+            {[
+              ["image", "Portrait image", switchToImage],
+              ["video", "Video", switchToVideo],
+            ].map(([mode, label, onSwitch]) => (
+              <button
+                key={mode}
+                type="button"
+                onClick={onSwitch}
+                className={`flex-1 rounded-xl px-3 py-2 text-xs font-medium transition-colors duration-300 ${
+                  inputMode === mode ? "bg-white/10 text-white" : "text-white/45 hover:text-white"
+                }`}
+              >
+                {label}
+              </button>
+            ))}
           </div>
 
           {/* Uploads row */}
@@ -985,7 +980,7 @@ export default function LipSyncStudio({
           </div>
 
           {/* Bottom controls row */}
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 pt-2 border-t border-white/[0.03] relative">
+          <div className="flex flex-col sm:flex-row lg:flex-col items-stretch sm:items-center lg:items-stretch justify-between gap-4 pt-3 border-t border-white/[0.07] relative">
             <div className="flex items-center gap-2 px-1">
               {/* Model selector */}
               <div className="relative">
@@ -1065,7 +1060,7 @@ export default function LipSyncStudio({
               type="button"
               onClick={handleGenerate}
               disabled={isGenerating}
-              className="bg-[#bef264] text-black px-4 py-2 rounded-xl font-medium text-sm hover:bg-[#d9f99d] hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center justify-center gap-2 w-full sm:w-auto shadow-lg shadow-[#bef264]/10 disabled:opacity-50 disabled:cursor-not-allowed"
+              className="group bg-[#bef264] text-black pl-5 pr-1.5 py-1.5 rounded-2xl font-semibold text-sm hover:bg-[#d9f99d] active:scale-[0.98] transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] flex items-center justify-center gap-3 w-full lg:w-full sm:w-auto shadow-[0_10px_30px_-10px_rgba(190,242,100,0.5)] disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {isGenerating ? (
                 <>
@@ -1078,7 +1073,13 @@ export default function LipSyncStudio({
                 `Error: ${generateError}`
               ) : (
                 <>
-                  <span>Sync Lip</span>
+                  <span>Sync lips</span>
+                  {lipCost && (
+                    <span className="rounded-lg bg-black/10 px-2.5 py-1 text-xs font-semibold tabular-nums">{lipCost}</span>
+                  )}
+                  <span className="ml-auto flex h-8 w-8 items-center justify-center rounded-lg bg-black/10 transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:translate-x-0.5 group-hover:-translate-y-px" aria-hidden>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M7 17 17 7M8 7h9v9" /></svg>
+                  </span>
                 </>
               )}
             </button>

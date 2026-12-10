@@ -5,6 +5,8 @@ import { uploadFile, generateMarketingStudioAd } from "../muapi.js";
 import GalleryDeleteButton from "./GalleryDeleteButton.jsx";
 import { AiGeneratedMark, AiFullscreenCaption } from "./AiGeneratedMark.jsx";
 import { removeHistoryEntry, deleteGenerationRecord } from "../galleryHistory.js";
+import StudioEmptyState from "./StudioEmptyState.jsx";
+import { SHOWCASE_CLIPS, SHOWCASE_STILLS } from "../showcase.js";
 
 const SCROLLBAR_STYLE = `
   .custom-scrollbar-thin::-webkit-scrollbar {
@@ -424,34 +426,32 @@ export default function MarketingStudio({ apiKey, droppedFiles, onFilesHandled }
             ))}
           </div>
         ) : (
-          <div className="h-full flex flex-col items-center justify-center animate-fade-in-up transition-all duration-700">
-             <div className="mb-12 relative group">
-                <div className="absolute inset-0 bg-accent/10 blur-[120px] rounded-xl opacity-30 group-hover:opacity-60 transition-opacity duration-1000" />
-                <div className="relative w-24 h-24 md:w-32 md:h-32 bg-white/[0.02] rounded-[2rem] flex items-center justify-center border border-white/[0.05] overflow-hidden backdrop-blur-sm">
-                  <div className="w-16 h-16 bg-accent/5 rounded-2xl flex items-center justify-center border border-accent/10 relative z-10 transition-transform duration-500 group-hover:scale-110 shadow-inner">
-                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#bef264" strokeWidth="1.5">
-                      <rect x="2" y="3" width="20" height="14" rx="2" ry="2" />
-                      <line x1="8" y1="21" x2="16" y2="21" />
-                      <line x1="12" y1="17" x2="12" y2="21" />
-                    </svg>
-                  </div>
-                </div>
-              </div>
-              <h1 className="text-3xl sm:text-5xl md:text-6xl font-extrabold text-white tracking-tight mb-4 text-center px-4">
-                <span className="text-white/40 font-medium uppercase tracking-widest">START CREATING WITH</span>
-                <br />
-                <span className="text-white uppercase tracking-tight">MARKETING STUDIO</span>
-              </h1>
-              <p className="text-white/40 text-sm md:text-base font-medium tracking-wide text-center max-w-lg leading-relaxed px-6">
-                Describe your scene, upload your product, and watch high-converting AI video ads come to life.
-              </p>
-          </div>
+          <StudioEmptyState
+            label="Marketing studio"
+            title="Turn a product into a video ad"
+            subtitle="Describe the scene, add your product shots, and get a short ad you can post."
+            steps={[
+              ["Add your product", "Upload one or more product images as references."],
+              ["Describe the ad", "Setting, mood, motion and the one thing to show off."],
+              ["Generate and post", "Download the clip, or tweak the prompt and run it again."],
+            ]}
+            ideas={[
+              "Gold bracelet rotating on black slate, soft light sweep",
+              "Sneaker splash on wet asphalt, slow motion, neon reflections",
+              "Barbershop opening-day promo, warm light, friendly energy",
+            ]}
+            showcase={[SHOWCASE_CLIPS[2], SHOWCASE_STILLS.find((x) => x.id === "s8"), SHOWCASE_STILLS.find((x) => x.id === "s11"), SHOWCASE_STILLS.find((x) => x.id === "s3")]}
+            onPickIdea={(idea) => {
+              setPrompt(idea);
+              textareaRef.current?.focus();
+            }}
+          />
         )}
       </div>
 
       {/* ── BOTTOM PROMPT BAR ── */}
       <div style={{ animationDelay: "0.2s" }} className="absolute bottom-4 w-full max-w-[95%] lg:max-w-4xl z-40 animate-fade-in-up">
-        <div className="bg-[#0a0a0a]/80 backdrop-blur-3xl rounded-lg border border-white/10 p-4 flex flex-col gap-2 shadow-4xl">
+        <div className="bg-[#0a0a0a]/80 backdrop-blur-3xl rounded-[1.75rem] border border-white/10 p-4 flex flex-col gap-2 shadow-2xl">
           {additionalImages.length > 0 && (
             <div className="flex items-center gap-1.5">
               {additionalImages.map((img, idx) => (

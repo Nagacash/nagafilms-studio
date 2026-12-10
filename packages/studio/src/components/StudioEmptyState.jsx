@@ -7,9 +7,9 @@
  */
 import ShowcaseStrip from "./ShowcaseStrip.jsx";
 
-export default function StudioEmptyState({ label, title, subtitle, steps = [], ideas = [], onPickIdea, showcase = [] }) {
+export default function StudioEmptyState({ label, title, subtitle, steps = [], ideas = [], onPickIdea, showcase = [], docked = false }) {
   return (
-    <div className="flex flex-col items-center justify-center h-full animate-fade-in-up min-h-[50vh] px-4 pb-80 lg:pb-8">
+    <div className={`flex flex-col items-center justify-center min-h-full animate-fade-in-up px-4 py-8 ${docked ? "pb-80 lg:pb-8" : "pb-56"}`}>
       <span className="mb-6 rounded-xl border border-white/10 bg-white/5 px-3 py-1 text-[11px] font-medium text-white/50">
         {label}
       </span>

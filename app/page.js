@@ -5,6 +5,10 @@ import LandingHeroVideo from '@/components/LandingHeroVideo';
 import { NeonMediaOverlays } from '@/components/NeonMediaFrame';
 import LandingShowcaseClip from '@/components/LandingShowcaseClip';
 import { SHOWCASE_CLIPS } from '@/lib/showcase-clips';
+import { SHOWCASE_STILLS } from '../packages/studio/src/showcase.js';
+
+const URBAN_IDS = ['s9', 's10', 's11', 's12', 's13', 's14'];
+const URBAN = URBAN_IDS.map((id) => SHOWCASE_STILLS.find((x) => x.id === id)).filter(Boolean);
 
 export const metadata = {
   title: 'Naga Films Studio — Generative Production Stack',
@@ -97,28 +101,28 @@ export default function Home() {
           <Link
             href="#faq"
             title="Common questions: credits, refunds, how generation works"
-            className="hidden text-[13px] font-semibold text-white/70 hover:text-[#00ff88] sm:inline"
+            className="hidden text-[13px] font-semibold text-white/70 hover:text-[#bef264] sm:inline"
           >
             FAQ
           </Link>
           <Link
             href="/credits"
             title="Buy a one-time credit pack — no subscription"
-            className="hidden text-[13px] font-semibold text-white/70 hover:text-[#00ff88] sm:inline"
+            className="hidden text-[13px] font-semibold text-white/70 hover:text-[#bef264] sm:inline"
           >
             Buy credits
           </Link>
           <Link
             href="/film"
             title="Naga Film — movie stills, TV frames & cinematic references"
-            className="hidden text-[13px] font-semibold text-white/70 hover:text-[#00ff88] sm:inline"
+            className="hidden text-[13px] font-semibold text-white/70 hover:text-[#bef264] sm:inline"
           >
             Film
           </Link>
           <Link
             href="/login"
             title="Sign in to use your Naga credit wallet in the studio"
-            className="rounded-md border border-white/20 bg-black/40 px-4 py-2 text-[13px] font-semibold text-white backdrop-blur-md transition-colors hover:border-[#00ff88]/50 hover:bg-black/60 hover:text-[#00ff88]"
+            className="rounded-xl border border-white/20 bg-black/40 px-4 py-2 text-[13px] font-semibold text-white backdrop-blur-md transition-colors hover:border-[#bef264]/50 hover:bg-black/60 hover:text-[#bef264]"
           >
             Log in
           </Link>
@@ -131,7 +135,7 @@ export default function Home() {
         <NeonMediaOverlays />
 
         <div className="relative z-10 mx-auto w-full max-w-6xl px-6 pb-16 pt-32 md:pb-20 md:pt-40">
-          <p className="mb-5 animate-fade-in-up text-[11px] font-semibold uppercase tracking-[0.25em] text-[#00ff88]/80">
+          <p className="mb-5 animate-fade-in-up text-[11px] font-semibold uppercase tracking-[0.25em] text-[#bef264]/80">
             Hamburg · Generative Production Stack
           </p>
           <h1 className="max-w-3xl animate-fade-in-up text-5xl font-black leading-[1.02] tracking-tight [animation-delay:80ms] md:text-7xl">
@@ -148,7 +152,7 @@ export default function Home() {
               <Link
                 href="/signup"
                 title="Create a free account — then buy credits and open the studio"
-                className="group inline-flex items-center gap-2 rounded-md bg-[#00ff88] px-7 py-3.5 text-sm font-bold text-black shadow-lg shadow-[#00ff88]/15 transition-all hover:bg-[#33ffa3] hover:shadow-[#00ff88]/30"
+                className="group inline-flex items-center gap-2 rounded-xl bg-[#bef264] px-7 py-3.5 text-sm font-bold text-black shadow-lg shadow-[#bef264]/15 transition-all hover:bg-[#d9f99d] hover:shadow-[#bef264]/30"
               >
                 Get started
                 <span className="transition-transform group-hover:translate-x-0.5">→</span>
@@ -161,7 +165,7 @@ export default function Home() {
               <Link
                 href="/credits"
                 title="Buy Starter, Creator, or Pro credit packs with Stripe"
-                className="inline-flex rounded-md border border-white/20 bg-black/30 px-7 py-3.5 text-sm font-semibold text-white/80 backdrop-blur-sm transition-colors hover:border-[#00ff88]/40 hover:text-[#00ff88]"
+                className="inline-flex rounded-xl border border-white/20 bg-black/30 px-7 py-3.5 text-sm font-semibold text-white/80 backdrop-blur-sm transition-colors hover:border-[#bef264]/40 hover:text-[#bef264]"
               >
                 Buy credit packs
               </Link>
@@ -176,7 +180,7 @@ export default function Home() {
       {/* how it works */}
       <section id="how-it-works" className="relative z-10 border-t border-white/[0.06] py-24">
         <div className="mx-auto max-w-6xl px-6">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#00ff88]/70">Onboarding</p>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#bef264]/70">Onboarding</p>
           <h2 className="mt-3 text-2xl font-bold tracking-tight md:text-3xl">Up and running in three steps</h2>
           <p className="mt-3 max-w-lg text-[15px] leading-relaxed text-white/45">
             No API key, no monthly bill. Create an account, load credits, start generating.
@@ -188,7 +192,7 @@ export default function Home() {
                 key={item.step}
                 className="rounded-xl border border-white/[0.07] bg-[#080808] p-8"
               >
-                <span className="text-[11px] font-black tracking-widest text-[#00ff88]/60">{item.step}</span>
+                <span className="text-[11px] font-black tracking-widest text-[#bef264]/60">{item.step}</span>
                 <h3 className="mt-3 text-[15px] font-bold">{item.title}</h3>
                 <p className="mt-2 text-[13px] leading-relaxed text-white/40">{item.desc}</p>
               </div>
@@ -200,7 +204,7 @@ export default function Home() {
               <Link
                 href="/signup"
                 title="Create your free Naga Films account"
-                className="inline-flex rounded-md bg-[#00ff88] px-6 py-3 text-sm font-bold text-black hover:bg-[#33ffa3]"
+                className="inline-flex rounded-xl bg-[#bef264] px-6 py-3 text-sm font-bold text-black hover:bg-[#d9f99d]"
               >
                 Create account
               </Link>
@@ -210,7 +214,7 @@ export default function Home() {
               <Link
                 href="/studio/image"
                 title="Open Image Studio (sign in required)"
-                className="inline-flex rounded-md border border-white/15 px-6 py-3 text-sm font-semibold text-white/70 hover:border-[#00ff88]/40 hover:text-[#00ff88]"
+                className="inline-flex rounded-xl border border-white/15 px-6 py-3 text-sm font-semibold text-white/70 hover:border-[#bef264]/40 hover:text-[#bef264]"
               >
                 Open Studio →
               </Link>
@@ -223,7 +227,7 @@ export default function Home() {
       {/* packs */}
       <section id="packs" className="relative z-10 border-t border-white/[0.06] py-24">
         <div className="mx-auto max-w-6xl px-6">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#00ff88]/70">Pricing</p>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#bef264]/70">Pricing</p>
           <h2 className="mt-3 text-2xl font-bold tracking-tight md:text-3xl">Credit packs — no subscription</h2>
           <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-white/45">
             One-time Stripe checkout. Credits never expire on your account. Each model shows its approximate
@@ -237,15 +241,15 @@ export default function Home() {
                 key={p.name}
                 href="/credits"
                 title={`Buy the ${p.name} pack — $${p.price} for ${p.credits.toLocaleString()} credits`}
-                className="block rounded-xl border border-white/[0.07] bg-[#080808] p-8 transition-colors hover:border-[#00ff88]/20"
+                className="block rounded-xl border border-white/[0.07] bg-[#080808] p-8 transition-colors hover:border-[#bef264]/20"
               >
                 <h3 className="text-lg font-bold">{p.name}</h3>
-                <p className="mt-2 text-3xl font-black text-[#00ff88]">${p.price}</p>
+                <p className="mt-2 text-3xl font-black text-[#bef264]">${p.price}</p>
                 <p className="text-xs uppercase tracking-wider text-white/35">
                   {p.credits.toLocaleString()} credits
                 </p>
                 <p className="mt-3 text-[13px] text-white/40">{p.blurb}</p>
-                <p className="mt-4 text-[12px] font-semibold text-[#00ff88]/80">
+                <p className="mt-4 text-[12px] font-semibold text-[#bef264]/80">
                   Choose this pack →
                 </p>
               </Link>
@@ -260,7 +264,7 @@ export default function Home() {
 
           <Link
             href="/credits"
-            className="mt-8 inline-flex rounded-md bg-[#00ff88] px-6 py-3 text-sm font-bold text-black hover:bg-[#33ffa3]"
+            className="mt-8 inline-flex rounded-xl bg-[#bef264] px-6 py-3 text-sm font-bold text-black hover:bg-[#d9f99d]"
           >
             Buy credits →
           </Link>
@@ -272,7 +276,7 @@ export default function Home() {
         <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-white/[0.07] bg-white/[0.03] md:grid-cols-4">
           {STATS.map((s) => (
             <div key={s.label} className="bg-[#080808] px-6 py-7">
-              <dt className="text-3xl font-black tracking-tight text-[#00ff88]">{s.figure}</dt>
+              <dt className="text-3xl font-black tracking-tight text-[#bef264]">{s.figure}</dt>
               <dd className="mt-1 text-[12px] font-medium uppercase tracking-wider text-white/35">{s.label}</dd>
             </div>
           ))}
@@ -283,7 +287,7 @@ export default function Home() {
       <section className="relative z-10 border-t border-white/[0.06] py-24">
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-6 md:grid-cols-2 md:gap-14">
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#00ff88]/70">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#bef264]/70">
               In motion
             </p>
             <h2 className="mt-3 text-2xl font-bold tracking-tight md:text-3xl">
@@ -295,7 +299,7 @@ export default function Home() {
             </p>
             <Link
               href="/studio/video"
-              className="mt-8 inline-flex rounded-none border border-[#00ff88]/30 bg-[#00ff88]/10 px-5 py-3 text-[12px] font-bold uppercase tracking-[0.08em] text-[#00ff88] transition-colors hover:bg-[#00ff88]/20"
+              className="mt-8 inline-flex rounded-xl border border-[#bef264]/30 bg-[#bef264]/10 px-5 py-3 text-[12px] font-bold uppercase tracking-[0.08em] text-[#bef264] transition-colors hover:bg-[#bef264]/20"
             >
               Open Video Studio →
             </Link>
@@ -310,11 +314,57 @@ export default function Home() {
         </div>
       </section>
 
+      {/* made with Naga — bright urban set (AI-generated) */}
+      <section className="relative z-10 border-t border-white/[0.06] py-24">
+        <div className="mx-auto max-w-6xl px-6">
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <div>
+              <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#bef264]/70">Made with Naga</p>
+              <h2 className="mt-3 max-w-xl text-3xl font-black leading-tight tracking-tight md:text-4xl">
+                Every block, every crowd, every vibe
+              </h2>
+              <p className="mt-4 max-w-md text-[15px] leading-relaxed text-white/45">
+                Courts, murals, barbershops and rooftops: bright, warm scenes made in the studio. Tap a prompt, change one
+                word, make it yours.
+              </p>
+            </div>
+            <Link
+              href="/studio/image"
+              className="inline-flex rounded-xl border border-[#bef264]/30 bg-[#bef264]/10 px-5 py-3 text-[13px] font-semibold text-[#bef264] transition-colors hover:bg-[#bef264]/20"
+            >
+              Open Image Studio →
+            </Link>
+          </div>
+
+          <div className="mt-12 grid auto-rows-[11rem] grid-cols-2 gap-3 md:auto-rows-[13rem] md:grid-cols-4">
+            {URBAN.map((item, i) => (
+              <figure
+                key={item.id}
+                className={`group relative overflow-hidden rounded-2xl bg-[#080808] ring-1 ring-white/10 ${
+                  i === 0 ? 'col-span-2 row-span-2' : i >= 3 ? 'md:col-span-2' : ''
+                }`}
+              >
+                <img
+                  src={item.src}
+                  alt={item.caption}
+                  loading="lazy"
+                  className="h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:scale-[1.04]"
+                />
+                <figcaption className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 to-transparent px-4 pb-3 pt-10 text-[13px] font-medium text-white/90">
+                  {item.caption}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+          <p className="mt-4 text-[11px] text-white/30">All images and clips on this page are AI-generated.</p>
+        </div>
+      </section>
+
       {/* real studio generations — additive showcase; hero/showreel unchanged */}
       {SHOWCASE_CLIPS.length > 0 && (
         <section className="relative z-10 border-t border-white/[0.06] py-24">
           <div className="mx-auto max-w-6xl px-6">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#00ff88]/70">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#bef264]/70">
               From the studio
             </p>
             <h2 className="mt-3 text-2xl font-bold tracking-tight md:text-3xl">
@@ -341,7 +391,7 @@ export default function Home() {
                     {clip.studioHref && (
                       <Link
                         href={clip.studioHref}
-                        className="mt-3 inline-flex text-[11px] font-semibold uppercase tracking-[0.08em] text-[#00ff88]/80 hover:text-[#00ff88]"
+                        className="mt-3 inline-flex text-[11px] font-semibold uppercase tracking-[0.08em] text-[#bef264]/80 hover:text-[#bef264]"
                       >
                         Try Video Studio →
                       </Link>
@@ -370,13 +420,13 @@ export default function Home() {
                 title={`${s.name}: ${s.howTo}`}
                 className="group block bg-[#080808] p-8 transition-colors hover:bg-[#0c0c0c]"
               >
-                <div className="mb-4 h-[2px] w-8 rounded-full bg-[#00ff88]/50 transition-all group-hover:w-14 group-hover:bg-[#00ff88]" />
+                <div className="mb-4 h-[2px] w-8 rounded-full bg-[#bef264]/50 transition-all group-hover:w-14 group-hover:bg-[#bef264]" />
                 <h3 className="text-[15px] font-bold tracking-tight">{s.name}</h3>
                 <p className="mt-2.5 text-[13px] leading-relaxed text-white/40">{s.desc}</p>
                 <p className="mt-3 text-[11px] font-medium leading-relaxed text-white/30">
                   {s.howTo}
                 </p>
-                <p className="mt-4 text-[12px] font-semibold text-[#00ff88]/80 group-hover:text-[#00ff88]">
+                <p className="mt-4 text-[12px] font-semibold text-[#bef264]/80 group-hover:text-[#bef264]">
                   Open {s.name.replace(' Studio', '')} →
                 </p>
               </Link>
@@ -405,7 +455,7 @@ export default function Home() {
               ['Open source', 'MIT licensed codebase — self-hostable for teams that need full control.'],
             ].map(([title, body]) => (
               <li key={title} className="flex gap-4 border-b border-white/[0.06] pb-6 last:border-0">
-                <span className="mt-[7px] h-1.5 w-1.5 flex-shrink-0 rounded-full bg-[#00ff88]" />
+                <span className="mt-[7px] h-1.5 w-1.5 flex-shrink-0 rounded-full bg-[#bef264]" />
                 <div>
                   <h3 className="text-[14px] font-bold">{title}</h3>
                   <p className="mt-1 text-[13px] leading-relaxed text-white/40">{body}</p>
@@ -419,7 +469,7 @@ export default function Home() {
       {/* faq */}
       <section id="faq" className="relative z-10 border-t border-white/[0.06] py-24">
         <div className="mx-auto max-w-6xl px-6">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#00ff88]/70">FAQ</p>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#bef264]/70">FAQ</p>
           <h2 className="mt-3 text-2xl font-bold tracking-tight md:text-3xl">Common questions</h2>
           <p className="mt-3 max-w-lg text-[15px] leading-relaxed text-white/45">
             Onboarding, pricing, credits, refunds, and what you need to get started.
@@ -443,17 +493,17 @@ export default function Home() {
           </h2>
           <Link
             href="/signup"
-            className="mt-10 inline-flex items-center gap-2 rounded-md bg-[#00ff88] px-8 py-4 text-sm font-bold text-black transition-all hover:bg-[#33ffa3]"
+            className="mt-10 inline-flex items-center gap-2 rounded-xl bg-[#bef264] px-8 py-4 text-sm font-bold text-black transition-all hover:bg-[#d9f99d]"
           >
             Create account →
           </Link>
           <p className="mt-5 text-[12px] text-white/25">
             Already have an account?{' '}
-            <Link href="/login" className="text-white/40 underline-offset-4 transition-colors hover:text-[#00ff88]">
+            <Link href="/login" className="text-white/40 underline-offset-4 transition-colors hover:text-[#bef264]">
               Log in
             </Link>
             {' · '}
-            <Link href="/credits" className="text-white/40 underline-offset-4 transition-colors hover:text-[#00ff88]">
+            <Link href="/credits" className="text-white/40 underline-offset-4 transition-colors hover:text-[#bef264]">
               Buy credits
             </Link>
           </p>
@@ -472,7 +522,7 @@ export default function Home() {
                   href="https://nagaclub.de"
                   target="_blank"
                   rel="noreferrer"
-                  className="text-white/50 transition-colors hover:text-[#00ff88]"
+                  className="text-white/50 transition-colors hover:text-[#bef264]"
                 >
                   Naga Apparel
                 </a>{' '}
@@ -481,7 +531,7 @@ export default function Home() {
                   href="https://nagaclub.de"
                   target="_blank"
                   rel="noreferrer"
-                  className="text-white/50 transition-colors hover:text-[#00ff88]"
+                  className="text-white/50 transition-colors hover:text-[#bef264]"
                 >
                   https://nagaclub.de
                 </a>
@@ -492,7 +542,7 @@ export default function Home() {
                   href="https://nagacodex.cloud"
                   target="_blank"
                   rel="noreferrer"
-                  className="text-white/50 transition-colors hover:text-[#00ff88]"
+                  className="text-white/50 transition-colors hover:text-[#bef264]"
                 >
                   Naga Codex
                 </a>
@@ -501,23 +551,23 @@ export default function Home() {
                   href="https://nagacodex.cloud"
                   target="_blank"
                   rel="noreferrer"
-                  className="text-white/50 transition-colors hover:text-[#00ff88]"
+                  className="text-white/50 transition-colors hover:text-[#bef264]"
                 >
                   https://nagacodex.cloud
                 </a>
               </p>
             </div>
             <nav aria-label="Legal" className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
-              <Link href="/terms" className="text-white/50 transition-colors hover:text-[#00ff88]">
+              <Link href="/terms" className="text-white/50 transition-colors hover:text-[#bef264]">
                 Terms
               </Link>
-              <Link href="/policy" className="text-white/50 transition-colors hover:text-[#00ff88]">
+              <Link href="/policy" className="text-white/50 transition-colors hover:text-[#bef264]">
                 Privacy
               </Link>
-              <Link href="/impressum" className="text-white/50 transition-colors hover:text-[#00ff88]">
+              <Link href="/impressum" className="text-white/50 transition-colors hover:text-[#bef264]">
                 Impressum
               </Link>
-              <Link href="/policy#eu-ai-act" className="text-white/50 transition-colors hover:text-[#00ff88]">
+              <Link href="/policy#eu-ai-act" className="text-white/50 transition-colors hover:text-[#bef264]">
                 AI Act notice
               </Link>
               <span>
@@ -526,7 +576,7 @@ export default function Home() {
                   href="https://github.com/Anil-matcha/Open-Generative-AI"
                   target="_blank"
                   rel="noreferrer"
-                  className="text-white/50 transition-colors hover:text-[#00ff88]"
+                  className="text-white/50 transition-colors hover:text-[#bef264]"
                 >
                   Open Generative AI
                 </a>{' '}
