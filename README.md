@@ -75,6 +75,7 @@ In-browser timeline editor on `/editor` (FilmCraft web WASM, hosted under `publi
 | `NEXT_PUBLIC_FILMCRAFT_ENABLED=true` | Studio select UI |
 | `NEXT_PUBLIC_FILMCRAFT_WEB_ENABLED=true` | In-page WASM editor |
 | `FILMCRAFT_MODE=download` | OTIO + media zip fallback |
+| `FILMCRAFT_MODE=render` | Remote ffmpeg render service (see `docs/RENDER-SERVICE.md`); needs `FILMCRAFT_RENDER_URL` and `FILMCRAFT_RENDER_TOKEN` |
 | `FILMCRAFT_PROJECT_BUCKET` | Local package cache (Vercel uses `/tmp`) |
 
 ### Workflow

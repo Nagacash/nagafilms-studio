@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
 import FilmCraftWebLoader from '@/components/FilmCraftWebLoader';
 
@@ -9,6 +9,18 @@ export default function EditorDetailClient({ initialProject, initialAssets }) {
   const [assets, setAssets] = useState(initialAssets || []);
   const [busy, setBusy] = useState('');
   const [error, setError] = useState('');
+  const [now, setNow] = useState(() => Date.now());
+
+  // Rendered MP4s are deleted from the render service after 5 minutes.
+  useEffect(() => {
+    const t = setInterval(() => setNow(Date.now()), 15000);
+    return () => clearInterval(t);
+  }, []);
+  const EXPORT_TTL_MS = 5 * 60 * 1000;
+  const exportedAt = project.exportUrl ? new Date(project.updatedAt).getTime() : NaN;
+  const exportSecondsLeft = Number.isFinite(exportedAt)
+    ? Math.max(0, Math.round((exportedAt + EXPORT_TTL_MS - now) / 1000))
+    : 0;
 
   const refresh = useCallback(async () => {
     const res = await fetch(`/api/editor/projects/${project.id}`);
@@ -144,6 +156,24 @@ export default function EditorDetailClient({ initialProject, initialAssets }) {
             >
               {busy === 'export' ? 'Exporting…' : 'Request export'}
             </button>
+            {project.exportUrl && exportSecondsLeft > 0 && (
+              <a
+                href={project.exportUrl}
+                download
+                className="rounded-md border border-[#00ff88]/40 bg-[#00ff88]/10 px-3 py-2 text-left text-xs font-semibold text-[#00ff88]"
+              >
+                Download MP4 · expires in {Math.floor(exportSecondsLeft / 60)}:
+                {String(exportSecondsLeft % 60).padStart(2, '0')}
+              </a>
+            )}
+            {project.exportUrl && exportSecondsLeft === 0 && (
+              <p className="text-[11px] text-white/40">
+                Last export link expired. Request export again for a new one.
+              </p>
+            )}
+            <p className="text-[11px] leading-snug text-white/35">
+              Export joins your clips in order. Trims made in the editor are not included.
+            </p>
             <button
               type="button"
               onClick={() => refresh().catch((e) => setError(e.message))}
