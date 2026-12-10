@@ -19,7 +19,7 @@ Primero, dos principios. **La coherencia es un método de trabajo, no un ajuste.
 Crea cuatro elementos por personaje antes de que exista ningún plano.
 
 - **La imagen canon.** Una imagen maestra aprobada: de frente, expresión neutra, boca cerrada, mirada a cámara, luz suave y pareja, fondo limpio, cabeza y hombros. Una vez aprobada, no se vuelve a generar nunca. Todo lo demás parte de ella.
-- **El juego de vistas.** Una imagen por ángulo: frente, tres cuartos izquierdo y derecho, perfil izquierdo y derecho, espalda. Genera cada una *a partir* de la imagen canon. No junten los ángulos en una única hoja compuesta para usarla de referencia, porque los paneles se contaminan entre sí. (Nuestra imagen de portada es una hoja así, hecha para ilustrar la idea, no para volver a usarla como referencia.)
+- **El juego de vistas.** Una imagen por ángulo: frente, tres cuartos izquierdo y derecho, perfil izquierdo y derecho, espalda. Genera cada una *a partir* de la imagen canon. No juntes los ángulos en una única hoja compuesta para usarla de referencia, porque los paneles se contaminan entre sí. (Nuestra imagen de portada es una hoja así, hecha para ilustrar la idea, no para volver a usarla como referencia.)
 - **Láminas de detalle.** Primeros planos de las pequeñas marcas de identidad que se reinventan en plano general: cicatrices, tatuajes, joyas, la línea del pelo, detalles del vestuario.
 - **El bloque de identidad fijo.** Una descripción corta en texto, pegada palabra por palabra en todos los prompts. Termínala indicando qué está fijo y qué es libre, para que el modelo sepa dónde puede improvisar.
 
