@@ -1,0 +1,22 @@
+services:
+  render:
+    build: .
+    container_name: naga-render
+    restart: unless-stopped
+    env_file: .env
+    ports:
+      - "127.0.0.1:4390:4390"
+    volumes:
+      - render-data:/data
+    cpus: 2
+    mem_limit: 3g
+    pids_limit: 512
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+volumes:
+  render-data:

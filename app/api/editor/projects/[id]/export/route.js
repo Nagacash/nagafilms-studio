@@ -4,6 +4,7 @@ import { assertFilmCraftEnabled } from '@/lib/filmcraft/gate';
 import { exportEditorProject } from '@/lib/filmcraft/projects';
 
 export const runtime = 'nodejs';
+export const maxDuration = 60;
 
 export async function POST(_req, { params }) {
   const disabled = assertFilmCraftEnabled();
