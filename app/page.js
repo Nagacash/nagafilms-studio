@@ -334,7 +334,7 @@ export default function Home() {
           </div>
           <div className="mx-auto w-full max-w-[300px] overflow-hidden rounded-2xl border border-[#bef264]/25 bg-black shadow-[0_0_80px_rgba(190,242,100,0.18)]">
             <video
-              src="https://ik.imagekit.io/bambi/naga-films/landing/naga-promo.mp4?tr=q-auto"
+              src="https://ik.imagekit.io/bambi/naga-films/landing/naga-promo.mp4"
               poster="https://ik.imagekit.io/bambi/naga-films/landing/naga-promo-poster.jpg?tr=w-600,q-auto,f-auto"
               autoPlay
               muted
