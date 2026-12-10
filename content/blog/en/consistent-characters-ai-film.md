@@ -4,8 +4,8 @@ description: "A character line, reference images, fixed start and end states and
 date: 2026-12-08
 locale: en
 slug: consistent-characters-ai-film
-cover: /assets/showcase/still-14.jpg
-coverAlt: "A smiling woman with natural curls and gold earrings walking through a street market, generated in Naga Films Studio"
+cover: /assets/blog/consistent-character-sheet.jpg
+coverAlt: "Character sheet of one woman in a yellow jacket shown front, three-quarter, profile and walking, same face and outfit in every pose"
 tags: [consistent character, AI film, reference images, workflow]
 translationKey: consistent-character
 ---

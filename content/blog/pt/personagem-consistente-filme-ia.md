@@ -4,8 +4,8 @@ description: "Uma linha de descrição, imagens de referência, estados inicial 
 date: 2026-12-08
 locale: pt
 slug: personagem-consistente-filme-ia
-cover: /assets/showcase/still-14.jpg
-coverAlt: "Uma mulher sorridente de caracóis naturais e brincos dourados a atravessar um mercado de rua, gerada no Naga Films Studio"
+cover: /assets/blog/consistent-character-sheet.jpg
+coverAlt: "Ficha de personagem: a mesma mulher de casaco amarelo de frente, de três quartos, de perfil e a andar, com o mesmo rosto e a mesma roupa em cada pose"
 tags: [personagem consistente, filme com IA, imagens de referência, fluxo de trabalho]
 translationKey: consistent-character
 ---

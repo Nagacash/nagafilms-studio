@@ -4,8 +4,8 @@ description: "Una línea de descripción, imágenes de referencia, estados inici
 date: 2026-12-08
 locale: es
 slug: personaje-coherente-cine-ia
-cover: /assets/showcase/still-14.jpg
-coverAlt: "Una mujer sonriente de rizos naturales y pendientes dorados camina por un mercado callejero, generada en Naga Films Studio"
+cover: /assets/blog/consistent-character-sheet.jpg
+coverAlt: "Hoja de personaje: la misma mujer con chaqueta amarilla de frente, de tres cuartos, de perfil y caminando, con la misma cara y la misma ropa en cada pose"
 tags: [personaje coherente, cine con IA, imágenes de referencia, flujo de trabajo]
 translationKey: consistent-character
 ---

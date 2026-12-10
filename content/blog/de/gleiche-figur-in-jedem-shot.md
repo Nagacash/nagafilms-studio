@@ -4,8 +4,8 @@ description: "Charakterzeile, Referenzbilder, feste Start- und Endzustände und 
 date: 2026-12-08
 locale: de
 slug: gleiche-figur-in-jedem-shot
-cover: /assets/showcase/still-14.jpg
-coverAlt: "Eine lächelnde Frau mit Naturlocken und Goldohrringen geht über einen Straßenmarkt, erzeugt in Naga Films Studio"
+cover: /assets/blog/consistent-character-sheet.jpg
+coverAlt: "Charakterbogen: dieselbe Frau in gelber Jacke von vorn, im Dreiviertelprofil, im Profil und im Gehen, in jeder Pose gleiches Gesicht und Outfit"
 tags: [konsistente Figur, KI-Film, Referenzbilder, Workflow]
 translationKey: consistent-character
 ---

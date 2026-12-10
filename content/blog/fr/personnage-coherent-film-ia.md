@@ -4,8 +4,8 @@ description: "Une ligne de description, des images de référence, des états de
 date: 2026-12-08
 locale: fr
 slug: personnage-coherent-film-ia
-cover: /assets/showcase/still-14.jpg
-coverAlt: "Une femme souriante aux boucles naturelles et aux boucles d’oreilles dorées traverse un marché de rue, image générée dans Naga Films Studio"
+cover: /assets/blog/consistent-character-sheet.jpg
+coverAlt: "Fiche personnage : la même femme en veste jaune de face, de trois quarts, de profil et en marche, même visage et même tenue dans chaque pose"
 tags: [personnage cohérent, film IA, images de référence, méthode]
 translationKey: consistent-character
 ---
