@@ -14,6 +14,8 @@ concurrency:
 
 jobs:
   sync:
+    # Only the source repo mirrors; the mirror copy must not try to mirror itself.
+    if: github.repository == 'Nagacash/naga-films'
     runs-on: ubuntu-latest
     permissions:
       contents: read
