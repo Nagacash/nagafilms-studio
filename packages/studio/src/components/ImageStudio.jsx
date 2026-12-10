@@ -1,6 +1,8 @@
 "use client";
 
 import { useState, useEffect, useRef, useCallback } from "react";
+import ShowcaseStrip from "./ShowcaseStrip.jsx";
+import { SHOWCASE_STILLS } from "../showcase.js";
 import { generateImage, generateI2I, uploadFile } from "../muapi.js";
 import {
   t2iModels,
@@ -267,17 +269,17 @@ function UploadButton({ apiKey, maxImages, onSelect, onClear, initialUrls = [] }
               fill="transparent"
               strokeDasharray={88}
               strokeDashoffset={88 - (88 * lastUploadProgress) / 100}
-              className="text-primary transition-all duration-300"
+              className="text-accent transition-all duration-300"
             />
           </svg>
-          <span className="absolute text-[9px] font-black text-primary leading-none">
+          <span className="absolute text-[9px] font-black text-accent leading-none">
             {lastUploadProgress}%
           </span>
         </div>
       );
     } else if (count > 1) {
       badge = (
-        <div className="absolute bottom-0.5 right-0.5 min-w-[16px] h-4 bg-primary rounded-full flex items-center justify-center px-0.5">
+        <div className="absolute bottom-0.5 right-0.5 min-w-[16px] h-4 bg-accent rounded-full flex items-center justify-center px-0.5">
           <span className="text-[9px] font-black text-black leading-none">
             {count}
           </span>
@@ -285,7 +287,7 @@ function UploadButton({ apiKey, maxImages, onSelect, onClear, initialUrls = [] }
       );
     } else if (canAddMore) {
       badge = (
-        <div className="absolute bottom-0.5 right-0.5 min-w-[16px] h-4 bg-white/80 rounded-full flex items-center justify-center px-0.5 border border-primary/60">
+        <div className="absolute bottom-0.5 right-0.5 min-w-[16px] h-4 bg-white/80 rounded-full flex items-center justify-center px-0.5 border border-accent/60">
           <span className="text-[9px] font-black text-black leading-none">
             +
           </span>
@@ -293,7 +295,7 @@ function UploadButton({ apiKey, maxImages, onSelect, onClear, initialUrls = [] }
       );
     } else {
       badge = (
-        <div className="absolute bottom-0.5 right-0.5 min-w-[16px] h-4 bg-primary rounded-full flex items-center justify-center px-0.5">
+        <div className="absolute bottom-0.5 right-0.5 min-w-[16px] h-4 bg-accent rounded-full flex items-center justify-center px-0.5">
           <svg
             width="8"
             height="8"
@@ -311,8 +313,8 @@ function UploadButton({ apiKey, maxImages, onSelect, onClear, initialUrls = [] }
       <>
         {uploading && hasSelection && (
           <div className="absolute inset-0 flex flex-col items-center justify-center bg-black/60 z-30">
-            <div className="w-4 h-4 rounded-full border border-primary/30 border-t-primary animate-spin mb-0.5" />
-            <span className="text-[8px] font-black text-primary">
+            <div className="w-4 h-4 rounded-full border border-accent/30 border-t-primary animate-spin mb-0.5" />
+            <span className="text-[8px] font-black text-accent">
               {lastUploadProgress}%
             </span>
           </div>
@@ -352,8 +354,8 @@ function UploadButton({ apiKey, maxImages, onSelect, onClear, initialUrls = [] }
           />
         ) : (
           <div className="w-full h-full flex flex-col items-center justify-center bg-white/5 animate-pulse">
-            <div className="w-4 h-4 rounded-full border border-primary/20 border-t-primary animate-spin mb-0.5" />
-            <span className="text-[8px] font-black text-primary">
+            <div className="w-4 h-4 rounded-full border border-accent/20 border-t-primary animate-spin mb-0.5" />
+            <span className="text-[8px] font-black text-accent">
               {lastUploadProgress}%
             </span>
           </div>
@@ -370,7 +372,7 @@ function UploadButton({ apiKey, maxImages, onSelect, onClear, initialUrls = [] }
         fill="none"
         stroke="currentColor"
         strokeWidth="2"
-        className="text-white/40 group-hover:text-primary transition-colors"
+        className="text-white/40 group-hover:text-accent transition-colors"
       >
         <rect
           x="3"
@@ -419,8 +421,8 @@ function UploadButton({ apiKey, maxImages, onSelect, onClear, initialUrls = [] }
         }}
         className={`w-10 h-10 shrink-0 rounded-full border transition-all flex items-center justify-center relative overflow-hidden mt-1.5 bg-white/5 hover:bg-white/10 group ${
           hasSelection
-            ? "border-primary/60 hover:border-primary/40"
-            : "border-white/10 hover:border-primary/40"
+            ? "border-accent/60 hover:border-accent/40"
+            : "border-white/10 hover:border-accent/40"
         }`}
       >
         {triggerContent}
@@ -450,7 +452,7 @@ function UploadButton({ apiKey, maxImages, onSelect, onClear, initialUrls = [] }
                 <button
                   type="button"
                   onClick={handleDone}
-                  className="flex items-center gap-1 px-3 py-1.5 bg-primary text-black rounded-xl text-xs font-black transition-all hover:scale-105"
+                  className="flex items-center gap-1 px-3 py-1.5 bg-accent text-black rounded-xl text-xs font-black transition-all hover:scale-105"
                 >
                   ✓ Done ({count})
                 </button>
@@ -462,7 +464,7 @@ function UploadButton({ apiKey, maxImages, onSelect, onClear, initialUrls = [] }
                   setPanelOpen(false);
                   fileInputRef.current?.click();
                 }}
-                className="flex items-center gap-1.5 px-3 py-1.5 bg-primary/10 hover:bg-primary/20 text-primary rounded-full text-xs font-bold transition-all border border-primary/20"
+                className="flex items-center gap-1.5 px-3 py-1.5 bg-accent/10 hover:bg-accent/20 text-accent rounded-xl text-xs font-bold transition-all border border-accent/20"
               >
                 <svg
                   width="11"
@@ -516,7 +518,7 @@ function UploadButton({ apiKey, maxImages, onSelect, onClear, initialUrls = [] }
                     onClick={() => entry.url && handleCellClick(entry)}
                     className={`relative rounded-xl overflow-hidden border-2 cursor-pointer group/cell aspect-square transition-all ${
                       isSelected
-                        ? "border-primary shadow-glow"
+                        ? "border-accent shadow-[0_10px_40px_-12px_rgba(190,242,100,0.35)]"
                         : "border-white/10 hover:border-white/30"
                     } ${atMax ? "opacity-40 cursor-not-allowed" : ""} ${!entry.url ? "cursor-wait" : ""}`}
                   >
@@ -528,8 +530,8 @@ function UploadButton({ apiKey, maxImages, onSelect, onClear, initialUrls = [] }
                       />
                     ) : (
                       <div className="w-full h-full bg-white/5 flex flex-col items-center justify-center">
-                        <div className="w-8 h-8 rounded-full border-2 border-primary/30 border-t-primary animate-spin mb-1" />
-                        <span className="text-[10px] font-black text-primary">
+                        <div className="w-8 h-8 rounded-full border-2 border-accent/30 border-t-primary animate-spin mb-1" />
+                        <span className="text-[10px] font-black text-accent">
                           {entry.progress}%
                         </span>
                       </div>
@@ -561,7 +563,7 @@ function UploadButton({ apiKey, maxImages, onSelect, onClear, initialUrls = [] }
 
                     {/* Selection badge */}
                     {isSelected && (
-                      <div className="absolute top-1 left-1 min-w-[20px] h-5 bg-primary rounded-full flex items-center justify-center px-1">
+                      <div className="absolute top-1 left-1 min-w-[20px] h-5 bg-accent rounded-full flex items-center justify-center px-1">
                         {isMulti ? (
                           <span className="text-[10px] font-black text-black">
                             {selIdx + 1}
@@ -595,7 +597,7 @@ function UploadButton({ apiKey, maxImages, onSelect, onClear, initialUrls = [] }
               <button
                 type="button"
                 onClick={handleDone}
-                className="px-4 py-1.5 bg-primary text-black rounded-xl text-xs font-black transition-all hover:scale-105"
+                className="px-4 py-1.5 bg-accent text-black rounded-xl text-xs font-black transition-all hover:scale-105"
               >
                 Use Selected
               </button>
@@ -635,7 +637,7 @@ function SimpleDropdown({ title, options, selected, onSelect, onClose }) {
                 height="16"
                 viewBox="0 0 24 24"
                 fill="none"
-                stroke="#00ff88"
+                stroke="#bef264"
                 strokeWidth="4"
               >
                 <polyline points="20 6 9 17 4 12" />
@@ -1121,8 +1123,8 @@ export default function ImageStudio({
                 key={entry.id || idx}
                 className={`relative group rounded-lg overflow-hidden border bg-[#0a0a0a] shadow-xl transition-all duration-300 flex flex-col ${
                   selected
-                    ? "border-primary ring-1 ring-primary/40"
-                    : "border-white/10 hover:border-primary/50"
+                    ? "border-accent ring-1 ring-accent/40"
+                    : "border-white/10 hover:border-accent/50"
                 }`}
               >
                 <img
@@ -1141,7 +1143,7 @@ export default function ImageStudio({
                       type="checkbox"
                       checked={selected}
                       onChange={() => toggleFilmCraftSelect(entry.id)}
-                      className="accent-[var(--primary,#00ff88)]"
+                      className="accent-[var(--primary,#bef264)]"
                     />
                     Select
                   </label>
@@ -1156,7 +1158,7 @@ export default function ImageStudio({
                       e.stopPropagation();
                       setFullscreenUrl(entry.url);
                     }}
-                    className="p-2 bg-black/60 backdrop-blur-md rounded-full text-white hover:bg-primary hover:text-black transition-all border border-white/10"
+                    className="p-2 bg-black/60 backdrop-blur-md rounded-xl text-white hover:bg-accent hover:text-black transition-all border border-white/10"
                   >
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
                       <polyline points="15 3 21 3 21 9" />
@@ -1172,7 +1174,7 @@ export default function ImageStudio({
                       e.stopPropagation();
                       downloadImage(entry.url, `muapi-${entry.id || idx}.jpg`);
                     }}
-                    className="p-2 bg-black/60 backdrop-blur-md rounded-full text-white hover:bg-primary hover:text-black transition-all border border-white/10"
+                    className="p-2 bg-black/60 backdrop-blur-md rounded-xl text-white hover:bg-accent hover:text-black transition-all border border-white/10"
                   >
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
                       <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3" />
@@ -1194,7 +1196,7 @@ export default function ImageStudio({
                     {entry.prompt || "No prompt provided"}
                   </p>
                   <div className="flex items-center justify-between mt-1">
-                    <span className="text-[10px] font-bold text-primary px-2 py-0.5 bg-primary/10 rounded border border-primary/20">
+                    <span className="text-[10px] font-bold text-accent px-2 py-0.5 bg-accent/10 rounded border border-accent/20">
                       {entry.model?.replace("-", " ")}
                     </span>
                     <span className="text-[10px] text-white/40">{entry.aspect_ratio}</span>
@@ -1205,44 +1207,49 @@ export default function ImageStudio({
             })}
           </div>
         ) : (
-          <div className="flex flex-col items-center justify-center h-full animate-fade-in-up transition-all duration-700 min-h-[50vh]">
-            <div className="mb-12 relative group">
-              <div className="absolute inset-0 bg-primary/10 blur-[120px] rounded-full opacity-30 group-hover:opacity-60 transition-opacity duration-1000" />
-              <div className="relative w-24 h-24 md:w-32 md:h-32 bg-white/[0.02] rounded-[2rem] flex items-center justify-center border border-white/[0.05] overflow-hidden backdrop-blur-sm">
-                <div className="w-16 h-16 bg-primary/5 rounded-2xl flex items-center justify-center border border-primary/10 relative z-10 transition-transform duration-500 group-hover:scale-110">
-                  <svg
-                    width="32"
-                    height="32"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.5"
-                    className="text-primary opacity-80"
-                  >
-                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
-                    <circle cx="8.5" cy="8.5" r="1.5" />
-                    <polyline points="21 15 16 10 5 21" />
-                  </svg>
-                </div>
-                <div className="absolute top-4 right-4 text-[10px] text-primary/40 animate-pulse">
-                  ✨
-                </div>
-              </div>
-            </div>
-            <h1 className="text-3xl sm:text-5xl md:text-6xl font-extrabold text-white tracking-tight mb-4 text-center px-4">
-              <span className="text-white/40 font-medium">START CREATING WITH</span>
-              <br />
-              <span className="text-white">IMAGE STUDIO</span>
+          <div className="flex flex-col items-center justify-center h-full animate-fade-in-up transition-all duration-700 min-h-[50vh] pb-40">
+            <span className="mb-6 rounded-xl border border-white/10 bg-white/5 px-3 py-1 text-[11px] font-medium text-white/50">
+              Image studio
+            </span>
+            <h1 className="text-4xl sm:text-5xl md:text-6xl font-semibold text-white tracking-[-0.035em] leading-[1.02] mb-5 text-center px-4 [text-wrap:balance]">
+              What do you want to see?
             </h1>
-            <p className="text-white/40 text-sm md:text-base font-medium tracking-wide text-center max-w-lg leading-relaxed">
-              Describe a scene, character, mood, or style — and watch it come to life
+            <p className="text-white/45 text-sm md:text-base text-center max-w-md leading-relaxed [text-wrap:pretty]">
+              Describe a scene, character, mood or style. Pick a model below and generate.
             </p>
+            <div className="mt-10 flex max-w-2xl flex-wrap items-center justify-center gap-2 px-4">
+              {[
+                "Neon-lit alley after rain, 35mm film grain",
+                "Portrait of a ship captain, soft window light",
+                "Studio product shot, brushed gold on black slate",
+                "Wide desert road at golden hour, anamorphic",
+              ].map((idea) => (
+                <button
+                  key={idea}
+                  type="button"
+                  onClick={() => {
+                    setPrompt(idea);
+                    textareaRef.current?.focus();
+                  }}
+                  className="rounded-xl border border-white/10 bg-white/[0.03] px-4 py-2 text-[13px] text-white/60 transition-colors duration-300 hover:bg-white/[0.07] hover:text-white"
+                >
+                  {idea}
+                </button>
+              ))}
+            </div>
+            <ShowcaseStrip
+              items={["s9","s1","s10","s2","s11","s3","s12","s13"].map((id) => SHOWCASE_STILLS.find((x) => x.id === id))}
+              onPick={(p) => {
+                setPrompt(p);
+                textareaRef.current?.focus();
+              }}
+            />
           </div>
         )}
       </div>
 
       {handoffSelectEnabled && filmCraftSelected.size > 0 && (
-        <div className="absolute bottom-28 left-1/2 z-50 flex -translate-x-1/2 items-center gap-3 rounded-full border border-primary/30 bg-black/85 px-4 py-2 shadow-xl backdrop-blur-md">
+        <div className="absolute bottom-28 left-1/2 z-50 flex -translate-x-1/2 items-center gap-3 rounded-xl border border-accent/30 bg-black/85 px-4 py-2 shadow-xl backdrop-blur-md">
           <span className="text-xs text-white/70">
             {filmCraftSelected.size} image{filmCraftSelected.size === 1 ? "" : "s"} selected
           </span>
@@ -1251,7 +1258,7 @@ export default function ImageStudio({
               type="button"
               disabled={filmCraftBusy}
               onClick={createFilmCraftProject}
-              className="rounded-full bg-primary px-4 py-1.5 text-xs font-bold text-black disabled:opacity-50"
+              className="rounded-xl bg-accent px-4 py-1.5 text-xs font-bold text-black disabled:opacity-50"
             >
               {filmCraftBusy ? "Creating…" : "Edit in FilmCraft"}
             </button>
@@ -1261,7 +1268,7 @@ export default function ImageStudio({
               type="button"
               disabled={motionBusy}
               onClick={createMotionProject}
-              className="rounded-full border border-primary/50 bg-primary/15 px-4 py-1.5 text-xs font-bold text-primary disabled:opacity-50"
+              className="rounded-xl border border-accent/50 bg-accent/15 px-4 py-1.5 text-xs font-bold text-accent disabled:opacity-50"
             >
               {motionBusy ? "Creating…" : "Open Motion & VFX"}
             </button>
@@ -1281,7 +1288,8 @@ export default function ImageStudio({
         className="absolute bottom-4 w-full max-w-[95%] lg:max-w-4xl z-40 animate-fade-in-up" 
         style={{ animationDelay: "0.2s" }}
       >
-        <div className="w-full bg-panel-bg/85 backdrop-blur-3xl rounded-md border border-[#ff6ec7]/15 p-4 flex flex-col gap-2 shadow-2xl shadow-[#ff6ec7]/5">
+        <div className="w-full rounded-[2rem] bg-white/[0.04] p-1.5 ring-1 ring-white/10 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.9)] backdrop-blur-2xl">
+        <div className="w-full rounded-[calc(2rem-0.375rem)] bg-[var(--bg-panel)]/95 p-4 flex flex-col gap-2 shadow-[inset_0_1px_0_rgba(255,255,255,0.07)]">
           {/* Top row: upload picker + textarea */}
           <div className="flex items-center gap-2">
             <UploadButton
@@ -1299,13 +1307,13 @@ export default function ImageStudio({
                 onInput={handleTextareaInput}
                 placeholder={placeholderText}
                 rows={1}
-                className="w-full bg-transparent border-none text-white text-sm placeholder:text-white/20 focus:outline-none resize-none pt-1 leading-relaxed min-h-[40px] max-h-[150px] md:max-h-[250px] overflow-y-auto custom-scrollbar"
+                className="w-full bg-transparent border-none text-white text-sm placeholder:text-white/30 focus:outline-none resize-none pt-1 leading-relaxed min-h-[40px] max-h-[150px] md:max-h-[250px] overflow-y-auto custom-scrollbar"
               />
             </div>
           </div>
 
           {/* Bottom row: controls + generate */}
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 pt-2 border-t border-white/[0.03] relative">
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 pt-2 relative">
             {/* Left controls */}
             <div className="flex items-center gap-2 relative flex-wrap pb-1 md:pb-0">
               {/* Model button */}
@@ -1316,16 +1324,16 @@ export default function ImageStudio({
                     e.stopPropagation();
                     setDropdownOpen((o) => (o === "model" ? null : "model"));
                   }}
-                  className="flex items-center gap-2 px-3 py-2 bg-white/[0.03] hover:bg-white/[0.06] rounded-md transition-all border border-white/[0.03] group whitespace-nowrap"
+                  className="flex items-center gap-2 px-3 py-2 bg-white/[0.03] hover:bg-white/[0.06] rounded-xl transition-all border border-white/[0.03] group whitespace-nowrap"
                 >
-                  <div className="w-4 h-4 bg-[#00ff88] rounded flex items-center justify-center">
+                  <div className="w-4 h-4 bg-[#bef264] rounded flex items-center justify-center">
                     <span className="text-[9px] font-bold text-black uppercase">G</span>
                   </div>
-                  <span className="text-xs font-semibold text-white/70 group-hover:text-[#00ff88] transition-colors">
+                  <span className="text-xs font-semibold text-white/70 group-hover:text-[#bef264] transition-colors">
                     {selectedModelName}
                   </span>
                   {imageMode && isCharacterConsistencyI2I(selectedModelId) && (
-                    <span className="rounded bg-primary/15 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wide text-primary">
+                    <span className="rounded bg-accent/15 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wide text-accent">
                       ID lock
                     </span>
                   )}
@@ -1367,12 +1375,12 @@ export default function ImageStudio({
                     e.stopPropagation();
                     setDropdownOpen((o) => (o === "ar" ? null : "ar"));
                   }}
-                  className="flex items-center gap-2 px-3 py-2 bg-white/[0.03] hover:bg-white/[0.06] rounded-md transition-all border border-white/[0.03] group whitespace-nowrap"
+                  className="flex items-center gap-2 px-3 py-2 bg-white/[0.03] hover:bg-white/[0.06] rounded-xl transition-all border border-white/[0.03] group whitespace-nowrap"
                 >
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="opacity-40 text-white">
                     <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
                   </svg>
-                  <span className="text-[11px] font-semibold text-white/70 group-hover:text-[#00ff88] transition-colors">
+                  <span className="text-[11px] font-semibold text-white/70 group-hover:text-[#bef264] transition-colors">
                     {selectedAr}
                   </span>
                 </button>
@@ -1380,7 +1388,7 @@ export default function ImageStudio({
                 {dropdownOpen === "ar" && (
                   <div
                     onClick={(e) => e.stopPropagation()}
-                    className="absolute bottom-[calc(100%+12px)] left-0 z-50 bg-[#0a0a0a] rounded-md p-3 max-h-[40vh] overflow-y-auto custom-scrollbar shadow-2xl border border-white/10 min-w-[160px]"
+                    className="absolute bottom-[calc(100%+12px)] left-0 z-50 bg-[#0a0a0a] rounded-full p-3 max-h-[40vh] overflow-y-auto custom-scrollbar shadow-2xl border border-white/10 min-w-[160px]"
                   >
                     <SimpleDropdown
                       title="Aspect Ratio"
@@ -1402,12 +1410,12 @@ export default function ImageStudio({
                       e.stopPropagation();
                       setDropdownOpen((o) => (o === "quality" ? null : "quality"));
                     }}
-                    className="flex items-center gap-2 px-3 py-2 bg-white/[0.03] hover:bg-white/[0.06] rounded-md transition-all border border-white/[0.03] group whitespace-nowrap"
+                    className="flex items-center gap-2 px-3 py-2 bg-white/[0.03] hover:bg-white/[0.06] rounded-xl transition-all border border-white/[0.03] group whitespace-nowrap"
                   >
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="opacity-40 text-white">
                       <path d="M6 2L3 6v15a2 2 0 002 2h14a2 2 0 002-2V6l-3-4H6z" />
                     </svg>
-                    <span className="text-[11px] font-semibold text-white/70 group-hover:text-[#00ff88] transition-colors">
+                    <span className="text-[11px] font-semibold text-white/70 group-hover:text-[#bef264] transition-colors">
                       {selectedQuality || currentResolutions[0]}
                     </span>
                   </button>
@@ -1415,7 +1423,7 @@ export default function ImageStudio({
                   {dropdownOpen === "quality" && (
                     <div
                       onClick={(e) => e.stopPropagation()}
-                      className="absolute bottom-[calc(100%+12px)] left-0 z-50 bg-[#0a0a0a] rounded-md p-3 max-h-[40vh] overflow-y-auto custom-scrollbar shadow-2xl border border-white/[0.05] min-w-[160px]"
+                      className="absolute bottom-[calc(100%+12px)] left-0 z-50 bg-[#0a0a0a] rounded-full p-3 max-h-[40vh] overflow-y-auto custom-scrollbar shadow-2xl border border-white/[0.05] min-w-[160px]"
                     >
                       <SimpleDropdown
                         title="Resolution"
@@ -1430,15 +1438,15 @@ export default function ImageStudio({
               )}
 
               {/* Batch size selector */}
-              <div className="flex items-center gap-1 bg-white/[0.03] rounded-md p-1 border border-white/[0.03]">
+              <div className="flex items-center gap-1 bg-white/[0.03] rounded-full p-1 border border-white/[0.03]">
                 {[1, 2, 3, 4].map((num) => (
                   <button
                     key={num}
                     type="button"
                     onClick={() => setBatchSize(num)}
-                    className={`w-7 h-7 flex items-center justify-center rounded-md text-[10px] font-black transition-all ${
+                    className={`w-7 h-7 flex items-center justify-center rounded-full text-[10px] font-black transition-all ${
                       batchSize === num
-                        ? "bg-[#00ff88] text-black shadow-lg shadow-[#00ff88]/20"
+                        ? "bg-[#bef264] text-black shadow-lg shadow-[#bef264]/20"
                         : "text-white/40 hover:text-white/80 hover:bg-white/5"
                     }`}
                   >
@@ -1453,22 +1461,26 @@ export default function ImageStudio({
               type="button"
               onClick={handleGenerate}
               disabled={generating}
-              className="bg-[#00ff88] text-black px-4 py-2 rounded-md font-medium text-sm hover:bg-[#33ffa3] hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center justify-center gap-2 w-full sm:w-auto shadow-lg shadow-[#00ff88]/10 disabled:opacity-50 disabled:cursor-not-allowed z-10"
+              className="group bg-[#bef264] text-black pl-5 pr-1.5 py-1.5 rounded-xl font-semibold text-sm hover:bg-[#d9f99d] active:scale-[0.98] transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] flex items-center justify-center gap-3 w-full sm:w-auto shadow-[0_10px_30px_-10px_rgba(190,242,100,0.5)] disabled:opacity-50 disabled:cursor-not-allowed z-10"
             >
               {generating ? (
                 <>
                   <span className="animate-spin inline-block text-black">◌</span>
-                  Generating...
+                  <span className="pr-3">Generating…</span>
                 </>
               ) : generateError ? (
-                `Error: ${generateError}`
+                <span className="pr-3">{`Error: ${generateError}`}</span>
               ) : (
                 <>
                   <span>Generate</span>
+                  <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-black/10 transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:translate-x-0.5 group-hover:-translate-y-px group-hover:scale-105" aria-hidden>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M7 17 17 7M8 7h9v9" /></svg>
+                  </span>
                 </>
               )}
             </button>
           </div>
+        </div>
         </div>
       </div>
 
@@ -1480,7 +1492,7 @@ export default function ImageStudio({
         >
           <button
             type="button"
-            className="absolute top-6 right-6 p-3 bg-white/10 hover:bg-white/20 rounded-full text-white transition-colors border border-white/10"
+            className="absolute top-6 right-6 p-3 bg-white/10 hover:bg-white/20 rounded-xl text-white transition-colors border border-white/10"
             onClick={(e) => {
               e.stopPropagation();
               setFullscreenUrl(null);

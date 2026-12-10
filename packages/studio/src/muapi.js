@@ -110,7 +110,7 @@ export async function generateImage(apiKey, params) {
     const modelInfo = getModelById(params.model);
     const endpoint = modelInfo?.endpoint || params.model;
     const payload = { prompt: params.prompt };
-    if (params.aspect_ratio) payload.aspect_ratio = params.aspect_ratio;
+    if (params.aspect_ratio) payload[modelInfo?.aspectField || 'aspect_ratio'] = params.aspect_ratio;
     if (params.resolution) payload.resolution = params.resolution;
     if (params.quality) payload.quality = params.quality;
     if (params.image_url) { 
@@ -136,7 +136,7 @@ export async function generateI2I(apiKey, params) {
         if (imageField === 'images_list') payload.images_list = imagesList;
         else payload[imageField] = imagesList[0];
     }
-    if (params.aspect_ratio) payload.aspect_ratio = params.aspect_ratio;
+    if (params.aspect_ratio) payload[modelInfo?.aspectField || 'aspect_ratio'] = params.aspect_ratio;
     if (params.resolution) payload.resolution = params.resolution;
     if (params.quality) payload.quality = params.quality;
     return submitAndPoll(endpoint, payload, apiKey, params.onRequestId, 60);

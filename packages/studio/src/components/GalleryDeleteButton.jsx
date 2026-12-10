@@ -9,7 +9,7 @@ export default function GalleryDeleteButton({
       title={title}
       aria-label={title}
       onClick={onClick}
-      className={`p-2 bg-black/60 backdrop-blur-md rounded-full text-white transition-all border border-white/10 hover:bg-red-500/90 hover:text-white ${className}`}
+      className={`p-2 bg-black/60 backdrop-blur-md rounded-xl text-white transition-all border border-white/10 hover:bg-red-500/90 hover:text-white ${className}`}
     >
       <svg
         width="14"

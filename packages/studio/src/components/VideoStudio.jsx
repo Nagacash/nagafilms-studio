@@ -17,6 +17,10 @@ import {
   getI2VModelById,
 } from "../models.js";
 import LiveModelDropdown from "./LiveModelDropdown.jsx";
+import StudioEmptyState from "./StudioEmptyState.jsx";
+import { SHOWCASE_CLIPS } from "../showcase.js";
+import StudioSpecStrip from "./StudioSpecStrip.jsx";
+import { useLiveModels, creditLabel } from "../useLiveModels.js";
 import CharacterLibrary from "./CharacterLibrary.jsx";
 import GalleryDeleteButton from "./GalleryDeleteButton.jsx";
 import { AiGeneratedMark, AiFullscreenCaption } from "./AiGeneratedMark.jsx";
@@ -62,7 +66,7 @@ const CheckSvg = () => (
     height="16"
     viewBox="0 0 24 24"
     fill="none"
-    stroke="#00ff88"
+    stroke="#bef264"
     strokeWidth="4"
   >
     <polyline points="20 6 9 17 4 12" />
@@ -92,11 +96,11 @@ const VideoReadySvg = () => (
     fill="none"
     stroke="currentColor"
     strokeWidth="2"
-    className="text-primary"
+    className="text-accent"
   >
     <polygon points="23 7 16 12 23 17 23 7" />
     <rect x="1" y="5" width="15" height="14" rx="2" ry="2" />
-    <polyline points="7 10 10 13 15 8" stroke="#00ff88" strokeWidth="2.5" />
+    <polyline points="7 10 10 13 15 8" stroke="#bef264" strokeWidth="2.5" />
   </svg>
 );
 
@@ -127,7 +131,7 @@ function ControlBtn({ icon, label, onClick, style }) {
       className="flex items-center gap-1.5 md:gap-2.5 px-3 md:px-4 py-2 md:py-2.5 bg-white/5 hover:bg-white/10 rounded-xl md:rounded-2xl transition-all border border-white/5 group whitespace-nowrap"
     >
       {icon}
-      <span className="text-xs font-bold text-white group-hover:text-primary transition-colors">
+      <span className="text-xs font-bold text-white group-hover:text-accent transition-colors">
         {label}
       </span>
       <svg
@@ -179,6 +183,8 @@ export default function VideoStudio({
   const [selectedModelEndpoint, setSelectedModelEndpoint] = useState(
     defaultModel.endpoint || defaultModel.id,
   );
+  const { models: liveCostModels } = useLiveModels(imageMode ? "i2v" : "t2v");
+  const selectedCost = creditLabel(liveCostModels.find((m) => m.id === selectedModel));
   const [selectedAr, setSelectedAr] = useState(
     defaultModel.inputs?.aspect_ratio?.default || "16:9",
   );
@@ -1294,10 +1300,10 @@ export default function VideoStudio({
   return (
     <div
       ref={containerRef}
-      className="w-full h-full flex flex-col items-center justify-center bg-app-bg relative overflow-hidden"
+      className="w-full h-full flex flex-col items-center justify-center bg-app-bg relative overflow-hidden lg:flex-row lg:items-stretch lg:justify-start"
     >
       {/* ── CENTRAL GALLERY AREA ── */}
-      <div className="flex-1 w-full max-w-7xl mx-auto overflow-y-auto custom-scrollbar pb-40 lg:pb-32 px-2">
+      <div className="flex-1 w-full max-w-7xl mx-auto overflow-y-auto custom-scrollbar pb-40 px-2 lg:order-2 lg:max-w-none lg:pb-8 lg:px-6 lg:pt-3">
         {(filmCraftEnabled || motionEnabled) && (filmCraftError || motionError) && (
           <p className="mt-4 text-center text-sm text-red-400">
             {filmCraftError || motionError}
@@ -1314,8 +1320,8 @@ export default function VideoStudio({
                   key={entry.id || idx}
                   className={`relative group rounded-lg overflow-hidden border bg-[#0a0a0a] shadow-xl transition-all duration-300 flex flex-col ${
                     selected
-                      ? "border-primary ring-1 ring-primary/40"
-                      : "border-white/10 hover:border-primary/50"
+                      ? "border-accent ring-1 ring-accent/40"
+                      : "border-white/10 hover:border-accent/50"
                   }`}
                 >
                   <video
@@ -1335,14 +1341,14 @@ export default function VideoStudio({
                   <AiGeneratedMark className="absolute top-2 left-2 z-10" />
                   {canSelect && (
                     <label
-                      className="absolute bottom-3 left-3 z-10 flex items-center gap-2 rounded-md bg-black/70 px-2 py-1 text-[11px] text-white/80 backdrop-blur-md border border-white/10 cursor-pointer"
+                      className="absolute bottom-3 left-3 z-10 flex items-center gap-2 rounded-xl bg-black/70 px-2 py-1 text-[11px] text-white/80 backdrop-blur-md border border-white/10 cursor-pointer"
                       onClick={(e) => e.stopPropagation()}
                     >
                       <input
                         type="checkbox"
                         checked={selected}
                         onChange={() => toggleFilmCraftSelect(entry.id)}
-                        className="accent-[var(--primary,#00ff88)]"
+                        className="accent-[var(--primary,#bef264)]"
                       />
                       Select
                     </label>
@@ -1357,7 +1363,7 @@ export default function VideoStudio({
                         e.stopPropagation();
                         setFullscreenUrl(entry.url);
                       }}
-                      className="p-2 bg-black/60 backdrop-blur-md rounded-full text-white hover:bg-primary hover:text-black transition-all border border-white/10"
+                      className="p-2 bg-black/60 backdrop-blur-md rounded-xl text-white hover:bg-accent hover:text-black transition-all border border-white/10"
                     >
                       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
                         <polyline points="15 3 21 3 21 9" />
@@ -1373,7 +1379,7 @@ export default function VideoStudio({
                         e.stopPropagation();
                         downloadFile(entry.url, `video-${entry.id || idx}.mp4`);
                       }}
-                      className="p-2 bg-black/60 backdrop-blur-md rounded-full text-white hover:bg-primary hover:text-black transition-all border border-white/10"
+                      className="p-2 bg-black/60 backdrop-blur-md rounded-xl text-white hover:bg-accent hover:text-black transition-all border border-white/10"
                     >
                       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
                         <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3" />
@@ -1388,7 +1394,7 @@ export default function VideoStudio({
                           setLastGenerationId(entry.id);
                           handleExtend();
                         }}
-                        className="p-2 bg-black/60 backdrop-blur-md rounded-full text-white hover:bg-primary hover:text-black transition-all border border-white/10"
+                        className="p-2 bg-black/60 backdrop-blur-md rounded-xl text-white hover:bg-accent hover:text-black transition-all border border-white/10"
                       >
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                           <path d="M5 12h14M12 5l7 7-7 7" />
@@ -1411,7 +1417,7 @@ export default function VideoStudio({
                       {entry.prompt || "No prompt provided"}
                     </p>
                     <div className="flex items-center justify-between mt-1 flex-wrap gap-1">
-                      <span className="text-[10px] font-bold text-primary px-2 py-0.5 bg-primary/10 rounded border border-primary/20 whitespace-nowrap">
+                      <span className="text-[10px] font-bold text-accent px-2 py-0.5 bg-accent/10 rounded border border-accent/20 whitespace-nowrap">
                         {entry.model?.replace("-", " ")}
                       </span>
                       <div className="flex gap-2">
@@ -1429,32 +1435,31 @@ export default function VideoStudio({
             })}
           </div>
         ) : (
-          <div className="flex flex-col items-center justify-center h-full animate-fade-in-up transition-all duration-700 min-h-[50vh]">
-            <div className="mb-12 relative group">
-              <div className="absolute inset-0 bg-primary/10 blur-[120px] rounded-full opacity-30 group-hover:opacity-60 transition-opacity duration-1000" />
-              <div className="relative w-24 h-24 md:w-32 md:h-32 bg-white/[0.02] rounded-[2rem] flex items-center justify-center border border-white/[0.05] overflow-hidden backdrop-blur-sm">
-                <div className="w-16 h-16 bg-primary/5 rounded-2xl flex items-center justify-center border border-primary/10 relative z-10 transition-transform duration-500 group-hover:scale-110">
-                  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="text-primary opacity-80">
-                    <polygon points="23 7 16 12 23 17 23 7" />
-                    <rect x="1" y="5" width="15" height="14" rx="2" ry="2" />
-                  </svg>
-                </div>
-                <div className="absolute top-4 right-4 text-[10px] text-primary/40 animate-pulse">✨</div>
-              </div>
-            </div>
-            <h1 className="text-3xl sm:text-5xl md:text-6xl font-extrabold text-white tracking-tight mb-4 text-center px-4">
-              <span className="text-white/40 font-medium">START CREATING WITH</span><br />
-              <span className="text-white">VIDEO STUDIO</span>
-            </h1>
-            <p className="text-white/40 text-sm md:text-base font-medium tracking-wide text-center max-w-lg leading-relaxed">
-              Animate images into stunning AI videos with motion effects
-            </p>
-          </div>
+          <StudioEmptyState
+            label="Video studio"
+            title="Make a video in three steps"
+            subtitle="From a prompt or a reference image to a finished clip."
+            steps={[
+              ["Pick a model", "Choose a model and, optionally, add a reference image."],
+              ["Describe the shot", "Write the scene, then set length, ratio and resolution."],
+              ["Generate and keep", "Download the best take, or tweak the prompt and run again."],
+            ]}
+            ideas={[
+              "Slow crane shot through neon rain, 35mm",
+              "A ship captain turns toward the camera, soft window light",
+              "Brushed gold bracelet rotating on black slate",
+            ]}
+            showcase={SHOWCASE_CLIPS}
+            onPickIdea={(idea) => {
+              setPrompt(idea);
+              textareaRef.current?.focus();
+            }}
+          />
         )}
       </div>
 
       {handoffSelectEnabled && filmCraftSelected.size > 0 && (
-        <div className="absolute bottom-28 left-1/2 z-50 flex -translate-x-1/2 items-center gap-3 rounded-full border border-primary/30 bg-black/85 px-4 py-2 shadow-xl backdrop-blur-md">
+        <div className="absolute bottom-28 left-1/2 z-50 flex -translate-x-1/2 items-center gap-3 rounded-xl border border-accent/30 bg-black/85 px-4 py-2 shadow-xl backdrop-blur-md">
           <span className="text-xs text-white/70">
             {filmCraftSelected.size} clip{filmCraftSelected.size === 1 ? "" : "s"} selected
           </span>
@@ -1463,7 +1468,7 @@ export default function VideoStudio({
               type="button"
               disabled={filmCraftBusy}
               onClick={createFilmCraftProject}
-              className="rounded-full bg-primary px-4 py-1.5 text-xs font-bold text-black disabled:opacity-50"
+              className="rounded-xl bg-accent px-4 py-1.5 text-xs font-bold text-black disabled:opacity-50"
             >
               {filmCraftBusy ? "Creating…" : "Edit in FilmCraft"}
             </button>
@@ -1473,7 +1478,7 @@ export default function VideoStudio({
               type="button"
               disabled={motionBusy}
               onClick={createMotionProject}
-              className="rounded-full border border-primary/50 bg-primary/15 px-4 py-1.5 text-xs font-bold text-primary disabled:opacity-50"
+              className="rounded-xl border border-accent/50 bg-accent/15 px-4 py-1.5 text-xs font-bold text-accent disabled:opacity-50"
             >
               {motionBusy ? "Creating…" : "Open Motion & VFX"}
             </button>
@@ -1489,9 +1494,10 @@ export default function VideoStudio({
       )}
 
       {/* ── BOTTOM PROMPT BAR ── */}
-      <div className="absolute bottom-4 w-full max-w-[95%] lg:max-w-4xl z-40 animate-fade-in-up" style={{ animationDelay: "0.2s" }}>
-        <div className="w-full bg-panel-bg/85 backdrop-blur-3xl rounded-md border border-[#ff6ec7]/15 p-4 flex flex-col gap-2 shadow-2xl shadow-[#ff6ec7]/5">
-          <div className="flex items-center gap-2 px-1">
+      <div className="absolute bottom-4 w-full max-w-[95%] z-40 animate-fade-in-up lg:static lg:order-1 lg:w-[400px] lg:max-w-none lg:shrink-0 lg:h-full lg:p-3 lg:pr-0" style={{ animationDelay: "0.2s" }}>
+        <div className="w-full rounded-[1.75rem] border border-white/10 bg-[var(--bg-panel)]/90 p-4 flex flex-col gap-3 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.9),inset_0_1px_0_rgba(255,255,255,0.06)] backdrop-blur-2xl lg:h-full lg:justify-between">
+          <StudioSpecStrip label="Video" items={[selectedModelName, selectedAr, selectedDuration ? `${selectedDuration}s` : null, selectedResolution]} />
+          <div className="flex items-center gap-2 px-1 lg:flex-wrap lg:items-start">
             {/* Image upload button */}
             <div className="relative flex items-center gap-1.5">
               <input
@@ -1518,7 +1524,7 @@ export default function VideoStudio({
                     ? clearImageUpload()
                     : imageFileInputRef.current?.click()
                 }
-                className={`w-10 h-10 shrink-0 rounded-full border transition-all flex items-center justify-center relative overflow-hidden ${uploadedImageUrls.length ? "border-primary/60 bg-primary/5" : "bg-white/5 border-white/[0.03] hover:bg-white/10 hover:border-primary/40"} group`}
+                className={`w-10 h-10 shrink-0 rounded-xl border transition-all flex items-center justify-center relative overflow-hidden ${uploadedImageUrls.length ? "border-accent/60 bg-accent/5" : "bg-white/5 border-white/[0.03] hover:bg-white/10 hover:border-accent/40"} group`}
               >
                 {imageUploading ? (
                   <div className="flex flex-col items-center justify-center w-full h-full absolute inset-0 bg-black/80 z-20 backdrop-blur-[2px]">
@@ -1541,10 +1547,10 @@ export default function VideoStudio({
                         fill="transparent"
                         strokeDasharray={88}
                         strokeDashoffset={88 - (88 * imageProgress) / 100}
-                        className="text-primary transition-all duration-300"
+                        className="text-accent transition-all duration-300"
                       />
                     </svg>
-                    <span className="absolute text-[9px] font-black text-primary leading-none">
+                    <span className="absolute text-[9px] font-black text-accent leading-none">
                       {imageProgress}%
                     </span>
                   </div>
@@ -1565,7 +1571,7 @@ export default function VideoStudio({
                       fill="none"
                       stroke="currentColor"
                       strokeWidth="2"
-                      className="text-white/40 group-hover:text-primary transition-colors"
+                      className="text-white/40 group-hover:text-accent transition-colors"
                     >
                       <rect
                         x="3"
@@ -1581,7 +1587,7 @@ export default function VideoStudio({
                   )
                 )}
                 {uploadedImageUrls.length > 1 && (
-                  <span className="absolute -bottom-1 -right-1 z-30 rounded-full bg-primary px-1.5 text-[9px] font-black text-black">
+                  <span className="absolute -bottom-1 -right-1 z-30 rounded-full bg-accent px-1.5 text-[9px] font-black text-black">
                     {uploadedImageUrls.length}
                   </span>
                 )}
@@ -1593,7 +1599,7 @@ export default function VideoStudio({
                     type="button"
                     title="Add another reference"
                     onClick={() => imageFileInputRef.current?.click()}
-                    className="h-8 w-8 shrink-0 rounded-full border border-dashed border-white/20 text-white/40 text-sm hover:border-primary/50 hover:text-primary"
+                    className="h-8 w-8 shrink-0 rounded-xl border border-dashed border-white/20 text-white/40 text-sm hover:border-accent/50 hover:text-accent"
                   >
                     +
                   </button>
@@ -1619,7 +1625,7 @@ export default function VideoStudio({
                       ? clearEndImage()
                       : endImageFileInputRef.current?.click()
                   }
-                  className={`w-10 h-10 shrink-0 rounded-full border transition-all flex items-center justify-center relative overflow-hidden ${uploadedEndImageUrl ? "border-primary/60 bg-primary/5" : "bg-white/5 border-white/[0.03] hover:bg-white/10 hover:border-primary/40"} group`}
+                  className={`w-10 h-10 shrink-0 rounded-xl border transition-all flex items-center justify-center relative overflow-hidden ${uploadedEndImageUrl ? "border-accent/60 bg-accent/5" : "bg-white/5 border-white/[0.03] hover:bg-white/10 hover:border-accent/40"} group`}
                 >
                   {endImageUploading ? (
                     <div className="flex flex-col items-center justify-center w-full h-full absolute inset-0 bg-black/80 z-20 backdrop-blur-[2px]">
@@ -1634,10 +1640,10 @@ export default function VideoStudio({
                           fill="transparent"
                           strokeDasharray={88}
                           strokeDashoffset={88 - (88 * endImageProgress) / 100}
-                          className="text-primary transition-all duration-300"
+                          className="text-accent transition-all duration-300"
                         />
                       </svg>
-                      <span className="absolute text-[9px] font-black text-primary leading-none">
+                      <span className="absolute text-[9px] font-black text-accent leading-none">
                         {endImageProgress}%
                       </span>
                     </div>
@@ -1651,14 +1657,14 @@ export default function VideoStudio({
                     />
                   ) : (
                     !endImageUploading && (
-                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="text-white/40 group-hover:text-primary transition-colors">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="text-white/40 group-hover:text-accent transition-colors">
                         <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
                         <circle cx="8.5" cy="8.5" r="1.5" />
                         <polyline points="21 15 16 10 5 21" />
                       </svg>
                     )
                   )}
-                  <span className="absolute top-0.5 left-0.5 px-1 h-3.5 bg-black/60 rounded-md text-[7px] font-black text-primary leading-none flex items-center justify-center pointer-events-none">
+                  <span className="absolute top-0.5 left-0.5 px-1 h-3.5 bg-black/60 rounded-xl text-[7px] font-black text-accent leading-none flex items-center justify-center pointer-events-none">
                     END
                   </span>
                 </button>
@@ -1686,7 +1692,7 @@ export default function VideoStudio({
                     ? clearVideoUpload()
                     : videoFileInputRef.current?.click()
                 }
-                className={`w-10 h-10 shrink-0 rounded-full border transition-all flex items-center justify-center relative overflow-hidden ${uploadedVideoUrl ? "border-primary/60 bg-white/5" : "bg-white/[0.03] border-white/[0.03] hover:bg-white/10 hover:border-primary/40"} group`}
+                className={`w-10 h-10 shrink-0 rounded-xl border transition-all flex items-center justify-center relative overflow-hidden ${uploadedVideoUrl ? "border-accent/60 bg-white/5" : "bg-white/[0.03] border-white/[0.03] hover:bg-white/10 hover:border-accent/40"} group`}
               >
                 {videoUploading ? (
                   <div className="flex flex-col items-center justify-center w-full h-full absolute inset-0 bg-black/80 z-20 backdrop-blur-[2px]">
@@ -1709,10 +1715,10 @@ export default function VideoStudio({
                         fill="transparent"
                         strokeDasharray={88}
                         strokeDashoffset={88 - (88 * videoProgress) / 100}
-                        className="text-primary transition-all duration-300"
+                        className="text-accent transition-all duration-300"
                       />
                     </svg>
-                    <span className="absolute text-[9px] font-black text-primary leading-none">
+                    <span className="absolute text-[9px] font-black text-accent leading-none">
                       {videoProgress}%
                     </span>
                   </div>
@@ -1723,13 +1729,13 @@ export default function VideoStudio({
                     muted
                   />
                 ) : (
-                  <VideoIconSvg className="text-white/40 group-hover:text-primary transition-colors" />
+                  <VideoIconSvg className="text-white/40 group-hover:text-accent transition-colors" />
                 )}
               </button>
             </div>
 
             {/* Prompt textarea */}
-            <div className="flex-1 flex flex-col gap-1">
+            <div className="flex-1 flex flex-col gap-1 lg:order-last lg:basis-full lg:rounded-2xl lg:bg-white/[0.03] lg:p-3 lg:ring-1 lg:ring-white/5">
               <textarea
                 ref={textareaRef}
                 value={prompt}
@@ -1737,14 +1743,14 @@ export default function VideoStudio({
                 placeholder={promptPlaceholder}
                 disabled={promptDisabled}
                 rows={1}
-                className="w-full bg-transparent border-none text-white text-sm placeholder:text-white/10 focus:outline-none resize-none pt-1 leading-relaxed min-h-[40px] max-h-[150px] md:max-h-[250px] overflow-y-auto custom-scrollbar disabled:opacity-40"
+                className="w-full bg-transparent border-none text-white text-sm placeholder:text-white/30 focus:outline-none resize-none pt-1 leading-relaxed min-h-[40px] max-h-[150px] md:max-h-[250px] lg:min-h-[180px] lg:max-h-[40vh] overflow-y-auto custom-scrollbar disabled:opacity-40"
               />
             </div>
           </div>
 
           {/* Extend banner */}
           {isExtendMode && (
-            <div className="flex items-center gap-2 px-3 py-1.5 mx-3 bg-primary/5 border border-primary/10 rounded-lg text-[10px] text-primary/80 font-medium tracking-tight">
+            <div className="flex items-center gap-2 px-3 py-1.5 mx-3 bg-accent/5 border border-accent/10 rounded-lg text-[10px] text-accent/80 font-medium tracking-tight">
               <svg
                 width="13"
                 height="13"
@@ -1760,21 +1766,21 @@ export default function VideoStudio({
           )}
 
           {/* Bottom row: controls + generate */}
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 pt-2 border-t border-white/[0.03] relative">
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 pt-2 relative lg:flex-col lg:items-stretch">
             <div className="flex items-center gap-2 relative flex-wrap pb-1 md:pb-0">
               {/* Model btn */}
               <div className="relative">
                 <button
                   type="button"
                   onClick={toggleDropdown("model")}
-                  className="flex items-center gap-2 px-3 py-2 bg-white/[0.03] hover:bg-white/[0.06] rounded-md transition-all border border-white/[0.03] group whitespace-nowrap"
+                  className="flex items-center gap-2 px-3 py-2 bg-white/[0.04] hover:bg-white/[0.08] rounded-xl transition-all border border-white/[0.03] group whitespace-nowrap"
                 >
-                  <div className="w-4 h-4 bg-[#00ff88] rounded flex items-center justify-center shadow-lg shadow-[#00ff88]/10">
+                  <div className="w-4 h-4 bg-[#bef264] rounded flex items-center justify-center shadow-lg shadow-[#bef264]/10">
                     <span className="text-[9px] font-bold text-black uppercase">
                       V
                     </span>
                   </div>
-                  <span className="text-xs font-semibold text-white/70 group-hover:text-[#00ff88] transition-colors">
+                  <span className="text-xs font-semibold text-white/70 group-hover:text-[#bef264] transition-colors">
                     {selectedModelName}
                   </span>
                   <span className="text-[9px] font-mono text-white/25 hidden sm:inline">
@@ -1824,7 +1830,7 @@ export default function VideoStudio({
                   <button
                     type="button"
                     onClick={toggleDropdown("ar")}
-                    className="flex items-center gap-2 px-3 py-2 bg-white/[0.03] hover:bg-white/[0.06] rounded-md transition-all border border-white/[0.03] group whitespace-nowrap"
+                    className="flex items-center gap-2 px-3 py-2 bg-white/[0.04] hover:bg-white/[0.08] rounded-xl transition-all border border-white/[0.03] group whitespace-nowrap"
                   >
                     <svg
                       width="14"
@@ -1844,7 +1850,7 @@ export default function VideoStudio({
                         ry="2"
                       />
                     </svg>
-                    <span className="text-[11px] font-semibold text-white/70 group-hover:text-[#00ff88] transition-colors">
+                    <span className="text-[11px] font-semibold text-white/70 group-hover:text-[#bef264] transition-colors">
                       {selectedAr}
                     </span>
                   </button>
@@ -1886,7 +1892,7 @@ export default function VideoStudio({
                   <button
                     type="button"
                     onClick={toggleDropdown("duration")}
-                    className="flex items-center gap-2 px-3 py-2 bg-white/[0.03] hover:bg-white/[0.06] rounded-md transition-all border border-white/[0.03] group whitespace-nowrap"
+                    className="flex items-center gap-2 px-3 py-2 bg-white/[0.04] hover:bg-white/[0.08] rounded-xl transition-all border border-white/[0.03] group whitespace-nowrap"
                   >
                     <svg
                       width="14"
@@ -1900,7 +1906,7 @@ export default function VideoStudio({
                       <circle cx="12" cy="12" r="10" />
                       <polyline points="12 6 12 12 16 14" />
                     </svg>
-                    <span className="text-xs font-semibold text-white/70 group-hover:text-[#00ff88] transition-colors">
+                    <span className="text-xs font-semibold text-white/70 group-hover:text-[#bef264] transition-colors">
                       {selectedDuration}s
                     </span>
                   </button>
@@ -1908,7 +1914,7 @@ export default function VideoStudio({
                     <div
                       ref={dropdownRef}
                       onClick={(e) => e.stopPropagation()}
-                      className="absolute bottom-[calc(100%+12px)] left-0 z-50 bg-[#0a0a0a] rounded-md p-3 shadow-2xl border border-white/10 min-w-[140px]"
+                      className="absolute bottom-[calc(100%+12px)] left-0 z-50 bg-[#0a0a0a] rounded-xl p-3 shadow-2xl border border-white/10 min-w-[140px]"
                     >
                       <div className="text-xs font-bold text-white/20 border-b border-white/[0.03] mb-2">
                         Duration
@@ -1917,7 +1923,7 @@ export default function VideoStudio({
                         {getCurrentDurations(selectedModel).map((d) => (
                           <div
                             key={d}
-                            className="flex items-center justify-between p-2 hover:bg-white/5 rounded-md cursor-pointer transition-all group/opt"
+                            className="flex items-center justify-between p-2 hover:bg-white/5 rounded-xl cursor-pointer transition-all group/opt"
                             onClick={(e) => {
                               e.stopPropagation();
                               setSelectedDuration(d);
@@ -1942,7 +1948,7 @@ export default function VideoStudio({
                   <button
                     type="button"
                     onClick={toggleDropdown("resolution")}
-                    className="flex items-center gap-2 px-3 py-2 bg-white/[0.03] hover:bg-white/[0.06] rounded-md transition-all border border-white/[0.03] group whitespace-nowrap"
+                    className="flex items-center gap-2 px-3 py-2 bg-white/[0.04] hover:bg-white/[0.08] rounded-xl transition-all border border-white/[0.03] group whitespace-nowrap"
                   >
                     <svg
                       width="14"
@@ -1955,7 +1961,7 @@ export default function VideoStudio({
                     >
                       <path d="M6 2L3 6v15a2 2 0 002 2h14a2 2 0 002-2V6l-3-4H6z" />
                     </svg>
-                    <span className="text-[11px] font-semibold text-white/70 group-hover:text-[#00ff88] transition-colors">
+                    <span className="text-[11px] font-semibold text-white/70 group-hover:text-[#bef264] transition-colors">
                       {selectedResolution || "720p"}
                     </span>
                   </button>
@@ -1963,7 +1969,7 @@ export default function VideoStudio({
                     <div
                       ref={dropdownRef}
                       onClick={(e) => e.stopPropagation()}
-                      className="absolute bottom-[calc(100%+12px)] left-0 z-50 bg-[#0a0a0a] rounded-md p-3 shadow-2xl border border-white/[0.05] min-w-[140px]"
+                      className="absolute bottom-[calc(100%+12px)] left-0 z-50 bg-[#0a0a0a] rounded-xl p-3 shadow-2xl border border-white/[0.05] min-w-[140px]"
                     >
                       <div className="text-xs font-bold text-white/20 border-b border-white/[0.03] mb-2">
                         Resolution
@@ -1997,20 +2003,26 @@ export default function VideoStudio({
               type="button"
               onClick={handleGenerate}
               disabled={generating}
-              className="bg-[#00ff88] text-black px-4 py-2 rounded-md font-medium text-sm hover:bg-[#33ffa3] hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center justify-center gap-2 w-full sm:w-auto shadow-lg shadow-[#00ff88]/10 disabled:opacity-50 disabled:cursor-not-allowed"
+              className="group bg-[#bef264] text-black pl-5 pr-1.5 py-1.5 rounded-xl font-semibold text-sm hover:bg-[#d9f99d] active:scale-[0.98] transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] flex items-center justify-center gap-3 w-full sm:w-auto lg:w-full shadow-[0_10px_30px_-10px_rgba(190,242,100,0.5)] disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {generating ? (
                 <>
-                  <span className="animate-spin inline-block text-black">
-                    ◌
-                  </span>{" "}
-                  Generating...
+                  <span className="animate-spin inline-block text-black">◌</span>
+                  <span className="pr-3">Generating…</span>
                 </>
               ) : generateError ? (
-                `Error: ${generateError}`
+                <span className="pr-3">{`Error: ${generateError}`}</span>
               ) : (
                 <>
                   <span>Generate</span>
+                  {selectedCost && (
+                    <span className="rounded-full bg-black/10 px-2.5 py-1 text-xs font-semibold tabular-nums">
+                      {selectedCost}
+                    </span>
+                  )}
+                  <span className="ml-auto flex h-8 w-8 items-center justify-center rounded-xl bg-black/10 transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:translate-x-0.5 group-hover:-translate-y-px group-hover:scale-105" aria-hidden>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M7 17 17 7M8 7h9v9" /></svg>
+                  </span>
                 </>
               )}
             </button>
@@ -2026,7 +2038,7 @@ export default function VideoStudio({
         >
           <button
             type="button"
-            className="absolute top-6 right-6 p-3 bg-white/10 hover:bg-white/20 rounded-full text-white transition-colors border border-white/10"
+            className="absolute top-6 right-6 p-3 bg-white/10 hover:bg-white/20 rounded-xl text-white transition-colors border border-white/10"
             onClick={(e) => {
               e.stopPropagation();
               setFullscreenUrl(null);

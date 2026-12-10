@@ -77,7 +77,7 @@ export default function StudioTabMoodStrip({ aesthetic }) {
   return (
     <div
       ref={stripRef}
-      className="relative z-10 h-32 flex-shrink-0 overflow-hidden border-b border-[#ff6ec7]/20 sm:h-40"
+      className="relative z-10 mx-auto mt-3 hidden h-24 w-[calc(100%-1.5rem)] max-w-[1680px] flex-shrink-0 overflow-hidden rounded-[1.75rem] ring-1 ring-white/10 sm:block sm:h-28"
       aria-hidden
     >
       <div className="absolute inset-0 overflow-hidden">
@@ -91,7 +91,7 @@ export default function StudioTabMoodStrip({ aesthetic }) {
               >
                 {renderMedia(frame)}
                 {i > 0 && (
-                  <div className="pointer-events-none absolute inset-y-0 left-0 z-[1] w-px bg-[#ff6ec7]/25" />
+                  <div className="pointer-events-none absolute inset-y-0 left-0 z-[1] w-px bg-[#ffffff]/25" />
                 )}
               </div>
             ))}

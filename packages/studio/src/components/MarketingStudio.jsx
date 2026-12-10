@@ -14,7 +14,7 @@ const SCROLLBAR_STYLE = `
     background: transparent;
   }
   .custom-scrollbar-thin::-webkit-scrollbar-thumb {
-    background: rgba(255, 255, 255, 0.1);
+    background: rgba(255,255,255, 0.1);
     border-radius: 10px;
   }
   .custom-scrollbar-thin::-webkit-scrollbar-thumb:hover {
@@ -25,7 +25,7 @@ const SCROLLBAR_STYLE = `
 // ── Icons ────────────────────────────────────────────────────────────────────
 
 const CheckSvg = () => (
-  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#00ff88" strokeWidth="4">
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#bef264" strokeWidth="4">
     <polyline points="20 6 9 17 4 12" />
   </svg>
 );
@@ -107,7 +107,7 @@ function UploadSlot({ icon, url, progress, label, onUpload, onClear, multiple = 
         onClick={() => inputRef.current?.click()}
         title={`Upload ${label}`}
         className={`relative w-10 h-10 rounded-full border transition-all flex items-center justify-center cursor-pointer ${
-          url ? 'border-primary/40 bg-primary/5' : 'border-white/5 bg-white/5 hover:bg-white/10 hover:border-white/20'
+          url ? 'border-accent/40 bg-accent/5' : 'border-white/5 bg-white/5 hover:bg-white/10 hover:border-white/20'
         }`}
       >
         <input 
@@ -121,14 +121,14 @@ function UploadSlot({ icon, url, progress, label, onUpload, onClear, multiple = 
         
         {progress > 0 && progress < 100 ? (
           <div className="absolute inset-0 bg-black/60 rounded-full flex items-center justify-center z-10">
-            <span className="text-[8px] font-black text-primary">{progress}%</span>
+            <span className="text-[8px] font-black text-accent">{progress}%</span>
           </div>
         ) : url ? (
           <div className="w-full h-full rounded-full overflow-hidden border border-black/20">
             <img src={url} className="w-full h-full object-cover" alt={label} />
           </div>
         ) : (
-          <div className="text-white/40 group-hover:text-primary transition-colors">
+          <div className="text-white/40 group-hover:text-accent transition-colors">
             {icon}
           </div>
         )}
@@ -137,7 +137,7 @@ function UploadSlot({ icon, url, progress, label, onUpload, onClear, multiple = 
         {url && !multiple && (
           <button 
             onClick={(e) => { e.stopPropagation(); onClear(); }}
-            className="absolute -top-1 -right-1 w-4 h-4 bg-red-500 text-white rounded-full flex items-center justify-center opacity-0 group-hover/slot:opacity-100 transition-opacity shadow-lg"
+            className="absolute -top-1 -right-1 w-4 h-4 bg-red-500 text-white rounded-xl flex items-center justify-center opacity-0 group-hover/slot:opacity-100 transition-opacity shadow-lg"
           >
             <CloseSvg />
           </button>
@@ -173,7 +173,7 @@ function Dropdown({ isOpen, title, items, selectedId, onSelect, onClose, isVideo
             key={item.id}
             onClick={() => onSelect(item)}
             className={`relative rounded overflow-hidden border-2 transition-all group cursor-pointer ${
-              selectedId === item.id || selectedId === item.url ? 'border-primary shadow-glow' : 'border-white/5 hover:border-white/20'
+              selectedId === item.id || selectedId === item.url ? 'border-accent shadow-[0_10px_40px_-12px_rgba(190,242,100,0.35)]' : 'border-white/5 hover:border-white/20'
             }`}
           >
             {isVideo ? (
@@ -185,7 +185,7 @@ function Dropdown({ isOpen, title, items, selectedId, onSelect, onClose, isVideo
               <span className="text-[9px] font-black text-white uppercase tracking-tight">{item.name}</span>
             </div>
             {(selectedId === item.id || selectedId === item.url) && (
-              <div className="absolute top-1.5 right-1.5 w-4 h-4 bg-primary rounded-full flex items-center justify-center shadow-lg">
+              <div className="absolute top-1.5 right-1.5 w-4 h-4 bg-accent rounded-full flex items-center justify-center shadow-lg">
                 <CheckSvg />
               </div>
             )}
@@ -221,7 +221,7 @@ function SimpleDropdown({ isOpen, title, options, selected, onSelect, onClose })
           key={opt}
           onClick={() => { onSelect(opt); onClose(); }}
           className={`w-full text-left px-4 py-2 rounded text-xs font-bold transition-all flex items-center justify-between ${
-            selected === opt ? 'bg-primary text-black' : 'text-white/60 hover:bg-white/5 hover:text-white'
+            selected === opt ? 'bg-accent text-black' : 'text-white/60 hover:bg-white/5 hover:text-white'
           }`}
         >
           <span>{opt}</span>
@@ -383,7 +383,7 @@ export default function MarketingStudio({ apiKey, droppedFiles, onFilesHandled }
         {history.length > 0 ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 animate-fade-in-up">
             {history.map((entry, idx) => (
-              <div key={entry.id} className="relative group rounded-lg overflow-hidden border border-white/10 bg-[#0a0a0a] shadow-xl hover:border-primary/50 transition-all duration-300 flex flex-col">
+              <div key={entry.id} className="relative group rounded-lg overflow-hidden border border-white/10 bg-[#0a0a0a] shadow-xl hover:border-accent/50 transition-all duration-300 flex flex-col">
                 <video 
                   src={entry.url} 
                   className="w-full aspect-video object-cover cursor-pointer hover:opacity-80 transition-opacity" 
@@ -396,7 +396,7 @@ export default function MarketingStudio({ apiKey, droppedFiles, onFilesHandled }
                 <div className="absolute top-2 right-2 flex flex-col gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
                    <button
                     onClick={(e) => { e.stopPropagation(); downloadFile(entry.url, `marketing-ad-${entry.id}.mp4`); }}
-                    className="p-2 bg-black/60 backdrop-blur-md rounded-full text-white hover:bg-primary hover:text-black transition-all border border-white/10"
+                    className="p-2 bg-black/60 backdrop-blur-md rounded-xl text-white hover:bg-accent hover:text-black transition-all border border-white/10"
                     title="Download"
                    >
                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
@@ -414,7 +414,7 @@ export default function MarketingStudio({ apiKey, droppedFiles, onFilesHandled }
                 <div className="p-3 bg-black/80 backdrop-blur-sm border-t border-white/5 flex flex-col gap-1.5 flex-1">
                   <p className="text-white/60 text-[10px] line-clamp-2 leading-relaxed font-medium">{entry.prompt}</p>
                   <div className="flex items-center justify-between mt-auto">
-                    <span className="text-[9px] font-black text-primary px-2 py-0.5 bg-primary/10 rounded border border-primary/20 uppercase tracking-tighter">
+                    <span className="text-[9px] font-black text-accent px-2 py-0.5 bg-accent/10 rounded border border-accent/20 uppercase tracking-tighter">
                       {entry.format}
                     </span>
                     <span className="text-[9px] text-white/30 font-bold">{new Date(entry.timestamp).toLocaleDateString()}</span>
@@ -426,10 +426,10 @@ export default function MarketingStudio({ apiKey, droppedFiles, onFilesHandled }
         ) : (
           <div className="h-full flex flex-col items-center justify-center animate-fade-in-up transition-all duration-700">
              <div className="mb-12 relative group">
-                <div className="absolute inset-0 bg-primary/10 blur-[120px] rounded-full opacity-30 group-hover:opacity-60 transition-opacity duration-1000" />
+                <div className="absolute inset-0 bg-accent/10 blur-[120px] rounded-xl opacity-30 group-hover:opacity-60 transition-opacity duration-1000" />
                 <div className="relative w-24 h-24 md:w-32 md:h-32 bg-white/[0.02] rounded-[2rem] flex items-center justify-center border border-white/[0.05] overflow-hidden backdrop-blur-sm">
-                  <div className="w-16 h-16 bg-primary/5 rounded-2xl flex items-center justify-center border border-primary/10 relative z-10 transition-transform duration-500 group-hover:scale-110 shadow-inner">
-                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#00ff88" strokeWidth="1.5">
+                  <div className="w-16 h-16 bg-accent/5 rounded-2xl flex items-center justify-center border border-accent/10 relative z-10 transition-transform duration-500 group-hover:scale-110 shadow-inner">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#bef264" strokeWidth="1.5">
                       <rect x="2" y="3" width="20" height="14" rx="2" ry="2" />
                       <line x1="8" y1="21" x2="16" y2="21" />
                       <line x1="12" y1="17" x2="12" y2="21" />
@@ -459,7 +459,7 @@ export default function MarketingStudio({ apiKey, droppedFiles, onFilesHandled }
                   <img src={img} className="w-9 h-9 rounded-full object-cover border border-white/10" />
                   <button 
                     onClick={() => setAdditionalImages(prev => prev.filter((_, i) => i !== idx))}
-                    className="absolute -top-1 -right-1 w-3.5 h-3.5 bg-black/80 text-white rounded-full flex items-center justify-center opacity-0 group-hover/img:opacity-100 transition-opacity border border-white/10"
+                    className="absolute -top-1 -right-1 w-3.5 h-3.5 bg-black/80 text-white rounded-xl flex items-center justify-center opacity-0 group-hover/img:opacity-100 transition-opacity border border-white/10"
                   >
                     <CloseSvg />
                   </button>
@@ -524,12 +524,12 @@ export default function MarketingStudio({ apiKey, droppedFiles, onFilesHandled }
               <div className="relative">
                 <button
                   onClick={(e) => { e.stopPropagation(); setDropdown(dropdown === 'format' ? null : 'format'); }}
-                  className={`flex items-center gap-2 px-3 py-2 bg-white/[0.03] hover:bg-white/[0.08] rounded border transition-all group whitespace-nowrap ${dropdown === 'format' ? 'border-primary/50' : 'border-white/5'}`}
+                  className={`flex items-center gap-2 px-3 py-2 bg-white/[0.03] hover:bg-white/[0.08] rounded border transition-all group whitespace-nowrap ${dropdown === 'format' ? 'border-accent/50' : 'border-white/5'}`}
                 >
-                  <div className="w-4 h-4 bg-primary/10 rounded flex items-center justify-center border border-primary/20">
-                    <span className="text-[8px] font-black text-primary uppercase">U</span>
+                  <div className="w-4 h-4 bg-accent/10 rounded flex items-center justify-center border border-accent/20">
+                    <span className="text-[8px] font-black text-accent uppercase">U</span>
                   </div>
-                  <span className="text-sm font-bold text-white/70 group-hover:text-primary transition-colors">{params.format}</span>
+                  <span className="text-sm font-bold text-white/70 group-hover:text-accent transition-colors">{params.format}</span>
                   <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="4" className="opacity-20 group-hover:opacity-100 transition-opacity"><path d="M6 9l6 6 6-6" /></svg>
                 </button>
                 <Dropdown 
@@ -547,12 +547,12 @@ export default function MarketingStudio({ apiKey, droppedFiles, onFilesHandled }
               <div className="relative">
                 <button
                   onClick={(e) => { e.stopPropagation(); setDropdown(dropdown === 'avatar' ? null : 'avatar'); }}
-                  className={`flex items-center gap-2 px-3 py-2 bg-white/[0.03] hover:bg-white/[0.08] rounded border transition-all group whitespace-nowrap ${dropdown === 'avatar' ? 'border-primary/50' : 'border-white/5'}`}
+                  className={`flex items-center gap-2 px-3 py-2 bg-white/[0.03] hover:bg-white/[0.08] rounded border transition-all group whitespace-nowrap ${dropdown === 'avatar' ? 'border-accent/50' : 'border-white/5'}`}
                 >
                   <div className="w-4 h-4 rounded-full overflow-hidden border border-white/20 shadow-inner">
                     <img src={avatarImage || ASSETS.avatar[0].url} className="w-full h-full object-cover" />
                   </div>
-                  <span className="text-sm font-bold text-white/70 group-hover:text-primary transition-colors">
+                  <span className="text-sm font-bold text-white/70 group-hover:text-accent transition-colors">
                     {ASSETS.avatar.find(a => a.url === avatarImage)?.name || "Select Avatar"}
                   </span>
                   <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="4" className="opacity-20 group-hover:opacity-100 transition-opacity"><path d="M6 9l6 6 6-6" /></svg>
@@ -572,7 +572,7 @@ export default function MarketingStudio({ apiKey, droppedFiles, onFilesHandled }
                 <div key={key} className="relative">
                   <button
                     onClick={(e) => { e.stopPropagation(); setDropdown(dropdown === key ? null : key); }}
-                    className={`px-3 py-2 bg-white/[0.03] hover:bg-white/[0.08] rounded border transition-all text-sm font-bold ${dropdown === key ? 'border-primary/50 text-primary' : 'border-white/5 text-white/70'}`}
+                    className={`px-3 py-2 bg-white/[0.03] hover:bg-white/[0.08] rounded border transition-all text-sm font-bold ${dropdown === key ? 'border-accent/50 text-accent' : 'border-white/5 text-white/70'}`}
                   >
                     {key === 'duration' ? `${params[key]}s` : params[key]}
                   </button>
@@ -591,7 +591,7 @@ export default function MarketingStudio({ apiKey, droppedFiles, onFilesHandled }
             <button
               onClick={handleGenerate}
               disabled={isGenerating}
-              className="bg-primary text-black px-8 py-2.5 rounded font-bold text-base hover:bg-[#33ffa3] hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center justify-center gap-3 shadow-glow disabled:opacity-50 disabled:grayscale z-10"
+              className="bg-accent text-black px-8 py-2.5 rounded font-bold text-base hover:bg-[#d9f99d] hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center justify-center gap-3 shadow-[0_10px_40px_-12px_rgba(190,242,100,0.35)] disabled:opacity-50 disabled:grayscale z-10"
             >
               {isGenerating ? (
                 <>
@@ -609,7 +609,7 @@ export default function MarketingStudio({ apiKey, droppedFiles, onFilesHandled }
       {/* Fullscreen Preview */}
       {fullscreenUrl && (
         <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/95 backdrop-blur-sm animate-fade-in" onClick={() => setFullscreenUrl(null)}>
-          <button className="absolute top-6 right-6 p-3 bg-white/10 hover:bg-white/20 rounded-full text-white border border-white/10 transition-colors shadow-2xl"><CloseSvg /></button>
+          <button className="absolute top-6 right-6 p-3 bg-white/10 hover:bg-white/20 rounded-xl text-white border border-white/10 transition-colors shadow-2xl"><CloseSvg /></button>
           <video src={fullscreenUrl} controls autoPlay className="max-w-[95vw] max-h-[95vh] rounded-lg shadow-4xl animate-scale-up" onClick={e => e.stopPropagation()} />
           <AiFullscreenCaption />
         </div>
