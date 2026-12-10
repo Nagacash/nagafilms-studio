@@ -214,6 +214,8 @@ export default function VideoStudio({
   const [uploadedImageUrl, setUploadedImageUrl] = useState(null);
   const [uploadedImageUrls, setUploadedImageUrls] = useState([]);
   const [imageUploading, setImageUploading] = useState(false);
+  const [imagePickerOpen, setImagePickerOpen] = useState(false);
+  const [imageStudioOutputs, setImageStudioOutputs] = useState([]);
   const [uploadedEndImageUrl, setUploadedEndImageUrl] = useState(null);
   const [endImageUploading, setEndImageUploading] = useState(false);
   const [endImageProgress, setEndImageProgress] = useState(0);
@@ -538,6 +540,33 @@ export default function VideoStudio({
       setImageUploading(false);
       setImageProgress(0);
     }
+  };
+
+  // Image studio outputs live in its own saved history; read them directly so a
+  // generated image can be used as a reference without downloading and re-uploading.
+  const openImagePicker = () => {
+    try {
+      const saved = JSON.parse(localStorage.getItem("hg_image_studio_persistent") || "{}");
+      setImageStudioOutputs((saved.localHistory || []).filter((e) => e && e.url).slice(0, 24));
+    } catch {
+      setImageStudioOutputs([]);
+    }
+    setImagePickerOpen((open) => !open);
+  };
+
+  const pickImageStudioOutput = (url) => {
+    const limit = imageMode ? getMaxImagesForI2VModel(selectedModel) : 1;
+    setUploadedImageUrls((prev) => {
+      const next = limit === 1 ? [url] : [...prev, url].slice(0, Math.max(1, limit));
+      setUploadedImageUrl(next[0] || null);
+      return next;
+    });
+    setUploadedVideoUrl(null);
+    setUploadedVideoName(null);
+    setV2vMode(false);
+    applyImageUploadModeSwitch();
+    setPromptDisabled(false);
+    setImagePickerOpen(false);
   };
 
   const processDroppedVideo = async (file) => {
@@ -1499,6 +1528,36 @@ export default function VideoStudio({
         <div className="w-full rounded-[1.75rem] border border-white/10 bg-[var(--bg-panel)]/90 p-4 flex flex-col gap-3 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.9),inset_0_1px_0_rgba(255,255,255,0.06)] backdrop-blur-2xl lg:h-full lg:justify-between">
           <StudioSpecStrip label="Video" items={[selectedModelName, selectedAr, selectedDuration ? `${selectedDuration}s` : null, selectedResolution]} />
           <div className="flex items-center gap-2 px-1 lg:flex-wrap lg:items-start">
+            {/* Pick a generated image from Image studio */}
+            <div className="relative flex items-center">
+              <button
+                type="button"
+                title="Use an image you generated in Image Studio"
+                onClick={openImagePicker}
+                className="h-10 shrink-0 rounded-xl border border-white/[0.03] bg-white/5 px-3 text-[11px] font-semibold text-white/70 transition-all hover:bg-white/10 hover:border-accent/40"
+              >
+                From Image Studio
+              </button>
+              {imagePickerOpen && (
+                <div className="absolute bottom-full left-0 z-50 mb-2 grid max-h-64 w-72 grid-cols-3 gap-1.5 overflow-auto rounded-2xl border border-white/10 bg-[var(--bg-panel)] p-2 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.9)]">
+                  {imageStudioOutputs.length === 0 ? (
+                    <p className="col-span-3 p-2 text-[11px] text-white/50">No Image Studio outputs in this browser yet.</p>
+                  ) : (
+                    imageStudioOutputs.map((entry, i) => (
+                      <button
+                        key={entry.id ?? entry.url ?? i}
+                        type="button"
+                        title={entry.prompt || "Generated image"}
+                        onClick={() => pickImageStudioOutput(entry.url)}
+                        className="aspect-square overflow-hidden rounded-lg border border-white/10 hover:border-accent/60"
+                      >
+                        <img src={entry.url} alt="" className="h-full w-full object-cover" />
+                      </button>
+                    ))
+                  )}
+                </div>
+              )}
+            </div>
             {/* Image upload button */}
             <div className="relative flex items-center gap-1.5">
               <input
