@@ -109,6 +109,46 @@ async function main() {
   await sql`CREATE INDEX IF NOT EXISTS generations_user_created_idx ON generations (user_id, created_at DESC)`;
   await sql`CREATE INDEX IF NOT EXISTS generations_muapi_req_idx ON generations (muapi_request_id)`;
 
+  // --- MCP gateway: OAuth sign-in + hashed access tokens ---
+  await sql`ALTER TABLE generations ADD COLUMN IF NOT EXISTS api_token_id uuid`;
+  await sql`CREATE INDEX IF NOT EXISTS generations_api_token_idx ON generations (api_token_id, created_at)`;
+  await sql`
+    CREATE TABLE IF NOT EXISTS oauth_clients (
+      id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+      name text NOT NULL,
+      redirect_uris jsonb NOT NULL,
+      created_at timestamptz NOT NULL DEFAULT now()
+    )
+  `;
+  await sql`
+    CREATE TABLE IF NOT EXISTS oauth_codes (
+      code_hash text PRIMARY KEY,
+      client_id uuid NOT NULL,
+      user_id uuid NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      redirect_uri text NOT NULL,
+      code_challenge text NOT NULL,
+      expires_at timestamptz NOT NULL,
+      used_at timestamptz
+    )
+  `;
+  await sql`
+    CREATE TABLE IF NOT EXISTS api_tokens (
+      id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+      user_id uuid NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      client_id uuid NOT NULL,
+      label text,
+      access_hash text NOT NULL UNIQUE,
+      refresh_hash text NOT NULL UNIQUE,
+      access_expires_at timestamptz NOT NULL,
+      refresh_expires_at timestamptz NOT NULL,
+      daily_cap_credits integer NOT NULL DEFAULT 100,
+      revoked_at timestamptz,
+      last_used_at timestamptz,
+      created_at timestamptz NOT NULL DEFAULT now()
+    )
+  `;
+  await sql`CREATE INDEX IF NOT EXISTS api_tokens_user_idx ON api_tokens (user_id)`;
+
   await sql`
     CREATE TABLE IF NOT EXISTS editor_projects (
       id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
