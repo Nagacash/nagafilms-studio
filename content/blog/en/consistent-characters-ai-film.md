@@ -1,6 +1,6 @@
 ---
 title: "Keeping one character the same across every shot of an AI film"
-description: "A character line, reference images, fixed start and end states and a short demo pass: the habits that stop a face and outfit from drifting between shots."
+description: "Cast the character before you shoot: a canon frame, turnaround images, a locked identity block and a test still. Then change one thing at a time and audit against the canon."
 date: 2026-12-08
 locale: en
 slug: consistent-characters-ai-film
@@ -10,32 +10,37 @@ tags: [consistent character, AI film, reference images, workflow]
 translationKey: consistent-character
 ---
 
-The most common giveaway of an AI film is a lead who changes face, hair or jacket from one cut to the next. You cannot fully prevent it, but a few habits keep it small enough that a viewer does not notice.
+No current AI tool guarantees the same face in every frame. Every model is probabilistic. What separates a film that holds together from one that doesn't is whether the character was locked down before the first shot, and whether you changed one thing at a time afterwards. The method below follows the open [Character & Continuity Bible](https://github.com/Nagacash/character-continuity-skill) (CC-BY-4.0).
 
-## Write the character down once
+Two principles come first. **Consistency is a workflow, not a setting.** And **invariance beats fidelity**: a slightly imperfect face that never changes passes, a better face that shifts between shots does not.
 
-Before generating anything, write one line that describes the character and reuse it word for word. Keep it physical and specific: age range, hair, clothing, one accessory. "Woman with natural curls, gold earrings, yellow jacket" works better than "stylish woman". The same line goes at the start of every prompt for that character.
+## 1. Cast before you shoot
 
-## Show the model the face
+Make four assets per character before any shot exists.
 
-Words drift, images anchor. Generate a still you like, keep it, and use it as the reference image for the following shots. Image-to-video starts from that exact frame, so the face and outfit at the start of the clip are the ones you chose.
+- **The canon frame.** One approved master image: front-facing, neutral expression, mouth closed, eyes to camera, soft even light, clean background, head and shoulders. Once approved, never regenerate it. Everything else descends from it.
+- **The turnaround set.** One image per angle: front, three-quarter left and right, profile left and right, back. Generate each one *from* the canon frame. Do not merge the angles into one composite sheet as a generation reference, because the panels bleed into each other. (Our cover image is a composite, made to illustrate the idea, not to be fed back in.)
+- **Detail plates.** Close-ups of small identity marks that get reinvented at full-body scale: scars, tattoos, jewellery, the hairline, signature costume details.
+- **The locked identity block.** A short text description pasted word for word into every prompt. End it by stating what is locked and what is free, so the model knows where it may improvise.
 
-## Give every shot a start state and an end state
+For an invented character, generate 10 to 20 candidates and judge on distinctiveness, not beauty. The guide's author reports that faces with a specific feature (heavy brows, a broken nose) seem to hold better than a pretty average face. They flag this as practitioner experience, not a measurement, so test it on your own material.
 
-Decide where the character stands, what they wear and which way they face at the first and last frame of a shot. The next shot starts from the end state of the previous one. Keep the screen direction stable too: if the character walks left to right, they keep doing that across the cut.
+## 2. Test before production
 
-## Ask for one movement
+Generate one test still in the film's real lighting and lens. A face that holds in neutral studio light can fall apart under a hard side key at 85mm. This step gets skipped most often and causes most of the damage.
 
-A character who turns, runs and talks in one five-second clip is the one whose face melts. Give each clip one action. Add the rest in the next shot.
+## 3. Approve a setup frame for every shot
 
-## Run a short demo first
+The setup frame is the still you animate from. Build it from the canon frame plus an environment reference, and settle framing, blocking and light there, as a still. Rejecting a still costs one generation. Rejecting an animated shot costs the generation, the review time and often the shots you matched to it.
 
-Before spending credits on the whole film, generate a demo of 10 to 15 seconds. Then check it like an editor: does the outfit hold, do the hands look right, does a background figure look like it belongs to another film? Write the problems down as short, specific notes.
+## 4. Keep a fixed scene block
 
-## Fix drift with a targeted prompt
+Write each shot with the same fields in the same order: location and time, light, palette, lens, frame, action, camera. Only the values change. A fixed order stops you from dropping a specification, and dropped specifications are where defaults creep in.
 
-When a background character or one shot goes off-style, do not regenerate everything. Write a specific prompt for that shot, say exactly what is wrong, and re-run only that clip.
+## 5. Audit against the canon, not the last shot
 
-## What to expect
+Chaining clips keeps adjacent shots close, but each link inherits the previous error. Every 8 to 10 accepted shots, put them on a contact sheet next to the canon frame and compare. If only a few frames fail, repair that window and leave the rest. Wider shots, silhouettes and the back of a head hide weak spots, so save close-ups for the moments that matter.
 
-Consistency is a habit, not a switch. With a character line, a reference still and one movement per clip, most shots will match. Plan to redo a few, and check the credit estimate in the model picker before you do.
+## The ceiling
+
+Text alone is the weakest lever. In the guide's own test, three text-only prompts for the same woman produced three different people. Combine the identity block with reference images, and keep your expectations realistic: expect to redo some shots.

@@ -1,6 +1,6 @@
 ---
 title: "Mantener al mismo personaje en todos los planos de una película con IA"
-description: "Una línea de descripción, imágenes de referencia, estados inicial y final fijos y una prueba corta: los hábitos que evitan que el rostro y la ropa cambien entre planos."
+description: "Elige al personaje antes de rodar: imagen canon, vistas de frente, perfil y espalda, bloque de identidad fijo y una imagen de prueba. Luego cambia una sola cosa a la vez y compara con la imagen canon."
 date: 2026-12-08
 locale: es
 slug: personaje-coherente-cine-ia
@@ -10,32 +10,37 @@ tags: [personaje coherente, cine con IA, imágenes de referencia, flujo de traba
 translationKey: consistent-character
 ---
 
-La señal más rápida de una película con IA: la protagonista cambia de cara, de pelo o de chaqueta de un corte al siguiente. No se puede evitar del todo, pero unos pocos hábitos lo mantienen tan pequeño que nadie lo nota.
+Ninguna herramienta de IA actual garantiza la misma cara en cada fotograma. Todos los modelos son probabilísticos. Lo que separa una película que se sostiene de una que se desmorona es que el personaje se fijó antes del primer plano y que después se cambió una sola cosa a la vez. El método de abajo sigue la [Character & Continuity Bible](https://github.com/Nagacash/character-continuity-skill), una guía abierta (CC-BY-4.0).
 
-## Describe al personaje una sola vez
+Primero, dos principios. **La coherencia es un método de trabajo, no un ajuste.** Y **la constancia vale más que la perfección**: una cara algo imperfecta que nunca cambia pasa; una cara mejor que cambia de un plano a otro, no.
 
-Antes de generar nada, escribe una línea que describa al personaje y reutilízala palabra por palabra. Sé físico y concreto: rango de edad, pelo, ropa, un accesorio. «Mujer de rizos naturales, pendientes dorados, chaqueta amarilla» funciona mejor que «mujer con estilo». Esa misma línea abre cada prompt de ese personaje.
+## 1. Haz el casting antes de rodar
 
-## Enséñale la cara al modelo
+Crea cuatro elementos por personaje antes de que exista ningún plano.
 
-Las palabras derivan, las imágenes anclan. Genera una imagen fija que te guste, guárdala y úsala como referencia en los planos siguientes. La conversión de imagen a vídeo parte justo de ese fotograma, así que el rostro y la ropa al inicio del clip son los que elegiste.
+- **La imagen canon.** Una imagen maestra aprobada: de frente, expresión neutra, boca cerrada, mirada a cámara, luz suave y pareja, fondo limpio, cabeza y hombros. Una vez aprobada, no se vuelve a generar nunca. Todo lo demás parte de ella.
+- **El juego de vistas.** Una imagen por ángulo: frente, tres cuartos izquierdo y derecho, perfil izquierdo y derecho, espalda. Genera cada una *a partir* de la imagen canon. No junten los ángulos en una única hoja compuesta para usarla de referencia, porque los paneles se contaminan entre sí. (Nuestra imagen de portada es una hoja así, hecha para ilustrar la idea, no para volver a usarla como referencia.)
+- **Láminas de detalle.** Primeros planos de las pequeñas marcas de identidad que se reinventan en plano general: cicatrices, tatuajes, joyas, la línea del pelo, detalles del vestuario.
+- **El bloque de identidad fijo.** Una descripción corta en texto, pegada palabra por palabra en todos los prompts. Termínala indicando qué está fijo y qué es libre, para que el modelo sepa dónde puede improvisar.
 
-## Dale a cada plano un estado inicial y uno final
+Para un personaje inventado, genera entre 10 y 20 candidatos y elige por singularidad, no por belleza. Según el autor de la guía, las caras con un rasgo propio (cejas marcadas, una nariz rota) parecen aguantar mejor que un promedio bonito. Lo presenta como experiencia de práctica, no como medición, así que pruébalo con tu propio material.
 
-Decide dónde está el personaje, qué lleva puesto y hacia dónde mira en el primer y el último fotograma de un plano. El plano siguiente arranca desde el estado final del anterior. Mantén también la dirección en pantalla: si el personaje camina de izquierda a derecha, sigue haciéndolo a través del corte.
+## 2. Prueba antes de producir
 
-## Pide un solo movimiento
+Genera una imagen de prueba con la luz y el objetivo reales de la película. Una cara que aguanta con luz neutra de estudio puede deshacerse con una luz lateral dura a 85 mm. Es el paso que más se salta y el que más daño causa.
 
-Un personaje que se gira, corre y habla en cinco segundos es al que se le deshace la cara. Da una acción a cada clip. El resto, en el plano siguiente.
+## 3. Aprueba una imagen de partida para cada plano
 
-## Haz primero una prueba corta
+La imagen de partida es la imagen fija desde la que se anima. Constrúyela con la imagen canon más una referencia del entorno y resuelve ahí el encuadre, la colocación y la luz, todavía en fijo. Rechazar una imagen cuesta una generación. Rechazar un plano animado cuesta la generación, el tiempo de revisión y a menudo los planos que ya habías ajustado a él.
 
-Antes de gastar créditos en toda la película, genera una prueba de 10 a 15 segundos. Revísala como un montador: ¿aguanta la ropa, están bien las manos, alguna figura de fondo parece de otra película? Anota los problemas en frases cortas y concretas.
+## 4. Usa un bloque de escena fijo
 
-## Corrige la deriva con un prompt dirigido
+Describe cada plano con los mismos campos en el mismo orden: lugar y hora, luz, paleta, objetivo, encuadre, acción, cámara. Solo cambian los valores. El orden fijo evita que se te olvide una indicación, y en las indicaciones olvidadas es donde se cuelan los valores por defecto.
 
-Cuando un personaje de fondo o un plano se sale del estilo, no regeneres todo. Escribe un prompt específico para ese plano, di exactamente qué está mal y vuelve a lanzar solo ese clip.
+## 5. Compara con la imagen canon, no con el plano anterior
 
-## Qué esperar
+Encadenar clips mantiene cerca los planos contiguos, pero cada eslabón hereda el error del anterior. Cada 8 o 10 planos aceptados, ponlos en una hoja de contactos junto a la imagen canon y compara. Si solo fallan unos pocos fotogramas, repara esa ventana y deja el resto. Los planos generales, las siluetas y la nuca esconden los puntos débiles: reserva los primeros planos para los momentos que importan.
 
-La coherencia es un hábito, no un interruptor. Con una línea de descripción, una imagen de referencia y un movimiento por clip, la mayoría de los planos encajarán. Cuenta con rehacer algunos y mira antes la estimación de créditos en el selector de modelos.
+## El límite
+
+El texto solo es la palanca más débil. En la prueba de la propia guía, tres prompts solo de texto para la misma mujer dieron tres personas distintas. Combina el bloque de identidad con imágenes de referencia y mantén expectativas realistas: cuenta con rehacer algunos planos.
