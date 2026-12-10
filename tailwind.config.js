@@ -19,6 +19,10 @@ module.exports = {
                 'app-bg': '#0a0812',
                 'panel-bg': '#12101a',
                 'card-bg': '#1a1524',
+                accent: {
+                    DEFAULT: '#bef264',
+                    hover: '#d9f99d',
+                },
                 secondary: '#a1a1aa',
                 muted: '#52525b',
             },

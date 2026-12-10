@@ -10,6 +10,7 @@ module.exports = {
         'neon-pink': '#ff6ec7',
         'neon-cyan': '#00d4ff',
         primary: '#00ff88',
+        accent: { DEFAULT: '#bef264', hover: '#d9f99d' },
         secondary: '#a1a1aa',
         muted: '#52525b',
       },

@@ -138,8 +138,8 @@ export default function CharacterLibrary({ apiKey, onInsertTag }) {
         onClick={() => setOpen((v) => !v)}
         className={`h-10 px-3 rounded-full border text-[11px] font-bold tracking-wide transition-colors ${
           open
-            ? "border-primary/60 bg-primary/10 text-primary"
-            : "border-white/10 bg-white/5 text-white/55 hover:border-primary/40 hover:text-primary"
+            ? "border-accent/60 bg-accent/10 text-accent"
+            : "border-white/10 bg-white/5 text-white/55 hover:border-accent/40 hover:text-accent"
         }`}
       >
         Characters
@@ -147,7 +147,7 @@ export default function CharacterLibrary({ apiKey, onInsertTag }) {
 
       {open && (
         <div className="absolute bottom-12 left-0 z-50 w-[min(92vw,22rem)] rounded-xl border border-white/10 bg-[#0a0a0a]/95 p-3 shadow-2xl backdrop-blur-xl">
-          <p className="text-[10px] uppercase tracking-[0.18em] text-primary/70 mb-2">
+          <p className="text-[10px] uppercase tracking-[0.18em] text-accent/70 mb-2">
             Character consistency
           </p>
           <p className="text-[11px] text-white/40 mb-3 leading-relaxed">
@@ -170,7 +170,7 @@ export default function CharacterLibrary({ apiKey, onInsertTag }) {
                   setError("");
                 }}
                 className={`flex-1 rounded-md py-1.5 text-[11px] font-semibold ${
-                  mode === id ? "bg-primary/20 text-primary" : "text-white/45 hover:text-white/70"
+                  mode === id ? "bg-accent/20 text-accent" : "text-white/45 hover:text-white/70"
                 }`}
               >
                 {label}
@@ -182,13 +182,13 @@ export default function CharacterLibrary({ apiKey, onInsertTag }) {
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="Character name"
-            className="mb-2 w-full rounded-md border border-white/10 bg-white/5 px-2.5 py-2 text-xs text-white placeholder:text-white/25 outline-none focus:border-primary/40"
+            className="mb-2 w-full rounded-md border border-white/10 bg-white/5 px-2.5 py-2 text-xs text-white placeholder:text-white/25 outline-none focus:border-accent/40"
           />
           <input
             value={outfit}
             onChange={(e) => setOutfit(e.target.value)}
             placeholder={mode === "sheet" ? "Outfit / costume for sheet" : "Optional description"}
-            className="mb-2 w-full rounded-md border border-white/10 bg-white/5 px-2.5 py-2 text-xs text-white placeholder:text-white/25 outline-none focus:border-primary/40"
+            className="mb-2 w-full rounded-md border border-white/10 bg-white/5 px-2.5 py-2 text-xs text-white placeholder:text-white/25 outline-none focus:border-accent/40"
           />
 
           <input
@@ -212,7 +212,7 @@ export default function CharacterLibrary({ apiKey, onInsertTag }) {
               type="button"
               disabled={busy || (mode === "train" ? refs.length >= 1 : refs.length >= 3)}
               onClick={() => fileRef.current?.click()}
-              className="h-12 min-w-12 rounded-md border border-dashed border-white/15 px-2 text-[10px] text-white/40 hover:border-primary/40 hover:text-primary disabled:opacity-40"
+              className="h-12 min-w-12 rounded-md border border-dashed border-white/15 px-2 text-[10px] text-white/40 hover:border-accent/40 hover:text-accent disabled:opacity-40"
             >
               + Ref
             </button>
@@ -224,7 +224,7 @@ export default function CharacterLibrary({ apiKey, onInsertTag }) {
             type="button"
             disabled={busy}
             onClick={create}
-            className="mb-3 w-full rounded-md bg-primary py-2 text-xs font-bold text-black disabled:opacity-50"
+            className="mb-3 w-full rounded-md bg-accent py-2 text-xs font-bold text-black disabled:opacity-50"
           >
             {busy ? "Working…" : mode === "sheet" ? "Create sheet" : "Train character"}
           </button>
@@ -249,7 +249,7 @@ export default function CharacterLibrary({ apiKey, onInsertTag }) {
                 </div>
                 <button
                   type="button"
-                  className="rounded px-2 py-1 text-[10px] font-bold text-primary hover:bg-primary/10"
+                  className="rounded px-2 py-1 text-[10px] font-bold text-accent hover:bg-accent/10"
                   onClick={() => onInsertTag?.(e.tag)}
                 >
                   Insert

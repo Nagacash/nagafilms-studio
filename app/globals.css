@@ -68,6 +68,33 @@ body {
 .studio-ambient {
   position: relative;
   isolation: isolate;
+  /* Studio theme: scoped here so landing, login and legal pages keep their look. */
+  --bg-app: #0b0b0e;
+  --bg-panel: #111114;
+  --bg-card: #17171b;
+  --color-primary: #bef264;
+  --color-primary-hover: #d9f99d;
+  --border-color: rgba(255, 255, 255, 0.08);
+  --border-primary: rgba(255, 255, 255, 0.14);
+  --glass-bg: rgba(17, 17, 20, 0.72);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --shadow-inset-panel: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  --ease-studio: cubic-bezier(0.32, 0.72, 0, 1);
+  font-family: var(--font-geist), 'Geist', system-ui, -apple-system, sans-serif;
+  letter-spacing: -0.005em;
+  font-feature-settings: 'tnum' 1, 'cv11' 1;
+}
+.studio-ambient button,
+.studio-ambient a {
+  transition: background-color 280ms var(--ease-studio), border-color 280ms var(--ease-studio),
+    color 280ms var(--ease-studio), transform 280ms var(--ease-studio), opacity 280ms var(--ease-studio);
+}
+.studio-ambient button:active:not(:disabled) {
+  transform: scale(0.98);
+}
+.studio-ambient :focus-visible {
+  outline: 2px solid rgba(190, 242, 100, 0.7);
+  outline-offset: 2px;
 }
 .studio-ambient::before,
 .studio-ambient::after {
@@ -83,14 +110,14 @@ body {
   left: 18%;
   width: 28rem;
   height: 22rem;
-  background: rgba(255, 110, 199, 0.11);
+  background: rgba(190, 242, 100, 0.07);
 }
 .studio-ambient::after {
   bottom: 10%;
   right: -4rem;
   width: 24rem;
   height: 20rem;
-  background: rgba(0, 212, 255, 0.07);
+  background: rgba(255, 255, 255, 0.04);
 }
 
 @keyframes fade-in-up {
@@ -108,4 +135,10 @@ body {
   .animate-fade-in-up {
     animation: fade-in-up 150ms ease both;
   }
+}
+
+/* Studio: technical readouts use a mono face with tabular figures. */
+.studio-ambient .font-mono {
+  font-family: var(--font-geist-mono), 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-variant-numeric: tabular-nums;
 }

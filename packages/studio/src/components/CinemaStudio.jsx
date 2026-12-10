@@ -5,6 +5,8 @@ import { generateImage, uploadFile } from "../muapi.js";
 import GalleryDeleteButton from "./GalleryDeleteButton.jsx";
 import { AiGeneratedMark, AiFullscreenCaption } from "./AiGeneratedMark.jsx";
 import { removeHistoryEntry, deleteGenerationRecord } from "../galleryHistory.js";
+import StudioEmptyState from "./StudioEmptyState.jsx";
+import StudioSpecStrip from "./StudioSpecStrip.jsx";
 
 // ─── Constants (inlined from promptUtils) ───────────────────────────────────
 
@@ -131,12 +133,12 @@ function Dropdown({ items, selected, onSelect, triggerRef, onClose }) {
   return (
     <div
       ref={menuRef}
-      className="custom-dropdown absolute bottom-[calc(100%+8px)] left-0 bg-[#1a1a1a] border border-white/10 rounded py-1 shadow-2xl z-50 flex flex-col min-w-[120px] animate-fade-in"
+      className="custom-dropdown absolute bottom-[calc(100%+8px)] left-0 bg-[#1a1a1a] border border-white/10 rounded-2xl py-1.5 shadow-2xl z-50 flex flex-col min-w-[120px] animate-fade-in"
     >
       {items.map((item) => (
         <button
           key={item}
-          className={`px-3 py-2 text-xs font-bold text-left hover:bg-white/10 transition-colors ${item === selected ? "text-primary" : "text-white"}`}
+          className={`px-3 py-2 text-xs font-bold text-left hover:bg-white/10 transition-colors ${item === selected ? "text-accent" : "text-white"}`}
           onClick={(e) => {
             e.stopPropagation();
             onSelect(item);
@@ -198,18 +200,18 @@ function ScrollColumn({ title, items, columnKey, value, onChange }) {
         child.classList.remove("opacity-20", "scale-90");
         child.classList.add("opacity-100", "scale-100", "z-30");
         if (imgBox) {
-          imgBox.classList.add("border-primary/40", "bg-primary/5", "scale-110");
+          imgBox.classList.add("border-accent/40", "bg-accent/5", "scale-110");
           imgBox.classList.remove("border-transparent", "bg-transparent");
         }
-        if (label) label.classList.add("text-primary");
+        if (label) label.classList.add("text-accent");
       } else {
         child.classList.add("opacity-20", "scale-90");
         child.classList.remove("opacity-100", "scale-100", "z-30");
         if (imgBox) {
-          imgBox.classList.remove("border-primary/40", "bg-primary/5", "scale-110");
+          imgBox.classList.remove("border-accent/40", "bg-accent/5", "scale-110");
           imgBox.classList.add("border-transparent", "bg-transparent");
         }
-        if (label) label.classList.remove("text-primary");
+        if (label) label.classList.remove("text-accent");
       }
     });
 
@@ -348,7 +350,7 @@ function ScrollColumn({ title, items, columnKey, value, onChange }) {
       
       {/* Selection Helper Text */}
       <div className="mt-4 h-8 px-2 text-center">
-        <span className="text-[9px] font-medium text-primary/60 uppercase tracking-widest animate-fade-in inline-block leading-tight">
+        <span className="text-[9px] font-medium text-accent/60 uppercase tracking-widest animate-fade-in inline-block leading-tight">
           {getSelectedDescription()}
         </span>
       </div>
@@ -387,11 +389,11 @@ function CameraControlsOverlay({
             <h2 className="text-2xl font-black text-white tracking-tighter uppercase italic">
               Camera Config
             </h2>
-            <div className="h-[1px] w-12 bg-primary/40" />
+            <div className="h-[1px] w-12 bg-accent/40" />
           </div>
           <button
             onClick={onClose}
-            className="w-10 h-10 rounded-full hover:bg-white/5 flex items-center justify-center text-white/20 hover:text-white transition-all"
+            className="w-10 h-10 rounded-xl hover:bg-white/5 flex items-center justify-center text-white/20 hover:text-white transition-all"
           >
             <svg
               width="20"
@@ -726,16 +728,16 @@ export default function CinemaStudio({
 
   // ── Render ───────────────────────────────────────────────────────────────
   return (
-    <div className="w-full h-full flex flex-col items-center justify-center bg-black relative overflow-hidden">
+    <div className="w-full h-full flex flex-col items-center justify-center bg-black relative overflow-hidden lg:flex-row lg:items-stretch lg:justify-start">
       
       {/* ── CENTRAL GALLERY AREA ── */}
-      <div className="flex-1 w-full max-w-7xl mx-auto overflow-y-auto custom-scrollbar pb-40 lg:pb-32 px-2">
+      <div className="flex-1 w-full max-w-7xl mx-auto overflow-y-auto custom-scrollbar pb-40 lg:pb-8 px-2 lg:order-2 lg:max-w-none lg:px-6">
         {history.length > 0 ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 w-full pt-4 animate-fade-in-up">
             {history.map((entry, idx) => (
               <div
                 key={entry.timestamp ?? idx}
-                className="relative group rounded-lg overflow-hidden border border-white/10 bg-[#0a0a0a] shadow-xl hover:border-[#00ff88]/50 transition-all duration-300 flex flex-col cursor-pointer"
+                className="relative group rounded-lg overflow-hidden border border-white/10 bg-[#0a0a0a] shadow-xl hover:border-[#bef264]/50 transition-all duration-300 flex flex-col cursor-pointer"
                 onClick={() => loadHistoryItem(entry, idx)}
               >
                 <img
@@ -754,7 +756,7 @@ export default function CinemaStudio({
                       e.stopPropagation();
                       setFullscreenUrl(entry.url);
                     }}
-                    className="p-2 bg-black/60 backdrop-blur-md rounded-full text-white hover:bg-[#00ff88] hover:text-black transition-all border border-white/10"
+                    className="p-2 bg-black/60 backdrop-blur-md rounded-xl text-white hover:bg-[#bef264] hover:text-black transition-all border border-white/10"
                   >
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
                       <polyline points="15 3 21 3 21 9" />
@@ -783,7 +785,7 @@ export default function CinemaStudio({
                         window.open(entry.url, "_blank");
                       }
                     }}
-                    className="p-2 bg-black/60 backdrop-blur-md rounded-full text-white hover:bg-[#00ff88] hover:text-black transition-all border border-white/10"
+                    className="p-2 bg-black/60 backdrop-blur-md rounded-xl text-white hover:bg-[#bef264] hover:text-black transition-all border border-white/10"
                   >
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
                       <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3" />
@@ -805,7 +807,7 @@ export default function CinemaStudio({
                     {entry.settings?.prompt || "No prompt"}
                   </p>
                   <div className="flex items-center justify-between mt-1 flex-wrap gap-1">
-                    <span className="text-[10px] font-bold text-[#00ff88] px-2 py-0.5 bg-[#00ff88]/10 rounded border border-[#00ff88]/20">
+                    <span className="text-[10px] font-bold text-[#bef264] px-2 py-0.5 bg-[#bef264]/10 rounded border border-[#bef264]/20">
                       {entry.settings?.camera || "Standard"}
                     </span>
                     <div className="flex gap-2">
@@ -820,35 +822,34 @@ export default function CinemaStudio({
             ))}
           </div>
         ) : (
-          <div className="flex flex-col items-center justify-center h-full text-center px-4 animate-fade-in-up transition-all duration-700 min-h-[50vh]">
-            <div className="mb-12 relative group">
-              <div className="absolute inset-0 bg-primary/10 blur-[120px] rounded-full opacity-30 group-hover:opacity-60 transition-opacity duration-1000" />
-              <div className="relative w-24 h-24 md:w-32 md:h-32 bg-white/[0.02] rounded-[2rem] flex items-center justify-center border border-white/[0.05] overflow-hidden backdrop-blur-sm">
-                <div className="w-16 h-16 bg-primary/5 rounded-2xl flex items-center justify-center border border-primary/10 relative z-10 transition-transform duration-500 group-hover:scale-110">
-                  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="text-primary opacity-80">
-                    <path d="M23 7l-7 5 7 5V7z" />
-                    <rect x="1" y="5" width="15" height="14" rx="2" ry="2" />
-                  </svg>
-                </div>
-                <div className="absolute top-4 right-4 text-[10px] text-primary/40 animate-pulse">REC</div>
-              </div>
-            </div>
-            <h1 className="text-3xl sm:text-5xl md:text-6xl font-extrabold text-white tracking-tight mb-4 text-center px-4">
-              <span className="text-white/40 font-medium">START CREATING WITH</span><br />
-              <span className="text-white uppercase tracking-wider">Cinema Studio</span>
-            </h1>
-            <p className="text-white/40 text-sm md:text-base font-medium tracking-wide text-center max-w-lg leading-relaxed">
-              What would you shoot with infinite budget?
-            </p>
-          </div>
+          <StudioEmptyState
+            label="Cinema studio"
+            title="What would you shoot with infinite budget?"
+            subtitle="Pick a camera, a lens and a focal length, then describe the scene."
+            steps={[
+              ["Choose the camera", "Body, lens, focal length and aperture shape the look."],
+              ["Describe the scene", "One clear subject and one clear action work best."],
+              ["Shoot", "Review the take, then adjust the rig and run it again."],
+            ]}
+            ideas={[
+              "Anamorphic push-in on a rain-soaked taxi at night",
+              "Handheld follow shot through a crowded Hamburg harbour market",
+              "Golden-hour drone pull-back over a lone lighthouse",
+            ]}
+            onPickIdea={(idea) => {
+              setSettings((prev) => ({ ...prev, prompt: idea }));
+              textareaRef.current?.focus();
+            }}
+          />
         )}
       </div>
 
       {/* ── BOTTOM PROMPT BAR ── */}
-      <div className="absolute bottom-4 left-4 right-4 md:left-0 md:right-0 md:mx-auto md:max-w-[95%] lg:max-w-4xl z-30 transition-all duration-700 animate-fade-in-up">
-        <div className="bg-panel-bg/85 backdrop-blur-3xl border border-[#ff6ec7]/15 rounded-md p-4 flex justify-between shadow-2xl shadow-[#ff6ec7]/5 items-end relative gap-2">
+      <div className="absolute bottom-4 left-4 right-4 md:left-0 md:right-0 md:mx-auto md:max-w-[95%] lg:static lg:order-1 lg:mx-0 lg:w-[400px] lg:max-w-none lg:shrink-0 lg:h-full lg:p-3 lg:pr-0 z-30 transition-all duration-700 animate-fade-in-up">
+        <div className="bg-panel-bg/85 backdrop-blur-3xl border border-[#ffffff]/15 rounded-xl p-4 flex justify-between shadow-2xl shadow-[#ffffff]/5 items-end relative gap-2 lg:h-full lg:flex-col lg:items-stretch lg:rounded-[1.75rem]">
+          <StudioSpecStrip label="Cinema" items={[settings.aspect_ratio, resolution]} />
           {/* Left Column */}
-          <div className="flex-1 flex flex-col gap-3 min-h-[80px] justify-between py-1">
+          <div className="flex-1 flex flex-col gap-3 min-h-[80px] justify-between py-1 lg:w-full">
             {/* Input Row */}
             <div className="flex items-start gap-4 w-full px-1">
               {/* Image Upload Button */}
@@ -868,7 +869,7 @@ export default function CinemaStudio({
                       : imageInputRef.current?.click()
                   }
                   disabled={isUploadingImage}
-                  className={`w-10 h-10 shrink-0 rounded-full border transition-all flex items-center justify-center relative overflow-hidden ${uploadedImage ? "border-primary/60 bg-white/5" : "bg-white/[0.03] border-white/[0.03] hover:bg-white/10 hover:border-primary/40"} group`}
+                  className={`w-10 h-10 shrink-0 rounded-xl border transition-all flex items-center justify-center relative overflow-hidden ${uploadedImage ? "border-accent/60 bg-white/5" : "bg-white/[0.03] border-white/[0.03] hover:bg-white/10 hover:border-accent/40"} group`}
                 >
                   {isUploadingImage ? (
                     <div className="flex flex-col items-center justify-center w-full h-full absolute inset-0 bg-black/80 z-20 backdrop-blur-[2px]">
@@ -891,7 +892,7 @@ export default function CinemaStudio({
                           fill="transparent"
                           strokeDasharray={88}
                           strokeDashoffset={88 - (88 * imageUploadProgress) / 100}
-                          className="text-primary transition-all duration-300"
+                          className="text-accent transition-all duration-300"
                         />
                       </svg>
                       <span className="absolute text-[8px] font-bold text-white">
@@ -935,7 +936,7 @@ export default function CinemaStudio({
                 <div className="relative">
                   <button
                     ref={arBtnRef}
-                    className="flex items-center gap-1.5 px-3 py-1 bg-white/[0.03] hover:bg-white/10 text-xs font-bold text-white/40 hover:text-white transition-colors rounded-md border border-white/[0.03]"
+                    className="flex items-center gap-1.5 px-3 py-1 bg-white/[0.03] hover:bg-white/10 text-xs font-bold text-white/40 hover:text-white transition-colors rounded-xl border border-white/[0.03]"
                     onClick={() =>
                       setOpenDropdown((d) => (d === "ar" ? null : "ar"))
                     }
@@ -962,7 +963,7 @@ export default function CinemaStudio({
                 <div className="relative">
                   <button
                     ref={resBtnRef}
-                    className="flex items-center gap-1.5 px-3 py-1 bg-white/[0.03] hover:bg-white/10 text-xs font-bold text-white/40 hover:text-white transition-colors rounded-md border border-white/[0.03]"
+                    className="flex items-center gap-1.5 px-3 py-1 bg-white/[0.03] hover:bg-white/10 text-xs font-bold text-white/40 hover:text-white transition-colors rounded-xl border border-white/[0.03]"
                     onClick={() =>
                       setOpenDropdown((d) => (d === "res" ? null : "res"))
                     }
@@ -983,24 +984,24 @@ export default function CinemaStudio({
                   )}
                 </div>
               </div>
-              <div className="flex items-center gap-3 h-full self-end mb-1">
+              <div className="flex items-center gap-3 h-full self-end mb-1 lg:self-stretch lg:mb-0 lg:h-auto lg:w-full lg:flex-col lg:items-stretch">
                 {/* Summary Card (triggers overlay) */}
                 <button
-                  className="flex flex-col items-start justify-center px-4 py-1.5 bg-white/[0.03] rounded-md border border-white/[0.03] hover:border-white/20 transition-all text-left flex-1 min-w-[100px] md:min-w-[160px] max-w-[240px] h-[50px] relative group overflow-hidden"
+                  className="flex flex-col items-start justify-center px-4 py-1.5 bg-white/[0.03] rounded-xl border border-white/[0.03] hover:border-white/20 transition-all text-left flex-1 lg:flex-none min-w-[100px] md:min-w-[160px] max-w-[240px] h-[50px] relative group overflow-hidden"
                   onClick={() => setIsOverlayOpen(true)}
                 >
-                  <div className="absolute top-3 right-3 w-1.5 h-1.5 bg-[#00ff88] rounded-full shadow-lg shadow-[#00ff88]/20" />
+                  <div className="absolute top-3 right-3 w-1.5 h-1.5 bg-[#bef264] rounded-full shadow-lg shadow-[#bef264]/20" />
                   <span className="text-[9px] font-bold text-white/30 uppercase truncate w-full tracking-wider group-hover:text-white transition-colors">
                     {settings.camera}
                   </span>
-                  <span className="text-xs font-semibold text-white/70 truncate w-full group-hover:text-[#00ff88] transition-colors">
+                  <span className="text-xs font-semibold text-white/70 truncate w-full group-hover:text-[#bef264] transition-colors">
                     {formatSummaryValue()}
                   </span>
                 </button>
 
                 {/* Generate Button */}
                 <button
-                  className="h-[50px] px-8 bg-[#00ff88] text-black rounded-md font-medium text-sm hover:bg-[#33ffa3] hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center justify-center gap-2 shadow-lg shadow-[#00ff88]/10 disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="h-[52px] px-8 lg:w-full bg-[#bef264] text-black rounded-xl font-medium text-sm hover:bg-[#d9f99d] hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center justify-center gap-2 shadow-lg shadow-[#bef264]/10 disabled:opacity-50 disabled:cursor-not-allowed"
                   disabled={isGenerating || !settings.prompt.trim()}
                   onClick={handleGenerate}
                 >
@@ -1026,7 +1027,7 @@ export default function CinemaStudio({
         >
           <button
             type="button"
-            className="absolute top-6 right-6 p-3 bg-white/10 hover:bg-white/20 rounded-full text-white transition-colors border border-white/10"
+            className="absolute top-6 right-6 p-3 bg-white/10 hover:bg-white/20 rounded-xl text-white transition-colors border border-white/10"
             onClick={(e) => {
               e.stopPropagation();
               setFullscreenUrl(null);

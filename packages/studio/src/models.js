@@ -1,6 +1,90 @@
 // Auto-generated from models_dump.json
 export const t2iModels = [
   {
+    "id": "nano-banana-3",
+    "name": "Nano Banana 3",
+    "endpoint": "nano-banana-3",
+    "family": "nano",
+    "aspectField": "size",
+    "inputs": {
+      "prompt": {
+        "type": "string",
+        "title": "Prompt",
+        "name": "prompt",
+        "description": "Text prompt describing the image or the edit (3-20,000 characters).",
+        "examples": [
+          "A quiet Kyoto ceramic workshop table bathed in morning sunlight, hand-thrown stoneware bowls drying on cedar planks, soft natural shadows, documentary photography"
+        ]
+      },
+      "aspect_ratio": {
+        "type": "string",
+        "title": "Aspect Ratio",
+        "name": "aspect_ratio",
+        "enum": [
+          "auto",
+          "1:1",
+          "2:3",
+          "3:2",
+          "3:4",
+          "4:3",
+          "4:5",
+          "5:4",
+          "9:16",
+          "16:9",
+          "21:9",
+          "4:1",
+          "1:4",
+          "8:1",
+          "1:8"
+        ],
+        "description": "Output aspect ratio. auto follows the first reference image when editing.",
+        "default": "auto"
+      },
+      "resolution": {
+        "type": "string",
+        "title": "Resolution",
+        "name": "resolution",
+        "enum": [
+          "1K",
+          "2K",
+          "4K",
+          "8K"
+        ],
+        "description": "Output resolution tier. 8K is jpeg only.",
+        "default": "1K"
+      },
+      "background": {
+        "type": "string",
+        "title": "Background",
+        "name": "background",
+        "enum": [
+          "auto",
+          "transparent",
+          "opaque"
+        ],
+        "description": "transparent returns an RGBA PNG (png output at 1K, 2K or 4K only).",
+        "default": "auto"
+      },
+      "enable_web_search": {
+        "type": "boolean",
+        "title": "Web Search",
+        "name": "enable_web_search",
+        "description": "Ground the image in real-time web search results.",
+        "default": false
+      },
+      "output_format": {
+        "type": "string",
+        "title": "Output Format",
+        "name": "output_format",
+        "enum": [
+          "png",
+          "jpeg"
+        ],
+        "description": "png by default; 8K always uses jpeg. Leave empty for the default."
+      }
+    }
+  },
+  {
     "id": "nano-banana",
     "name": "Nano Banana",
     "endpoint": "nano-banana",
@@ -2199,6 +2283,63 @@ export const getAspectRatiosForModel = (modelId) => {
 // ==========================================
 export const t2vModels = [
   {
+    "id": "happywan-text-to-video",
+    "name": "Happy Wan",
+    "endpoint": "happywan-text-to-video",
+    "family": "happywan",
+    "inputs": {
+      "prompt": {
+        "type": "string",
+        "title": "Prompt",
+        "name": "prompt",
+        "description": "Describe the scene, motion and sound."
+      },
+      "aspect_ratio": {
+        "enum": [
+          "adaptive",
+          "21:9",
+          "16:9",
+          "4:3",
+          "1:1",
+          "3:4",
+          "9:16"
+        ],
+        "title": "Aspect Ratio",
+        "name": "aspect_ratio",
+        "type": "string",
+        "description": "Aspect ratio of the output video.",
+        "default": "16:9"
+      },
+      "resolution": {
+        "enum": [
+          "480p",
+          "720p",
+          "1080p"
+        ],
+        "title": "Resolution",
+        "name": "resolution",
+        "type": "string",
+        "description": "The resolution of the generated video.",
+        "default": "720p"
+      },
+      "duration": {
+        "enum": [
+          5,
+          10,
+          15,
+          20,
+          30,
+          45
+        ],
+        "title": "Duration",
+        "name": "duration",
+        "type": "int",
+        "description": "Length in seconds (2–45 supported by the API). Billed by length.",
+        "default": 5
+      }
+    }
+  },
+  {
     "id": "seedance-lite-t2v",
     "name": "Seedance Lite",
     "inputs": {
@@ -2632,6 +2773,93 @@ export const getResolutionsForVideoModel = (modelId) => {
 };
 // Auto-generated from schema_data.json — Image to Image models
 export const i2iModels = [
+  {
+    "id": "nano-banana-3-edit",
+    "name": "Nano Banana 3 Edit",
+    "endpoint": "nano-banana-3-edit",
+    "family": "nano",
+    "aspectField": "size",
+    "imageField": "images_list",
+    "hasPrompt": true,
+    "maxImages": 14,
+    "inputs": {
+      "prompt": {
+        "type": "string",
+        "title": "Prompt",
+        "name": "prompt",
+        "description": "Text prompt describing the image or the edit (3-20,000 characters).",
+        "examples": [
+          "Keep the wooden workshop table and ceramic bowls, change the glaze of the largest bowl to deep cobalt blue and place a folded linen tea cloth beside it"
+        ]
+      },
+      "aspect_ratio": {
+        "type": "string",
+        "title": "Aspect Ratio",
+        "name": "aspect_ratio",
+        "enum": [
+          "auto",
+          "1:1",
+          "2:3",
+          "3:2",
+          "3:4",
+          "4:3",
+          "4:5",
+          "5:4",
+          "9:16",
+          "16:9",
+          "21:9",
+          "4:1",
+          "1:4",
+          "8:1",
+          "1:8"
+        ],
+        "description": "Output aspect ratio. auto follows the first reference image when editing.",
+        "default": "auto"
+      },
+      "resolution": {
+        "type": "string",
+        "title": "Resolution",
+        "name": "resolution",
+        "enum": [
+          "1K",
+          "2K",
+          "4K",
+          "8K"
+        ],
+        "description": "Output resolution tier. 8K is jpeg only.",
+        "default": "1K"
+      },
+      "background": {
+        "type": "string",
+        "title": "Background",
+        "name": "background",
+        "enum": [
+          "auto",
+          "transparent",
+          "opaque"
+        ],
+        "description": "transparent returns an RGBA PNG (png output at 1K, 2K or 4K only).",
+        "default": "auto"
+      },
+      "enable_web_search": {
+        "type": "boolean",
+        "title": "Web Search",
+        "name": "enable_web_search",
+        "description": "Ground the image in real-time web search results.",
+        "default": false
+      },
+      "output_format": {
+        "type": "string",
+        "title": "Output Format",
+        "name": "output_format",
+        "enum": [
+          "png",
+          "jpeg"
+        ],
+        "description": "png by default; 8K always uses jpeg. Leave empty for the default."
+      }
+    }
+  },
   {
     "id": "ai-image-upscaler",
     "name": "AI Image Upscaler",
@@ -4944,6 +5172,66 @@ export const i2iModels = [
 
 // Auto-generated from schema_data.json — Image to Video models
 export const i2vModels = [
+  {
+    "id": "happywan-image-to-video",
+    "name": "Happy Wan I2V",
+    "endpoint": "happywan-image-to-video",
+    "family": "happywan",
+    "imageField": "image_url",
+    "lastImageField": "last_image",
+    "hasPrompt": true,
+    "inputs": {
+      "prompt": {
+        "type": "string",
+        "title": "Prompt",
+        "name": "prompt",
+        "description": "Describe the scene, motion and sound."
+      },
+      "aspect_ratio": {
+        "enum": [
+          "adaptive",
+          "21:9",
+          "16:9",
+          "4:3",
+          "1:1",
+          "3:4",
+          "9:16"
+        ],
+        "title": "Aspect Ratio",
+        "name": "aspect_ratio",
+        "type": "string",
+        "description": "Aspect ratio of the output video.",
+        "default": "adaptive"
+      },
+      "resolution": {
+        "enum": [
+          "480p",
+          "720p",
+          "1080p"
+        ],
+        "title": "Resolution",
+        "name": "resolution",
+        "type": "string",
+        "description": "The resolution of the generated video.",
+        "default": "720p"
+      },
+      "duration": {
+        "enum": [
+          5,
+          10,
+          15,
+          20,
+          30,
+          45
+        ],
+        "title": "Duration",
+        "name": "duration",
+        "type": "int",
+        "description": "Length in seconds (2–45 supported by the API). Billed by length.",
+        "default": 5
+      }
+    }
+  },
   {
     "id": "ai-video-effects",
     "name": "AI Video Effects",
@@ -8575,3 +8863,194 @@ export const imageLipSyncModels = lipsyncModels.filter(m => m.category === 'imag
 export const videoLipSyncModels = lipsyncModels.filter(m => m.category === 'video');
 
 export const getV2VModelById = (id) => v2vModels.find(m => m.id === id);
+
+// ── MuAPI option sync (2026-12-10) ──
+// MuAPI's live schemas offer resolution/quality values beyond the static metadata above.
+// Merge them in so every supported option shows up in the studios.
+const LIVE_OPTION_OVERRIDES = {
+  "gpt-image-2": {
+    "quality": {
+      "enum": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "default": "high"
+    }
+  },
+  "nano-banana-2": {
+    "resolution": {
+      "enum": [
+        "0.5k",
+        "1k",
+        "2k",
+        "4k"
+      ],
+      "default": "1k"
+    }
+  },
+  "gpt-image-2-edit": {
+    "quality": {
+      "enum": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "default": "high"
+    }
+  },
+  "nano-banana-2-edit": {
+    "resolution": {
+      "enum": [
+        "0.5k",
+        "1k",
+        "2k",
+        "4k"
+      ],
+      "default": "1k"
+    }
+  },
+  "veo3.1-text-to-video": {
+    "resolution": {
+      "enum": [
+        "720p",
+        "1080p",
+        "4k"
+      ],
+      "default": "720p"
+    }
+  },
+  "veo3.1-fast-text-to-video": {
+    "resolution": {
+      "enum": [
+        "720p",
+        "1080p",
+        "4k"
+      ],
+      "default": "720p"
+    }
+  },
+  "veo3.1-lite-text-to-video": {
+    "resolution": {
+      "enum": [
+        "720p",
+        "1080p",
+        "4k"
+      ],
+      "default": "720p"
+    }
+  },
+  "grok-imagine-text-to-video": {
+    "resolution": {
+      "enum": [
+        "480p",
+        "720p"
+      ],
+      "default": "480p"
+    }
+  },
+  "veo3.1-image-to-video": {
+    "resolution": {
+      "enum": [
+        "720p",
+        "1080p",
+        "4k"
+      ],
+      "default": "720p"
+    }
+  },
+  "veo3.1-fast-image-to-video": {
+    "resolution": {
+      "enum": [
+        "720p",
+        "1080p",
+        "4k"
+      ],
+      "default": "720p"
+    }
+  },
+  "veo3.1-lite-image-to-video": {
+    "resolution": {
+      "enum": [
+        "720p",
+        "1080p",
+        "4k"
+      ],
+      "default": "720p"
+    }
+  },
+  "veo3.1-reference-to-video": {
+    "resolution": {
+      "enum": [
+        "720p",
+        "1080p",
+        "4k"
+      ],
+      "default": "720p"
+    }
+  },
+  "vidu-q2-pro-start-end-video": {
+    "resolution": {
+      "enum": [
+        "540p",
+        "720p",
+        "1080p"
+      ],
+      "default": "720p"
+    }
+  },
+  "grok-imagine-image-to-video": {
+    "resolution": {
+      "enum": [
+        "480p",
+        "720p"
+      ],
+      "default": "480p"
+    }
+  },
+  "seedance-2-vip-omni-reference": {
+    "resolution": {
+      "enum": [
+        "720p",
+        "1080p",
+        "4k"
+      ],
+      "default": "720p"
+    }
+  },
+  "seedance-2-omni-reference": {
+    "resolution": {
+      "enum": [
+        "480p",
+        "720p",
+        "1080p",
+        "4k"
+      ],
+      "default": "720p"
+    },
+    "quality": {
+      "enum": [
+        "high",
+        "basic"
+      ],
+      "default": "high"
+    }
+  }
+};
+
+for (const list of [t2iModels, i2iModels, t2vModels, i2vModels, v2vModels]) {
+  for (const model of list) {
+    const overrides = LIVE_OPTION_OVERRIDES[model.id];
+    if (!overrides) continue;
+    model.inputs = model.inputs || {};
+    for (const [field, patch] of Object.entries(overrides)) {
+      model.inputs[field] = {
+        type: "string",
+        title: field === "quality" ? "Quality" : "Resolution",
+        name: field,
+        ...model.inputs[field],
+        ...patch,
+      };
+    }
+  }
+}

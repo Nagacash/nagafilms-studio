@@ -13,6 +13,8 @@ import { useLiveModels, creditLabel } from "../useLiveModels.js";
 import GalleryDeleteButton from "./GalleryDeleteButton.jsx";
 import { AiGeneratedMark, AiFullscreenCaption } from "./AiGeneratedMark.jsx";
 import { removeHistoryEntry, deleteGenerationRecord } from "../galleryHistory.js";
+import StudioEmptyState from "./StudioEmptyState.jsx";
+import StudioSpecStrip from "./StudioSpecStrip.jsx";
 
 // ---------------------------------------------------------------------------
 // Upload button states
@@ -56,8 +58,8 @@ function MediaPickerButton({
 
   const borderClass =
     uploadState === UPLOAD_STATE.READY
-      ? "border-primary/60 bg-primary/5"
-      : "border-white/[0.03] bg-white/[0.03] hover:bg-white/[0.06] hover:border-primary/40";
+      ? "border-accent/60 bg-accent/5"
+      : "border-white/[0.03] bg-white/[0.03] hover:bg-white/[0.06] hover:border-accent/40";
 
   return (
     <button
@@ -107,10 +109,10 @@ function MediaPickerButton({
               fill="transparent"
               strokeDasharray={88}
               strokeDashoffset={88 - (88 * progress) / 100}
-              className="text-primary transition-all duration-300"
+              className="text-accent transition-all duration-300"
             />
           </svg>
-          <span className="absolute text-[9px] font-black text-primary leading-none">
+          <span className="absolute text-[9px] font-black text-accent leading-none">
             {progress}%
           </span>
         </div>
@@ -118,7 +120,7 @@ function MediaPickerButton({
 
       {/* Ready state */}
       {uploadState === UPLOAD_STATE.READY && (
-        <div className="flex flex-col items-center justify-center gap-1 w-full h-full absolute inset-0 bg-primary/10 rounded-full group-hover:bg-primary/20 transition-all">
+        <div className="flex flex-col items-center justify-center gap-1 w-full h-full absolute inset-0 bg-accent/10 rounded-xl group-hover:bg-accent/20 transition-all">
           {previewUrl ? (
             isVideo ? (
               <video
@@ -135,12 +137,12 @@ function MediaPickerButton({
             )
           ) : (
             <div className="flex flex-col items-center justify-center w-full px-1">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="text-primary mb-0.5">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="text-accent mb-0.5">
                 <path d="M9 18V5l12-2v13" />
                 <circle cx="6" cy="18" r="3" />
                 <circle cx="18" cy="16" r="3" />
               </svg>
-              <span className="text-[7px] font-black text-primary uppercase truncate w-full text-center">
+              <span className="text-[7px] font-black text-accent uppercase truncate w-full text-center">
                 {fileName?.split('.').pop() || "AUD"}
               </span>
             </div>
@@ -217,7 +219,7 @@ function Dropdown({ isOpen, items, selectedId, onSelect, onClose, anchorRef }) {
           }}
           className={`w-full text-left px-4 py-2 rounded text-sm transition-all hover:bg-white/10 ${
             item.id === selectedId
-              ? "text-primary font-bold bg-primary/5"
+              ? "text-accent font-bold bg-accent/5"
               : "text-white font-medium"
           }`}
         >
@@ -232,7 +234,7 @@ function Dropdown({ isOpen, items, selectedId, onSelect, onClose, anchorRef }) {
               )}
             </div>
             {creditLabel(item) && (
-              <span className="text-[10px] font-semibold text-[#00ff88]/80 shrink-0">
+              <span className="text-[10px] font-semibold text-[#bef264]/80 shrink-0">
                 {creditLabel(item)}
               </span>
             )}
@@ -252,7 +254,7 @@ function HistoryThumb({ entry, isActive, onSelect, onDownload }) {
       onClick={onSelect}
       className={`relative group/thumb cursor-pointer rounded-lg overflow-hidden border-2 transition-all duration-300 ${
         isActive
-          ? "border-primary shadow-glow"
+          ? "border-accent shadow-[0_10px_40px_-12px_rgba(190,242,100,0.35)]"
           : "border-white/10 hover:border-white/30"
       }`}
     >
@@ -269,7 +271,7 @@ function HistoryThumb({ entry, isActive, onSelect, onDownload }) {
             e.stopPropagation();
             onDownload(entry);
           }}
-          className="p-1.5 bg-primary rounded-lg text-black hover:scale-110 transition-transform"
+          className="p-1.5 bg-accent rounded-lg text-black hover:scale-110 transition-transform"
           title="Download"
         >
           <svg
@@ -292,7 +294,7 @@ function HistoryThumb({ entry, isActive, onSelect, onDownload }) {
 // SVG icons
 // ---------------------------------------------------------------------------
 const MicIcon = ({
-  className = "text-muted group-hover:text-primary transition-colors",
+  className = "text-muted group-hover:text-accent transition-colors",
 }) => (
   <svg
     width="16"
@@ -310,7 +312,7 @@ const MicIcon = ({
 );
 
 const VideoIcon = ({
-  className = "text-muted group-hover:text-primary transition-colors",
+  className = "text-muted group-hover:text-accent transition-colors",
 }) => (
   <svg
     width="16"
@@ -735,13 +737,13 @@ export default function LipSyncStudio({
         : "No video";
   const mediaStatusClass =
     (inputMode === "image" ? imageState : videoState) === UPLOAD_STATE.READY
-      ? "text-primary"
+      ? "text-accent"
       : "text-muted";
 
   const audioStatusText =
     audioState === UPLOAD_STATE.READY ? `✓ ${audioName}` : "No audio";
   const audioStatusClass =
-    audioState === UPLOAD_STATE.READY ? "text-primary" : "text-muted";
+    audioState === UPLOAD_STATE.READY ? "text-accent" : "text-muted";
 
   const hasHistory = history.length > 0;
 
@@ -759,16 +761,16 @@ export default function LipSyncStudio({
 
   // ── Render ──────────────────────────────────────────────────────────────
   return (
-    <div className="w-full h-full flex flex-col items-center justify-center bg-app-bg relative overflow-hidden">
+    <div className="w-full h-full flex flex-col items-center justify-center bg-app-bg relative overflow-hidden lg:flex-row lg:items-stretch lg:justify-start">
       
       {/* ── CENTRAL GALLERY AREA ── */}
-      <div className="flex-1 w-full max-w-7xl mx-auto overflow-y-auto custom-scrollbar pb-40 lg:pb-32 px-2">
+      <div className="flex-1 w-full max-w-7xl mx-auto overflow-y-auto custom-scrollbar pb-40 lg:pb-8 px-2 lg:order-2 lg:max-w-none lg:px-6">
         {history.length > 0 ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 w-full pt-4 animate-fade-in-up">
             {history.map((entry, idx) => (
               <div
                 key={entry.id || idx}
-                className="relative group rounded-2xl overflow-hidden border border-white/10 bg-[#0a0a0a] shadow-xl hover:border-primary/50 transition-all duration-300 flex flex-col"
+                className="relative group rounded-2xl overflow-hidden border border-white/10 bg-[#0a0a0a] shadow-xl hover:border-accent/50 transition-all duration-300 flex flex-col"
               >
                 <video
                   src={entry.url}
@@ -795,7 +797,7 @@ export default function LipSyncStudio({
                       e.stopPropagation();
                       setFullscreenUrl(entry.url);
                     }}
-                    className="p-2 bg-black/60 backdrop-blur-md rounded-full text-white hover:bg-primary hover:text-black transition-all border border-white/10"
+                    className="p-2 bg-black/60 backdrop-blur-md rounded-xl text-white hover:bg-accent hover:text-black transition-all border border-white/10"
                   >
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
                       <polyline points="15 3 21 3 21 9" />
@@ -811,7 +813,7 @@ export default function LipSyncStudio({
                       e.stopPropagation();
                       downloadFile(entry.url, `lipsync-${entry.id || idx}.mp4`);
                     }}
-                    className="p-2 bg-black/60 backdrop-blur-md rounded-full text-white hover:bg-primary hover:text-black transition-all border border-white/10"
+                    className="p-2 bg-black/60 backdrop-blur-md rounded-xl text-white hover:bg-accent hover:text-black transition-all border border-white/10"
                   >
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
                       <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3" />
@@ -830,7 +832,7 @@ export default function LipSyncStudio({
                 {/* Details */}
                 <div className="p-3 bg-black/80 backdrop-blur-sm border-t border-white/5 flex-1 flex flex-col justify-between gap-2">
                   <div className="flex items-center justify-between flex-wrap gap-1">
-                    <span className="text-[10px] font-bold text-primary px-2 py-0.5 bg-primary/10 rounded border border-primary/20 whitespace-nowrap">
+                    <span className="text-[10px] font-bold text-accent px-2 py-0.5 bg-accent/10 rounded border border-accent/20 whitespace-nowrap">
                       {entry.model?.name || entry.model || "Lip Sync"}
                     </span>
                     {entry.resolution && (
@@ -842,43 +844,31 @@ export default function LipSyncStudio({
             ))}
           </div>
         ) : (
-          <div className="flex flex-col items-center justify-center h-full animate-fade-in-up transition-all duration-700 min-h-[50vh]">
-            <div className="mb-12 relative group">
-              <div className="absolute inset-0 bg-primary/10 blur-[120px] rounded-full opacity-30 group-hover:opacity-60 transition-opacity duration-1000" />
-              <div className="relative w-24 h-24 md:w-32 md:h-32 bg-white/[0.02] rounded-[2rem] flex items-center justify-center border border-white/[0.05] overflow-hidden backdrop-blur-sm">
-                <div className="w-16 h-16 bg-primary/5 rounded-2xl flex items-center justify-center border border-primary/10 relative z-10 transition-transform duration-500 group-hover:scale-110">
-                  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="text-primary opacity-80">
-                    <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" />
-                    <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
-                    <line x1="12" y1="19" x2="12" y2="23" />
-                    <line x1="8" y1="23" x2="16" y2="23" />
-                  </svg>
-                </div>
-                <div className="absolute top-4 right-4 text-[10px] text-primary/40 animate-pulse">🎙</div>
-              </div>
-            </div>
-            <h1 className="text-3xl sm:text-5xl md:text-6xl font-extrabold text-white tracking-tight mb-4 text-center px-4">
-              <span className="text-white/40 font-medium">START CREATING WITH</span><br />
-              <span className="text-white">LIP SYNC</span>
-            </h1>
-            <p className="text-white/40 text-sm md:text-base font-medium tracking-wide text-center max-w-lg leading-relaxed">
-              Animate portraits or sync lips to audio with AI
-            </p>
-          </div>
+          <StudioEmptyState
+            label="Lip sync"
+            title="Make a portrait speak"
+            subtitle="Animate a portrait or sync lips to your own audio."
+            steps={[
+              ["Add a portrait", "A clear, front-facing image gives the cleanest result."],
+              ["Add audio", "Upload speech, or describe the speech style."],
+              ["Sync", "Preview the clip and download the take you like."],
+            ]}
+          />
         )}
       </div>
 
       {/* ── BOTTOM PROMPT BAR ── */}
-      <div className="absolute bottom-4 w-full max-w-[95%] lg:max-w-4xl z-40 animate-fade-in-up" style={{ animationDelay: "0.2s" }}>
-        <div className="w-full bg-[#0a0a0a]/80 backdrop-blur-3xl rounded-md border border-white/10 p-4 flex flex-col gap-2 shadow-2xl">
+      <div className="absolute bottom-4 w-full max-w-[95%] lg:static lg:order-1 lg:w-[400px] lg:max-w-none lg:shrink-0 lg:h-full lg:p-3 lg:pr-0 z-40 animate-fade-in-up" style={{ animationDelay: "0.2s" }}>
+        <div className="w-full bg-[#0a0a0a]/80 backdrop-blur-3xl rounded-[1.75rem] border border-white/10 p-4 flex flex-col gap-2 shadow-2xl lg:h-full lg:justify-between">
+          <StudioSpecStrip label="Lip sync" items={[selectedModelId, selectedResolution]} />
           {/* Mode toggle row */}
           <div className="flex items-center gap-2 px-3">
             <button
               type="button"
               onClick={switchToImage}
-              className={`px-3 py-1 rounded-md text-xs font-bold transition-all border ${
+              className={`px-3 py-1 rounded-xl text-xs font-bold transition-all border ${
                 inputMode === "image"
-                  ? "border-primary/60 bg-primary/5 text-primary"
+                  ? "border-accent/60 bg-accent/5 text-accent"
                   : "border-white/[0.03] bg-white/[0.03] text-white/40 hover:border-white/20 hover:text-white"
               }`}
             >
@@ -887,9 +877,9 @@ export default function LipSyncStudio({
             <button
               type="button"
               onClick={switchToVideo}
-              className={`px-3 py-1 rounded-md text-[10px] font-bold transition-all border ${
+              className={`px-3 py-1 rounded-xl text-[10px] font-bold transition-all border ${
                 inputMode === "video"
-                  ? "border-primary/60 bg-primary/5 text-primary"
+                  ? "border-accent/60 bg-accent/5 text-accent"
                   : "border-white/[0.03] bg-white/[0.03] text-white/40 hover:border-white/20 hover:text-white"
               }`}
             >
@@ -913,7 +903,7 @@ export default function LipSyncStudio({
                       fill="none"
                       stroke="currentColor"
                       strokeWidth="2"
-                      className="text-white/40 group-hover:text-primary transition-colors"
+                      className="text-white/40 group-hover:text-accent transition-colors"
                     >
                       <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
                       <circle cx="8.5" cy="8.5" r="1.5" />
@@ -941,7 +931,7 @@ export default function LipSyncStudio({
                   accept="video/*"
                   label="Video"
                   icon={
-                    <VideoIcon className="text-white/40 group-hover:text-primary transition-colors" />
+                    <VideoIcon className="text-white/40 group-hover:text-accent transition-colors" />
                   }
                   onUpload={handleVideoPick}
                   onClear={() => {
@@ -963,7 +953,7 @@ export default function LipSyncStudio({
                 accept="audio/*"
                 label="Audio"
                 icon={
-                  <MicIcon className="text-white/40 group-hover:text-primary transition-colors" />
+                  <MicIcon className="text-white/40 group-hover:text-accent transition-colors" />
                 }
                 onUpload={handleAudioPick}
                 onClear={() => {
@@ -1008,14 +998,14 @@ export default function LipSyncStudio({
                       openDropdown === "model" ? null : "model",
                     );
                   }}
-                  className="flex items-center gap-2 px-2 py-1.5 bg-white/[0.03] hover:bg-white/[0.06] rounded-md transition-all border border-white/[0.03] group whitespace-nowrap"
+                  className="flex items-center gap-2 px-2 py-1.5 bg-white/[0.03] hover:bg-white/[0.06] rounded-xl transition-all border border-white/[0.03] group whitespace-nowrap"
                 >
-                  <div className="w-3.5 h-3.5 bg-[#00ff88] rounded-sm flex items-center justify-center">
+                  <div className="w-3.5 h-3.5 bg-[#bef264] rounded-sm flex items-center justify-center">
                     <span className="text-[9px] font-black text-black">
                       S
                     </span>
                   </div>
-                  <span className="text-xs font-semibold text-white/70 group-hover:text-[#00ff88] transition-colors">
+                  <span className="text-xs font-semibold text-white/70 group-hover:text-[#bef264] transition-colors">
                     {selectedModel?.name ?? "Select model"}
                   </span>
                   <svg
@@ -1052,9 +1042,9 @@ export default function LipSyncStudio({
                         openDropdown === "resolution" ? null : "resolution",
                       );
                     }}
-                    className="flex items-center gap-2 px-2 py-1.5 bg-white/[0.03] hover:bg-white/[0.06] rounded-md transition-all border border-white/[0.03] group whitespace-nowrap"
+                    className="flex items-center gap-2 px-2 py-1.5 bg-white/[0.03] hover:bg-white/[0.06] rounded-xl transition-all border border-white/[0.03] group whitespace-nowrap"
                   >
-                    <span className="text-xs font-semibold text-white/70 group-hover:text-[#00ff88] transition-colors">
+                    <span className="text-xs font-semibold text-white/70 group-hover:text-[#bef264] transition-colors">
                       {selectedResolution}
                     </span>
                   </button>
@@ -1075,7 +1065,7 @@ export default function LipSyncStudio({
               type="button"
               onClick={handleGenerate}
               disabled={isGenerating}
-              className="bg-[#00ff88] text-black px-4 py-2 rounded-md font-medium text-sm hover:bg-[#33ffa3] hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center justify-center gap-2 w-full sm:w-auto shadow-lg shadow-[#00ff88]/10 disabled:opacity-50 disabled:cursor-not-allowed"
+              className="bg-[#bef264] text-black px-4 py-2 rounded-xl font-medium text-sm hover:bg-[#d9f99d] hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center justify-center gap-2 w-full sm:w-auto shadow-lg shadow-[#bef264]/10 disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {isGenerating ? (
                 <>
@@ -1104,7 +1094,7 @@ export default function LipSyncStudio({
         >
           <button
             type="button"
-            className="absolute top-6 right-6 p-3 bg-white/10 hover:bg-white/20 rounded-full text-white transition-colors border border-white/10"
+            className="absolute top-6 right-6 p-3 bg-white/10 hover:bg-white/20 rounded-xl text-white transition-colors border border-white/10"
             onClick={(e) => {
               e.stopPropagation();
               setFullscreenUrl(null);

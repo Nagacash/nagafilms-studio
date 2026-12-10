@@ -54,7 +54,7 @@ const EXAMPLES = [
 function CodeBlock({ children, className = '' }) {
   return (
     <pre
-      className={`text-[11.5px] font-mono text-[#00ff88] bg-black/50 border border-white/5 rounded-md px-3 py-2 overflow-x-auto whitespace-pre ${className}`}
+      className={`text-[11.5px] font-mono text-[#bef264] bg-black/50 border border-white/5 rounded-md px-3 py-2 overflow-x-auto whitespace-pre ${className}`}
     >
       {children}
     </pre>
@@ -68,7 +68,7 @@ export default function McpCliStudio() {
 
         {/* Hero */}
         <section className="flex flex-col items-center text-center gap-4">
-          <div className="px-3 py-1 rounded-full border border-white/10 bg-white/5 text-[11px] font-bold uppercase tracking-widest text-white/60">
+          <div className="px-3 py-1 rounded-xl border border-white/10 bg-white/5 text-[11px] font-bold uppercase tracking-widest text-white/60">
             For developers &amp; AI agents
           </div>
           <h1 className="text-4xl md:text-5xl font-bold tracking-tight">MCP &amp; CLI</h1>

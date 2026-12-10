@@ -3,7 +3,7 @@
 export function AiGeneratedMark({ className = '' }) {
   return (
     <span
-      className={`pointer-events-none inline-flex items-center rounded px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-[0.12em] text-black bg-[#00ff88] ${className}`}
+      className={`pointer-events-none inline-flex items-center rounded px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-[0.12em] text-black bg-[#bef264] ${className}`}
     >
       AI-generated
     </span>

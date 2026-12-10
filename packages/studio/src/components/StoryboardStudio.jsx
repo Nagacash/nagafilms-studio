@@ -32,19 +32,19 @@ const PERSIST_KEY = "naga_storyboard_studio_v1";
 const POLL_MS = 3500;
 
 const focusRing =
-  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#00ff88)]";
+  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#bef264)]";
 
-const fieldClass = `w-full rounded-none border border-[var(--border-color,rgba(255,255,255,0.1))] bg-white/5 outline-none focus:border-[var(--border-primary,rgba(0,255,136,0.25))] ${focusRing}`;
+const fieldClass = `w-full rounded-xl border border-[var(--border-color,rgba(255,255,255,0.1))] bg-white/5 outline-none focus:border-[var(--border-accent,rgba(190,242,100,0.25))] ${focusRing}`;
 
-const btnGhost = `inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-none border border-[var(--border-color,rgba(255,255,255,0.1))] px-3 py-2 text-xs font-semibold uppercase tracking-[0.06em] text-white/60 transition-colors duration-200 hover:border-[var(--border-primary)] hover:text-[var(--color-primary,#00ff88)] disabled:cursor-not-allowed disabled:opacity-40 ${focusRing}`;
+const btnGhost = `inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-xl border border-[var(--border-color,rgba(255,255,255,0.1))] px-3 py-2 text-xs font-semibold uppercase tracking-[0.06em] text-white/60 transition-colors duration-200 hover:border-[var(--border-accent)] hover:text-[var(--color-primary,#bef264)] disabled:cursor-not-allowed disabled:opacity-40 ${focusRing}`;
 
-const btnPrimary = `inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-none bg-[var(--color-primary,#00ff88)] px-3 py-2 text-xs font-bold uppercase tracking-[0.06em] text-black transition-colors duration-200 hover:bg-[var(--color-primary-hover,#33ffa3)] disabled:cursor-not-allowed disabled:opacity-40 ${focusRing}`;
+const btnPrimary = `inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-xl bg-[var(--color-primary,#bef264)] px-3 py-2 text-xs font-bold uppercase tracking-[0.06em] text-black transition-colors duration-200 hover:bg-[var(--color-primary-hover,#d9f99d)] disabled:cursor-not-allowed disabled:opacity-40 ${focusRing}`;
 
 const panelClass =
-  "rounded-none border border-[var(--border-color,rgba(255,110,199,0.15))] bg-[var(--bg-panel,#12101a)] shadow-[inset_0_1px_0_rgba(255,110,199,0.06)]";
+  "rounded-2xl border border-[var(--border-color,rgba(255,255,255,0.15))] bg-[var(--bg-panel,#12101a)] shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]";
 
 const cardHover =
-  "transition-colors duration-200 motion-reduce:transition-none hover:border-[#ff6ec7]/35";
+  "transition-colors duration-200 motion-reduce:transition-none hover:border-[#ffffff]/35";
 
 const STYLE_PRESETS = [
   "cinematic realistic",
@@ -84,17 +84,17 @@ function StoryboardMediaOverlays({ light = false }) {
   if (light) {
     return (
       <>
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0a0812]/55 via-transparent to-[#ff6ec7]/8" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0a0812]/55 via-transparent to-[#ffffff]/8" />
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0a0812]/35 via-transparent to-transparent" />
       </>
     );
   }
   return (
     <>
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0a0812]/90 via-[#0a0812]/30 to-[#ff6ec7]/10" />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0a0812]/90 via-[#0a0812]/30 to-[#ffffff]/10" />
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0a0812]/70 via-[#0a0812]/15 to-transparent" />
-      <div className="pointer-events-none absolute -top-8 left-1/4 h-24 w-32 rounded-full bg-[#ff6ec7]/[0.1] blur-[60px]" />
-      <div className="pointer-events-none absolute bottom-0 right-0 h-20 w-28 rounded-full bg-[#00d4ff]/[0.08] blur-[50px]" />
+      <div className="pointer-events-none absolute -top-8 left-1/4 h-24 w-32 rounded-full bg-[#ffffff]/[0.1] blur-[60px]" />
+      <div className="pointer-events-none absolute bottom-0 right-0 h-20 w-28 rounded-full bg-[#bef264]/[0.08] blur-[50px]" />
     </>
   );
 }
@@ -111,7 +111,7 @@ function StoryboardPanelFrame({
   videoRef,
 }) {
   const borderCls =
-    border === "cyan" ? "border-[#00d4ff]/25" : "border-[#ff6ec7]/25";
+    border === "cyan" ? "border-[#bef264]/25" : "border-[#ffffff]/25";
 
   return (
     <div className={`relative overflow-hidden ${borderCls} border ${className}`}>
@@ -139,7 +139,7 @@ function StoryboardPanelFrame({
       <StoryboardMediaOverlays light />
       {label ? (
         <div className="absolute bottom-0 left-0 right-0 z-[1] bg-gradient-to-t from-[#0a0812]/75 to-transparent px-2 py-1.5">
-          <span className="text-[8px] font-bold uppercase tracking-[0.12em] text-[#00ff88]/90">
+          <span className="text-[8px] font-bold uppercase tracking-[0.12em] text-[#bef264]/90">
             {label}
           </span>
         </div>
@@ -150,10 +150,10 @@ function StoryboardPanelFrame({
 
 function SectionHeading({ title, description, meta }) {
   return (
-    <div className="mb-4 flex flex-wrap items-end justify-between gap-2 border-b border-[#ff6ec7]/15 pb-3">
+    <div className="mb-4 flex flex-wrap items-end justify-between gap-2 border-b border-[#ffffff]/15 pb-3">
       <div className="min-w-0">
         <h2 className="flex items-center gap-2 text-sm font-bold tracking-tight text-white">
-          <span className="inline-block h-4 w-0.5 shrink-0 bg-[#00ff88]" aria-hidden />
+          <span className="inline-block h-4 w-0.5 shrink-0 bg-[#bef264]" aria-hidden />
           {title}
         </h2>
         {description ? (
@@ -161,7 +161,7 @@ function SectionHeading({ title, description, meta }) {
         ) : null}
       </div>
       {meta ? (
-        <span className="shrink-0 text-[10px] font-semibold uppercase tracking-[0.12em] tabular-nums text-[#00ff88]/75">
+        <span className="shrink-0 text-[10px] font-semibold uppercase tracking-[0.12em] tabular-nums text-[#bef264]/75">
           {meta}
         </span>
       ) : null}
@@ -183,15 +183,15 @@ function WorkflowRail({ activeStep = 0, compact = false }) {
             key={step.n}
             className={`min-w-0 flex-1 border px-2 py-2 transition-colors duration-200 motion-reduce:transition-none ${
               done
-                ? "border-[#00ff88]/35 bg-[#00ff88]/8"
+                ? "border-[#bef264]/35 bg-[#bef264]/8"
                 : current
-                  ? "border-[#ff6ec7]/40 bg-[#ff6ec7]/5"
+                  ? "border-[#ffffff]/40 bg-[#ffffff]/5"
                   : "border-white/10 bg-white/[0.02]"
             } ${compact ? "min-w-[5.5rem]" : ""}`}
           >
             <p
               className={`text-[9px] font-bold tabular-nums ${
-                done || current ? "text-[#00ff88]" : "text-white/35"
+                done || current ? "text-[#bef264]" : "text-white/35"
               }`}
             >
               {step.n}
@@ -251,7 +251,7 @@ function EpisodeStepper({ value, min, max, onChange, disabled }) {
         disabled={disabled || value <= min}
         onClick={() => onChange(Math.max(min, value - 1))}
         aria-label="Fewer episodes"
-        className={`inline-flex h-11 w-11 items-center justify-center border border-[var(--border-color)] bg-white/[0.02] text-lg text-white/70 transition-colors hover:border-[var(--border-primary)] hover:text-[var(--color-primary,#00ff88)] disabled:cursor-not-allowed disabled:opacity-30 ${focusRing}`}
+        className={`inline-flex h-11 w-11 items-center justify-center border border-[var(--border-color)] bg-white/[0.02] text-lg text-white/70 transition-colors hover:border-[var(--border-accent)] hover:text-[var(--color-primary,#bef264)] disabled:cursor-not-allowed disabled:opacity-30 ${focusRing}`}
       >
         −
       </button>
@@ -263,7 +263,7 @@ function EpisodeStepper({ value, min, max, onChange, disabled }) {
         disabled={disabled || value >= max}
         onClick={() => onChange(Math.min(max, value + 1))}
         aria-label="More episodes"
-        className={`inline-flex h-11 w-11 items-center justify-center border border-[var(--border-color)] bg-white/[0.02] text-lg text-white/70 transition-colors hover:border-[var(--border-primary)] hover:text-[var(--color-primary,#00ff88)] disabled:cursor-not-allowed disabled:opacity-30 ${focusRing}`}
+        className={`inline-flex h-11 w-11 items-center justify-center border border-[var(--border-color)] bg-white/[0.02] text-lg text-white/70 transition-colors hover:border-[var(--border-accent)] hover:text-[var(--color-primary,#bef264)] disabled:cursor-not-allowed disabled:opacity-30 ${focusRing}`}
       >
         +
       </button>
@@ -336,7 +336,7 @@ function ShotCardSkeleton({ count = 3 }) {
 function statusTone(status) {
   const s = String(status || "").toLowerCase();
   if (s.includes("complete") || s.includes("ready") || s === "succeeded") {
-    return "text-[var(--color-primary,#00ff88)]";
+    return "text-[var(--color-primary,#bef264)]";
   }
   if (s.includes("fail") || s.includes("error")) return "text-red-400";
   if (s.includes("process") || s.includes("generat") || s.includes("queue")) {
@@ -349,7 +349,7 @@ function CreditHint({ step, ctx, pricing }) {
   const est = estimateStoryboardCredits(step, ctx, pricing);
   return (
     <span
-      className="text-[10px] font-semibold tabular-nums text-[var(--color-primary,#00ff88)]/70"
+      className="text-[10px] font-semibold tabular-nums text-[var(--color-primary,#bef264)]/70"
       title={est.note}
     >
       {est.label}
@@ -369,7 +369,7 @@ function ProgressBar({ value }) {
       aria-valuemax={100}
     >
       <div
-        className="h-full w-full origin-left bg-[var(--color-primary,#00ff88)] motion-safe:transition-transform motion-safe:duration-500 motion-reduce:transition-none"
+        className="h-full w-full origin-left bg-[var(--color-primary,#bef264)] motion-safe:transition-transform motion-safe:duration-500 motion-reduce:transition-none"
         style={{ transform: `scaleX(${pct / 100})` }}
       />
     </div>
@@ -769,7 +769,7 @@ export default function StoryboardStudio({ apiKey }) {
     <div className="flex h-full min-h-0 flex-col bg-[var(--bg-app,#0a0812)] text-white lg:flex-row">
       <aside className="flex max-h-[40vh] w-full shrink-0 flex-col border-b border-[var(--border-color,rgba(255,255,255,0.1))] bg-[var(--bg-card,#080808)] lg:max-h-none lg:w-[min(100%,20rem)] lg:border-b-0 lg:border-r">
         <div className="border-b border-[var(--border-color)] p-4">
-          <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#00ff88]/75">
+          <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#bef264]/75">
             Storyboard
           </p>
           <h2 className="mt-1 text-balance text-lg font-black tracking-tight">Projects</h2>
@@ -777,7 +777,7 @@ export default function StoryboardStudio({ apiKey }) {
             Episodic boards with persistent characters.
           </p>
           {projects.length > 0 && (
-            <p className="mt-2 text-[10px] font-semibold uppercase tracking-[0.12em] tabular-nums text-[#ff6ec7]/70">
+            <p className="mt-2 text-[10px] font-semibold uppercase tracking-[0.12em] tabular-nums text-[#ffffff]/70">
               {projects.length} project{projects.length === 1 ? "" : "s"}
             </p>
           )}
@@ -798,10 +798,10 @@ export default function StoryboardStudio({ apiKey }) {
                   <button
                     type="button"
                     onClick={() => setSelectedId(p.id)}
-                    className={`min-h-11 w-full cursor-pointer rounded-none border px-3 py-2.5 pr-10 text-left transition-colors duration-200 motion-reduce:transition-none ${focusRing} ${
+                    className={`min-h-11 w-full cursor-pointer rounded-xl border px-3 py-2.5 pr-10 text-left transition-colors duration-200 motion-reduce:transition-none ${focusRing} ${
                       active
-                        ? "border-[var(--border-primary)] bg-[var(--color-primary,#00ff88)]/10 shadow-[inset_2px_0_0_#00ff88]"
-                        : "border-white/8 bg-white/[0.02] hover:border-[#ff6ec7]/30 hover:bg-white/[0.04]"
+                        ? "border-[var(--border-accent)] bg-[var(--color-primary,#bef264)]/10 shadow-[inset_2px_0_0_#bef264]"
+                        : "border-white/8 bg-white/[0.02] hover:border-[#ffffff]/30 hover:bg-white/[0.04]"
                     }`}
                   >
                     <p className="truncate text-sm font-semibold">
@@ -882,7 +882,7 @@ export default function StoryboardStudio({ apiKey }) {
           <div
             aria-live="polite"
             aria-atomic="true"
-            className="border-b border-[var(--border-primary)] bg-[var(--color-primary,#00ff88)]/5 px-4 py-2 text-sm text-[var(--color-primary,#00ff88)]/90"
+            className="border-b border-[var(--border-accent)] bg-[var(--color-primary,#bef264)]/5 px-4 py-2 text-sm text-[var(--color-primary,#bef264)]/90"
           >
             {busy || pollNote}
             {boardBusy && autoPoll && !busy ? " · board still running" : ""}
@@ -900,7 +900,7 @@ export default function StoryboardStudio({ apiKey }) {
         {!selectedId ? (
           <div className="custom-scrollbar flex min-h-0 flex-1 flex-col overflow-y-auto">
             {/* Hero filmstrip — landing-style media treatment */}
-            <div className="relative overflow-hidden border-b border-[#ff6ec7]/20">
+            <div className="relative overflow-hidden border-b border-[#ffffff]/20">
               <div ref={heroFilmstripRef} className="relative flex h-36 sm:h-44 lg:h-52">
                 <div className="relative w-[42%] shrink-0 overflow-hidden">
                   <img
@@ -909,7 +909,7 @@ export default function StoryboardStudio({ apiKey }) {
                     className={`${STORYBOARD_MEDIA} object-center`}
                   />
                 </div>
-                <div className="relative w-[33%] shrink-0 overflow-hidden border-l border-[#ff6ec7]/20">
+                <div className="relative w-[33%] shrink-0 overflow-hidden border-l border-[#ffffff]/20">
                   <video
                     src="/video/lipsync-mood.mp4"
                     poster="/hero.jpg"
@@ -921,7 +921,7 @@ export default function StoryboardStudio({ apiKey }) {
                     className={`${STORYBOARD_MEDIA} object-[center_22%]`}
                   />
                 </div>
-                <div className="relative w-[25%] shrink-0 overflow-hidden border-l border-[#00d4ff]/20">
+                <div className="relative w-[25%] shrink-0 overflow-hidden border-l border-[#bef264]/20">
                   <video
                     src="/video/cinema-mood.mp4"
                     poster="/assets/storyboard/panel-overhead.jpg"
@@ -936,7 +936,7 @@ export default function StoryboardStudio({ apiKey }) {
                 <StoryboardMediaOverlays />
               </div>
               <div className="pointer-events-none absolute inset-0 z-[1] flex flex-col justify-end px-4 pb-4 sm:px-6 sm:pb-5">
-                <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#00ff88]/85">
+                <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#bef264]/85">
                   New project
                 </p>
                 <h1 className="mt-0.5 text-balance text-2xl font-black tracking-tight sm:text-3xl">
@@ -973,7 +973,7 @@ export default function StoryboardStudio({ apiKey }) {
                       onChange={(e) => setPrompt(e.target.value)}
                       rows={7}
                       placeholder="Premise, characters, tone, setting — enough for the model to build a coherent multi-episode board…"
-                      className={`${fieldClass} min-h-[10rem] resize-y border-l-2 border-l-[var(--color-primary,#00ff88)]/35 bg-black/25 px-4 py-3 text-sm leading-relaxed placeholder:text-white/30 focus:border-l-[var(--color-primary,#00ff88)]`}
+                      className={`${fieldClass} min-h-[10rem] resize-y border-l-2 border-l-[var(--color-primary,#bef264)]/35 bg-black/25 px-4 py-3 text-sm leading-relaxed placeholder:text-white/30 focus:border-l-[var(--color-primary,#bef264)]`}
                     />
                   </section>
 
@@ -1001,8 +1001,8 @@ export default function StoryboardStudio({ apiKey }) {
                               onClick={() => setStyle(preset)}
                               className={`cursor-pointer px-2.5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.08em] transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-40 ${focusRing} ${
                                 active
-                                  ? "bg-[var(--color-primary,#00ff88)] text-black"
-                                  : "border border-[var(--border-color)] bg-white/[0.02] text-white/55 hover:border-[#ff6ec7]/35 hover:text-white/85"
+                                  ? "bg-[var(--color-primary,#bef264)] text-black"
+                                  : "border border-[var(--border-color)] bg-white/[0.02] text-white/55 hover:border-[#ffffff]/35 hover:text-white/85"
                               }`}
                             >
                               {preset}
@@ -1022,7 +1022,7 @@ export default function StoryboardStudio({ apiKey }) {
                   <section className="flex flex-col gap-4 p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
                     <p className="max-w-md text-xs leading-relaxed text-white/50">
                       Creating a project is{" "}
-                      <span className="text-[var(--color-primary,#00ff88)]/90">free</span>.
+                      <span className="text-[var(--color-primary,#bef264)]/90">free</span>.
                       Library, shots, and PDF show their credit cost before you run them.
                     </p>
                     <button
@@ -1073,8 +1073,8 @@ export default function StoryboardStudio({ apiKey }) {
                   Workflow
                 </p>
                 <WorkflowRail activeStep={0} />
-                <div className="mt-4 border border-[#ff6ec7]/15 bg-[#ff6ec7]/5 p-3">
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#ff6ec7]/80">
+                <div className="mt-4 border border-[#ffffff]/15 bg-[#ffffff]/5 p-3">
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#ffffff]/80">
                     Tip
                   </p>
                   <p className="mt-1.5 text-[11px] leading-relaxed text-white/55">
@@ -1093,7 +1093,7 @@ export default function StoryboardStudio({ apiKey }) {
                 <button
                   type="button"
                   onClick={() => setSelectedId(null)}
-                  className={`mb-2 cursor-pointer text-xs text-white/55 transition-colors duration-200 hover:text-[var(--color-primary,#00ff88)] ${focusRing}`}
+                  className={`mb-2 cursor-pointer text-xs text-white/55 transition-colors duration-200 hover:text-[var(--color-primary,#bef264)] ${focusRing}`}
                 >
                   ← New project
                 </button>
@@ -1157,7 +1157,7 @@ export default function StoryboardStudio({ apiKey }) {
                   type="button"
                   disabled={!!busy}
                   onClick={() => handleDeleteProject()}
-                  className={`inline-flex min-h-11 flex-1 items-center justify-center rounded-none border border-red-500/20 px-3 py-2 text-xs font-semibold uppercase tracking-[0.06em] text-red-300/80 transition-colors hover:bg-red-500/10 disabled:cursor-not-allowed disabled:opacity-40 sm:flex-none ${focusRing}`}
+                  className={`inline-flex min-h-11 flex-1 items-center justify-center rounded-xl border border-red-500/20 px-3 py-2 text-xs font-semibold uppercase tracking-[0.06em] text-red-300/80 transition-colors hover:bg-red-500/10 disabled:cursor-not-allowed disabled:opacity-40 sm:flex-none ${focusRing}`}
                 >
                   {busy === "Deleting…" ? busy : "Delete project"}
                 </button>
@@ -1177,7 +1177,7 @@ export default function StoryboardStudio({ apiKey }) {
                       type="checkbox"
                       checked={autoPoll}
                       onChange={(e) => setAutoPoll(e.target.checked)}
-                      className="accent-[var(--color-primary,#00ff88)]"
+                      className="accent-[var(--color-primary,#bef264)]"
                     />
                     Auto-poll every {POLL_MS / 1000}s while running
                   </label>
@@ -1229,7 +1229,7 @@ export default function StoryboardStudio({ apiKey }) {
                         className="border border-white/5 bg-white/[0.02] px-3 py-2"
                       >
                         <p className="text-xs text-white/50">{label}</p>
-                        <p className="text-sm font-bold tabular-nums text-[var(--color-primary,#00ff88)]">
+                        <p className="text-sm font-bold tabular-nums text-[var(--color-primary,#bef264)]">
                           {est.label}
                         </p>
                         <p className="text-[10px] text-white/40">{est.note}</p>
@@ -1293,9 +1293,9 @@ export default function StoryboardStudio({ apiKey }) {
                       key={id}
                       type="button"
                       onClick={() => setAddTab(id)}
-                      className={`min-h-10 flex-1 rounded-none py-1.5 text-[11px] font-bold uppercase tracking-[0.06em] ${focusRing} ${
+                      className={`min-h-10 flex-1 rounded-full py-1.5 text-[11px] font-bold uppercase tracking-[0.06em] ${focusRing} ${
                         addTab === id
-                          ? "bg-[var(--color-primary,#00ff88)]/20 text-[var(--color-primary,#00ff88)]"
+                          ? "bg-[var(--color-primary,#bef264)]/20 text-[var(--color-primary,#bef264)]"
                           : "text-white/50 hover:text-white/70"
                       }`}
                     >
@@ -1436,9 +1436,9 @@ export default function StoryboardStudio({ apiKey }) {
                 {showCharacterSkeleton ? (
                   <CharacterCardSkeleton />
                 ) : characters.length === 0 ? (
-                  <p className={`border border-dashed border-[#ff6ec7]/20 px-4 py-8 text-center text-xs text-white/55 ${panelClass}`}>
+                  <p className={`border border-dashed border-[#ffffff]/20 px-4 py-8 text-center text-xs text-white/55 ${panelClass}`}>
                     No characters yet — run{" "}
-                    <strong className="text-[#00ff88]/90">Generate library</strong>.
+                    <strong className="text-[#bef264]/90">Generate library</strong>.
                   </p>
                 ) : (
                   <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
@@ -1471,7 +1471,7 @@ export default function StoryboardStudio({ apiKey }) {
                             type="button"
                             disabled={!!busy}
                             onClick={() => handleRegenCharacter(c)}
-                            className={`mt-2 inline-flex min-h-10 cursor-pointer items-center gap-1.5 text-[11px] font-semibold text-[var(--color-primary,#00ff88)]/80 transition-colors duration-200 hover:text-[var(--color-primary,#00ff88)] disabled:cursor-not-allowed disabled:opacity-40 ${focusRing}`}
+                            className={`mt-2 inline-flex min-h-10 cursor-pointer items-center gap-1.5 text-[11px] font-semibold text-[var(--color-primary,#bef264)]/80 transition-colors duration-200 hover:text-[var(--color-primary,#bef264)] disabled:cursor-not-allowed disabled:opacity-40 ${focusRing}`}
                           >
                             {busy === `Regenerating ${c.name}…` ? busy : "Regenerate →"}
                             {busy !== `Regenerating ${c.name}…` && (
@@ -1505,9 +1505,9 @@ export default function StoryboardStudio({ apiKey }) {
                 {showShotSkeleton ? (
                   <ShotCardSkeleton />
                 ) : shots.length === 0 ? (
-                  <p className={`border border-dashed border-[#ff6ec7]/20 px-4 py-10 text-center text-xs text-white/55 ${panelClass}`}>
+                  <p className={`border border-dashed border-[#ffffff]/20 px-4 py-10 text-center text-xs text-white/55 ${panelClass}`}>
                     No shots yet — run{" "}
-                    <strong className="text-[#00ff88]/90">Generate shots</strong> after the
+                    <strong className="text-[#bef264]/90">Generate shots</strong> after the
                     library is ready.
                   </p>
                 ) : (
@@ -1542,7 +1542,7 @@ export default function StoryboardStudio({ apiKey }) {
                                   : "Pending / no frame"}
                               </span>
                               {shot.progress != null && (
-                                <span className="tabular-nums text-[var(--color-primary,#00ff88)]/70">
+                                <span className="tabular-nums text-[var(--color-primary,#bef264)]/70">
                                   {shot.progress}%
                                 </span>
                               )}
@@ -1570,7 +1570,7 @@ export default function StoryboardStudio({ apiKey }) {
                                 type="button"
                                 disabled={!!busy}
                                 onClick={() => handleRegenShot(shot)}
-                                className={`inline-flex min-h-10 cursor-pointer items-center gap-1.5 text-[11px] font-semibold text-[var(--color-primary,#00ff88)]/80 transition-colors duration-200 hover:text-[var(--color-primary,#00ff88)] disabled:cursor-not-allowed disabled:opacity-40 ${focusRing}`}
+                                className={`inline-flex min-h-10 cursor-pointer items-center gap-1.5 text-[11px] font-semibold text-[var(--color-primary,#bef264)]/80 transition-colors duration-200 hover:text-[var(--color-primary,#bef264)] disabled:cursor-not-allowed disabled:opacity-40 ${focusRing}`}
                               >
                                 {busy === `Regenerating shot ${shot.id}…`
                                   ? "Regenerating…"

@@ -111,7 +111,7 @@ function animateBalance(from, to, onTick) {
 function StudioLoadingShell() {
   return (
     <div className="studio-ambient flex min-h-screen items-center justify-center bg-[var(--bg-app)]">
-      <div className="relative z-10 animate-spin text-3xl text-[#ff6ec7]">◌</div>
+      <div className="relative z-10 animate-spin text-3xl text-[#ffffff]">◌</div>
     </div>
   );
 }
@@ -397,9 +397,9 @@ export default function StandaloneShell() {
       onDrop={handleDrop}
     >
       {isDragging && (
-        <div className="pointer-events-none fixed inset-0 z-[100] flex items-center justify-center border-4 border-dashed border-[#ff6ec7]/50 bg-[#ff6ec7]/10 backdrop-blur-md transition-all duration-300">
-          <div className="flex scale-110 animate-pulse flex-col items-center gap-4 rounded-3xl border border-[#ff6ec7]/25 bg-[var(--bg-panel)]/95 p-8 shadow-2xl shadow-[#ff6ec7]/10">
-            <div className="flex h-20 w-20 items-center justify-center rounded-2xl bg-gradient-to-br from-[#ff6ec7] to-[#00ff88]">
+        <div className="pointer-events-none fixed inset-0 z-[100] flex items-center justify-center border-4 border-dashed border-[#ffffff]/50 bg-[#ffffff]/10 backdrop-blur-md transition-all duration-300">
+          <div className="flex scale-110 animate-pulse flex-col items-center gap-4 rounded-3xl border border-[#ffffff]/25 bg-[var(--bg-panel)]/95 p-8 shadow-2xl shadow-[#ffffff]/10">
+            <div className="flex h-20 w-20 items-center justify-center rounded-2xl bg-gradient-to-br from-[#ffffff] to-[#bef264]">
               <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="black" strokeWidth="2.5">
                 <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12" />
               </svg>
@@ -412,11 +412,11 @@ export default function StandaloneShell() {
         </div>
       )}
 
-      <header className="relative z-40 grid h-16 flex-shrink-0 grid-cols-[auto_1fr_auto] items-center gap-4 border-b border-[#ff6ec7]/15 bg-[var(--bg-panel)]/90 px-6 backdrop-blur-md lg:gap-6 lg:px-8">
+      <header className="relative z-40 mx-auto mt-3 grid h-14 w-[calc(100%-1.5rem)] max-w-[1680px] flex-shrink-0 grid-cols-[auto_1fr_auto] items-center gap-4 rounded-xl border border-white/10 bg-[var(--bg-panel)]/80 px-4 shadow-[0_8px_32px_-12px_rgba(0,0,0,0.8),inset_0_1px_0_rgba(255,255,255,0.06)] backdrop-blur-xl lg:gap-6 lg:px-5">
         <div className="flex items-center gap-3">
-          <img src="/assets/NAGA_round.png" alt="Naga Films" className="h-8 w-8 object-contain drop-shadow-[0_0_12px_rgba(255,110,199,0.35)]" />
-          <span className="hidden text-[11px] font-bold uppercase tracking-[0.12em] lg:block">
-            Naga Films <span className="font-medium text-[#ffb8e8]/70">Studio</span>
+          <img src="/assets/NAGA_round.png" alt="Naga Films" className="h-8 w-8 object-contain" />
+          <span className="hidden text-[14px] font-semibold tracking-[-0.01em] lg:block">
+            Naga Films <span className="font-normal text-white/45">Studio</span>
           </span>
         </div>
 
@@ -433,16 +433,16 @@ export default function StandaloneShell() {
                 onClick={() => handleTabChange(tab.id)}
                 title={`${tab.label}: ${tab.blurb}`}
                 aria-current={isActive ? 'page' : undefined}
-                className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-none px-3 py-2 text-[11px] font-semibold uppercase tracking-[0.08em] transition-colors ${
+                className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-2 text-[13px] font-semibold tracking-[-0.005em] transition-colors ${
                   isActive
-                    ? 'bg-[#00ff88] text-black shadow-[0_0_20px_rgba(0,255,136,0.25)]'
-                    : 'text-white/55 hover:bg-[#ff6ec7]/10 hover:text-[#ffb8e8]'
+                    ? 'bg-white/10 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]'
+                    : 'text-white/50 hover:bg-white/5 hover:text-white'
                 }`}
               >
                 {tab.label}
                 {galleryCounts[tab.id] > 0 && (
                   <span
-                    className={`rounded-full px-1.5 py-0 text-[9px] font-bold tabular-nums leading-[1.6] ${
+                    className={`rounded-full px-1.5 py-0 text-[10px] font-bold tabular-nums leading-[1.6] ${
                       isActive ? 'bg-black/20 text-black/70' : 'bg-white/10 text-white/50'
                     }`}
                   >
@@ -460,7 +460,7 @@ export default function StandaloneShell() {
             <Link
               href="/editor"
               title="Naga Film Editor — cut Studio clips in the browser"
-              className="hidden sm:inline-flex border border-[#00ff88]/25 bg-[#00ff88]/5 px-3 py-2 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#00ff88]/90 hover:border-[#00ff88]/50 hover:bg-[#00ff88]/10"
+              className="hidden sm:inline-flex rounded-xl border border-white/10 bg-white/5 px-3.5 py-2 text-[13px] font-medium text-white/80 hover:bg-white/10 hover:text-white"
             >
               Editor
             </Link>
@@ -470,7 +470,7 @@ export default function StandaloneShell() {
             <Link
               href="/motion"
               title="Motion & VFX — download package, import render"
-              className="hidden sm:inline-flex border border-[#00ff88]/25 bg-[#00ff88]/5 px-3 py-2 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#00ff88]/90 hover:border-[#00ff88]/50 hover:bg-[#00ff88]/10"
+              className="hidden sm:inline-flex rounded-xl border border-white/10 bg-white/5 px-3.5 py-2 text-[13px] font-medium text-white/80 hover:bg-white/10 hover:text-white"
             >
               Motion
             </Link>
@@ -478,28 +478,26 @@ export default function StandaloneShell() {
           <Link
             href="/credits"
             title="Wallet balance and credit packs"
-            className={`relative flex items-center gap-2 border px-3 py-2 transition-colors ${
+            className={`relative flex items-center gap-2 rounded-full border px-3.5 py-1.5 transition-colors ${
               isEmptyCredits
                 ? 'border-red-500/40 bg-red-500/10 hover:border-red-400/60'
                 : isLowCredits
                   ? 'border-amber-500/35 bg-amber-500/5 hover:border-amber-400/50'
-                  : 'border-[#ff6ec7]/20 bg-[#ff6ec7]/5 hover:border-[#ff6ec7]/35 hover:bg-[#ff6ec7]/8'
+                  : 'border-white/10 bg-white/5 hover:bg-white/10'
             }`}
           >
             <span
-              className={`h-1.5 w-1.5 shrink-0 ${
+              className={`h-1.5 w-1.5 shrink-0 rounded-full ${
                 isEmptyCredits || isLowCredits
                   ? 'animate-pulse bg-amber-400'
-                  : 'animate-pulse bg-[#00ff88]'
+                  : 'bg-[#bef264]'
               }`}
               aria-hidden
             />
-            <span className="flex flex-col leading-none">
-              <span className="text-[9px] font-semibold uppercase tracking-[0.1em] text-white/40">
-                Credits
-              </span>
+            <span className="flex items-baseline gap-1.5 leading-none">
+              <span className="text-[11px] font-medium text-white/40">Credits</span>
               <span
-                className={`mt-1 text-[11px] font-bold tabular-nums transition-colors ${
+                className={`text-[13px] font-semibold tabular-nums transition-colors ${
                   isEmptyCredits
                     ? 'text-red-300'
                     : isLowCredits
@@ -512,8 +510,8 @@ export default function StandaloneShell() {
             </span>
             {recentDelta && (
               <span
-                className={`absolute -bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap text-[9px] font-bold tabular-nums ${
-                  recentDelta.amount >= 0 ? 'text-[#00ff88]' : 'text-red-400'
+                className={`absolute -bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap text-[10px] font-bold tabular-nums ${
+                  recentDelta.amount >= 0 ? 'text-[#bef264]' : 'text-red-400'
                 }`}
                 aria-live="polite"
               >
@@ -525,10 +523,10 @@ export default function StandaloneShell() {
           <Link
             href="/credits"
             title="Buy a one-time credit pack. Credits land in your wallet after checkout."
-            className={`hidden px-3 py-2 text-[11px] font-bold uppercase tracking-[0.08em] transition-colors sm:inline-flex ${
+            className={`hidden rounded-full px-4 py-2 text-[13px] font-semibold tracking-[-0.005em] transition-colors sm:inline-flex ${
               isLowCredits || isEmptyCredits
-                ? 'animate-pulse bg-amber-400 text-black hover:bg-amber-300'
-                : 'bg-[#00ff88] text-black hover:bg-[#33ffa3]'
+                ? 'bg-amber-400 text-black hover:bg-amber-300'
+                : 'bg-[#bef264] text-black hover:bg-[#d9f99d]'
             }`}
           >
             {isLowCredits || isEmptyCredits ? 'Top up' : 'Buy credits'}
@@ -538,19 +536,19 @@ export default function StandaloneShell() {
             type="button"
             onClick={() => setShowSettings(true)}
             title="Wallet balance, admin tools, and account settings"
-            className="inline-flex items-center border border-[#ff6ec7]/20 bg-transparent px-3 py-2 text-[11px] font-semibold uppercase tracking-[0.08em] text-white/75 transition-colors hover:border-[#ff6ec7]/40 hover:text-[#ffb8e8]"
+            className="inline-flex items-center rounded-xl px-3.5 py-2 text-[13px] font-medium text-white/65 transition-colors hover:bg-white/5 hover:text-white"
           >
             Settings
           </button>
           <LogoutButton
-            className="inline-flex items-center gap-2 border border-[#ff6ec7]/15 bg-transparent px-3 py-2 text-[11px] font-semibold uppercase tracking-[0.08em] text-white/55 transition-colors hover:border-[#ff6ec7]/35 hover:text-[#ffb8e8]"
+            className="inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-[13px] font-medium text-white/45 transition-colors hover:bg-white/5 hover:text-white"
           />
         </div>
       </header>
 
       {(isLowCredits || isEmptyCredits) && (
         <div
-          className={`flex-shrink-0 border-b px-6 py-2 text-center text-[11px] font-semibold uppercase tracking-[0.06em] lg:px-8 ${
+          className={`flex-shrink-0 border-b px-6 py-2 text-center text-[13px] font-semibold tracking-[-0.005em] lg:px-8 ${
             isEmptyCredits
               ? 'border-red-500/20 bg-red-500/10 text-red-200'
               : 'border-amber-500/20 bg-amber-500/10 text-amber-100'
@@ -576,45 +574,23 @@ export default function StandaloneShell() {
       )}
 
       {activeTabMeta && (
-        <div className="relative z-10 flex-shrink-0 border-b border-[#ff6ec7]/12 bg-[var(--bg-panel)]/85 backdrop-blur-sm">
-          {/* Main info row */}
-          <div className="flex items-center justify-between gap-4 px-6 py-2.5 lg:px-8">
-            {/* Left: label chip + blurb */}
-            <div className="flex min-w-0 items-center gap-3">
-              <span className="shrink-0 border border-[#ff6ec7]/35 bg-[#ff6ec7]/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.14em] text-[#ffb8e8]">
-                {activeTabMeta.label}
-              </span>
-              <span className="truncate text-[12px] text-white/65">
-                {activeTabMeta.blurb}
-              </span>
-            </div>
-            {/* Right: numbered steps */}
-            <p className="hidden shrink-0 text-[10px] font-medium uppercase tracking-[0.08em] text-white/35 sm:block">
-              {activeTabMeta.howTo}
-            </p>
-          </div>
-          {/* Local-only notice — slim strip */}
-          {LOCAL_GALLERY_TABS.has(activeTab) && (
-            <div className="flex items-center gap-2 border-t border-white/[0.06] bg-amber-500/[0.04] px-6 py-1.5 lg:px-8">
-              <span className="h-1 w-1 shrink-0 rounded-full bg-amber-400/70" />
-              <p className="text-[10px] leading-snug text-amber-100/50">
-                <span className="font-semibold text-amber-200/70">Local only — </span>
-                {LOCAL_STORAGE_NOTICE}
-              </p>
-            </div>
-          )}
-          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 border-t border-white/[0.06] px-6 py-1.5 lg:px-8">
-            <p className="text-[10px] leading-snug text-white/40">
-              {AI_ORIGIN_NOTICE}{' '}
-              <Link href="/terms" className="text-white/55 underline underline-offset-2 hover:text-[#00ff88]">
-                Terms
-              </Link>
-              {' · '}
-              <Link href="/policy#eu-ai-act" className="text-white/55 underline underline-offset-2 hover:text-[#00ff88]">
-                AI Act
-              </Link>
-            </p>
-          </div>
+        <div className="relative z-10 flex-shrink-0">
+          {/* One quiet notice line: local-storage + AI-origin disclosure (kept for compliance) */}
+          <p className="mx-auto max-w-[1680px] px-6 pt-2.5 text-center text-[11.5px] leading-snug text-white/35 lg:px-8">
+            {LOCAL_GALLERY_TABS.has(activeTab) && (
+              <>
+                <span className="text-white/50">Local only.</span> {LOCAL_STORAGE_NOTICE}{' '}
+              </>
+            )}
+            {AI_ORIGIN_NOTICE}{' '}
+            <Link href="/terms" className="text-white/50 underline underline-offset-2 hover:text-[#bef264]">
+              Terms
+            </Link>
+            {' · '}
+            <Link href="/policy#eu-ai-act" className="text-white/50 underline underline-offset-2 hover:text-[#bef264]">
+              AI Act
+            </Link>
+          </p>
           {/* Mobile studio picker */}
           <div className="flex gap-1 overflow-x-auto px-6 pb-2 pt-1.5 md:hidden lg:px-8">
             {TABS.map((tab) => {
@@ -624,16 +600,16 @@ export default function StandaloneShell() {
                   key={tab.id}
                   type="button"
                   onClick={() => handleTabChange(tab.id)}
-                  className={`inline-flex shrink-0 items-center gap-1.5 rounded-none px-3 py-2 text-[11px] font-semibold uppercase tracking-[0.08em] ${
+                  className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-2 text-[13px] font-semibold tracking-[-0.005em] ${
                     isActive
-                      ? 'bg-[#00ff88] text-black shadow-[0_0_16px_rgba(0,255,136,0.2)]'
-                      : 'border border-[#ff6ec7]/15 text-white/55 hover:border-[#ff6ec7]/30 hover:text-[#ffb8e8]'
+                      ? 'bg-[#bef264] text-black shadow-[0_0_16px_rgba(190,242,100,0.2)]'
+                      : 'border border-[#ffffff]/15 text-white/55 hover:border-[#ffffff]/30 hover:text-[#ffffff]'
                   }`}
                 >
                   {tab.label}
                   {galleryCounts[tab.id] > 0 && (
                     <span
-                      className={`rounded-full px-1.5 py-0 text-[9px] font-bold tabular-nums leading-[1.6] ${
+                      className={`rounded-full px-1.5 py-0 text-[10px] font-bold tabular-nums leading-[1.6] ${
                         isActive ? 'bg-black/20 text-black/70' : 'bg-white/10 text-white/50'
                       }`}
                     >
@@ -647,7 +623,8 @@ export default function StandaloneShell() {
         </div>
       )}
 
-      <StudioTabMoodStrip aesthetic={STUDIO_AESTHETICS[activeTab]} />
+      {/* Storyboard draws its own hero filmstrip; skip the shared banner so it isn't shown twice. */}
+      <StudioTabMoodStrip aesthetic={activeTab === 'storyboard' ? null : STUDIO_AESTHETICS[activeTab]} />
 
       <div className="relative z-10 min-h-0 flex-1 ">
         {activeTab === 'image' && (
@@ -692,7 +669,7 @@ export default function StandaloneShell() {
 
       {showSettings && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#0a0812]/70 backdrop-blur-md animate-fade-in-up">
-          <div className="w-full max-w-sm rounded-xl border border-[#ff6ec7]/20 bg-[var(--bg-panel)] p-8 shadow-2xl shadow-[#ff6ec7]/10">
+          <div className="w-full max-w-sm rounded-xl border border-[#ffffff]/20 bg-[var(--bg-panel)] p-8 shadow-2xl shadow-[#ffffff]/10">
             <h2 className="mb-2 text-lg font-bold text-white">Settings</h2>
             <p className="mb-8 text-[13px] text-white/55">
               Wallet, gallery, and Naga Film Editor (timeline cut in the browser via Editor
@@ -700,15 +677,15 @@ export default function StandaloneShell() {
             </p>
 
             <div className="mb-8 space-y-4">
-              <div className="rounded-md border border-[#ff6ec7]/15 bg-[#ff6ec7]/5 p-4">
-                <label className="mb-2 block text-xs font-bold text-[#ffb8e8]/80">Your balance</label>
-                <div className="text-2xl font-black text-[#00ff88]">{balanceLabel}</div>
-                <p className="text-[11px] text-white/35 mt-2">
+              <div className="rounded-md border border-[#ffffff]/15 bg-[#ffffff]/5 p-4">
+                <label className="mb-2 block text-xs font-bold text-[#ffffff]/80">Your balance</label>
+                <div className="text-2xl font-black text-[#bef264]">{balanceLabel}</div>
+                <p className="text-[13px] text-white/35 mt-2">
                   Model costs are shown in the picker. Failed generations restore credits automatically.
                 </p>
                 <Link
                   href="/credits"
-                  className="inline-block mt-3 text-[12px] font-semibold text-[#00ff88]/80 hover:text-[#00ff88]"
+                  className="inline-block mt-3 text-[12px] font-semibold text-[#bef264]/80 hover:text-[#bef264]"
                 >
                   Buy credit packs →
                 </Link>
@@ -718,7 +695,7 @@ export default function StandaloneShell() {
                 <label className="block text-xs font-bold text-amber-200/80 mb-2">
                   Gallery history
                 </label>
-                <p className="text-[11px] leading-relaxed text-white/45">
+                <p className="text-[13px] leading-relaxed text-white/45">
                   Images and clips from Image, Video, Lip Sync, Cinema, and Marketing studios are{' '}
                   <strong className="text-white/60">not stored on our servers</strong>. They stay in
                   this browser&apos;s local storage only. Clearing site data, switching devices, or
@@ -727,8 +704,8 @@ export default function StandaloneShell() {
               </div>
 
               {isAdmin && (
-                <div className="bg-white/5 border border-[#00ff88]/10 rounded-md p-4">
-                  <label className="block text-xs font-bold text-[#00ff88]/60 mb-2">
+                <div className="bg-white/5 border border-[#bef264]/10 rounded-md p-4">
+                  <label className="block text-xs font-bold text-[#bef264]/60 mb-2">
                     MuAPI operator wallet (admin)
                   </label>
                   <div className="text-lg font-bold text-white/90">
@@ -736,12 +713,12 @@ export default function StandaloneShell() {
                       ? `$${Number(muapiOperatorBalance).toLocaleString(undefined, { maximumFractionDigits: 4 })}`
                       : 'Loading…'}
                   </div>
-                  <p className="text-[11px] text-white/35 mt-2">
+                  <p className="text-[13px] text-white/35 mt-2">
                     Server-side provider float — not shown to regular users.
                   </p>
                   <Link
                     href="/admin"
-                    className="inline-block mt-3 text-[12px] font-semibold text-white/50 hover:text-[#00ff88]"
+                    className="inline-block mt-3 text-[12px] font-semibold text-white/50 hover:text-[#bef264]"
                   >
                     Open admin console →
                   </Link>

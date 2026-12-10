@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useLiveModels, creditLabel } from "../useLiveModels.js";
 import { filterSupportedModels } from "../videoModelSelection.js";
+import { t2iModels, i2iModels, t2vModels, i2vModels, v2vModels } from "../models.js";
 
 function CheckSvg() {
   return (
@@ -12,12 +13,29 @@ function CheckSvg() {
   );
 }
 
+const NEW_MODEL_RE = /^(nano-banana-3|happywan)/;
+
+const STATIC_META = new Map(
+  [...t2iModels, ...i2iModels, ...t2vModels, ...i2vModels, ...v2vModels].map((m) => [m.id, m]),
+);
+
+function specChips(model) {
+  const meta = STATIC_META.get(model.id);
+  const chips = [];
+  const res = meta?.inputs?.resolution?.enum;
+  if (res?.length) chips.push(res.length > 1 ? `${res[0]}–${res[res.length - 1]}` : String(res[0]));
+  const dur = meta?.inputs?.duration?.enum;
+  if (dur?.length) chips.push(dur.length > 1 ? `${dur[0]}s–${dur[dur.length - 1]}s` : `${dur[0]}s`);
+  return chips;
+}
+
 function ModelRow({ model, selected, onSelect, onClose, accent = "primary" }) {
   const credits = creditLabel(model);
-  const accentClass =
-    accent === "orange"
-      ? "bg-orange-500/10 text-orange-400"
-      : "bg-primary/10 text-primary";
+  const chips = specChips(model);
+  const isSelected = selected === model.id;
+  const isNew = NEW_MODEL_RE.test(model.id);
+  const tileClass =
+    accent === "orange" ? "bg-orange-500/10 text-orange-300" : "bg-white/[0.06] text-white/80";
 
   return (
     <div
@@ -26,27 +44,44 @@ function ModelRow({ model, selected, onSelect, onClose, accent = "primary" }) {
         onSelect(model);
         onClose();
       }}
-      className={`flex items-center justify-between p-3.5 hover:bg-white/5 rounded-lg cursor-pointer transition-all border border-transparent hover:border-white/5 ${
-        selected === model.id ? "bg-white/5 border-white/5" : ""
+      className={`flex items-center justify-between gap-3 rounded-2xl p-2.5 cursor-pointer transition-colors duration-300 hover:bg-white/[0.06] ${
+        isSelected ? "bg-white/[0.07] ring-1 ring-white/10" : ""
       }`}
     >
-      <div className="flex items-center gap-3.5 min-w-0">
+      <div className="flex items-center gap-3 min-w-0">
         <div
-          className={`w-10 h-10 shrink-0 ${accentClass} border border-white/5 rounded-full flex items-center justify-center font-bold text-xs shadow-inner uppercase`}
+          className={`h-11 w-11 shrink-0 rounded-xl ${tileClass} flex items-center justify-center text-sm font-semibold uppercase shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]`}
         >
           {model.name.charAt(0)}
         </div>
-        <div className="flex flex-col gap-0.5 min-w-0">
-          <span className="text-xs font-bold text-white tracking-tight truncate">{model.name}</span>
-          <span className="text-[10px] text-white/35 font-mono truncate">{model.id}</span>
+        <div className="flex min-w-0 flex-col gap-1">
+          <span className="flex items-center gap-2 min-w-0">
+            <span className="truncate text-[13px] font-semibold tracking-[-0.01em] text-white">{model.name}</span>
+            {isNew && (
+              <span className="shrink-0 rounded-md bg-[#bef264] px-1.5 py-px text-[10px] font-bold uppercase leading-4 text-black">
+                New
+              </span>
+            )}
+          </span>
+          <span className="flex flex-wrap items-center gap-1">
+            {chips.map((c) => (
+              <span key={c} className="rounded-md bg-white/[0.06] px-1.5 py-0.5 text-[11px] tabular-nums text-white/55">
+                {c}
+              </span>
+            ))}
+            {credits && (
+              <span className="rounded-md bg-[#bef264]/10 px-1.5 py-0.5 text-[11px] font-medium tabular-nums text-[#bef264]/90">
+                {credits}
+              </span>
+            )}
+          </span>
         </div>
       </div>
-      <div className="flex items-center gap-2 shrink-0 ml-2">
-        {credits && (
-          <span className="text-[10px] font-semibold text-[#00ff88]/80 whitespace-nowrap">{credits}</span>
-        )}
-        {selected === model.id && <CheckSvg />}
-      </div>
+      {isSelected && (
+        <span className="shrink-0 text-[#bef264]">
+          <CheckSvg />
+        </span>
+      )}
     </div>
   );
 }
@@ -62,7 +97,7 @@ function ModelSection({ title, models, search, selectedModel, onSelect, onClose,
   return (
     <>
       {title && (
-        <div className="text-xs font-bold text-secondary px-1 py-2 shrink-0 border-t border-white/5 first:border-t-0">
+        <div className="px-2 pb-1 pt-3 text-[11px] font-medium text-white/40 shrink-0">
           {title}
         </div>
       )}
@@ -111,16 +146,16 @@ export default function LiveModelDropdown({
   const totalCount = primaryModels.length + secondaryModels.length;
 
   return (
-    <div className="flex flex-col gap-2 h-full max-h-[60vh]">
-      <div className="border-b border-white/5 shrink-0">
-        <div className="flex items-center gap-3 bg-white/5 rounded-xl px-4 py-2.5 border border-white/5 focus-within:border-primary/50 transition-colors">
+    <div className="flex flex-col gap-2 h-full max-h-[min(60vh,calc(100vh-27rem))]">
+      <div className="shrink-0">
+        <div className="flex items-center gap-3 bg-white/[0.05] rounded-xl px-4 py-2.5 ring-1 ring-white/10 focus-within:ring-white/25 transition-shadow">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" className="text-muted">
             <circle cx="11" cy="11" r="8" />
             <path d="M21 21l-4.35-4.35" />
           </svg>
           <input
             type="text"
-            placeholder="Search models..."
+            placeholder="Search models"
             value={search}
             onClick={(e) => e.stopPropagation()}
             onChange={(e) => setSearch(e.target.value)}
@@ -143,7 +178,7 @@ export default function LiveModelDropdown({
         </p>
       )}
 
-      <div className="flex flex-col gap-1.5 overflow-y-auto custom-scrollbar pr-1 pb-2">
+      <div className="flex flex-col gap-0.5 overflow-y-auto custom-scrollbar pr-1 pb-2">
         <ModelSection
           models={primaryModels}
           search={search}
