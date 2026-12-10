@@ -47,10 +47,13 @@ Run as the non-root deploy user (see the hardening checklist first).
    ```
 4. nginx + TLS:
    ```bash
-   sudo cp deploy/nginx-mcp.conf /etc/nginx/sites-available/mcp.naga-films.com
-   # put the two limit_*_zone lines from the top of that file into /etc/nginx/conf.d/mcp-ratelimit.conf
+   # a) temporary HTTP-only site so certbot can verify the domain (the full config needs the cert files to exist)
+   printf 'server {\n listen 80;\n listen [::]:80;\n server_name mcp.naga-films.com;\n location /.well-known/acme-challenge/ { root /var/www/html; }\n location / { return 404; }\n}\n' | sudo tee /etc/nginx/sites-available/mcp.naga-films.com
+   sudo ln -sf /etc/nginx/sites-available/mcp.naga-films.com /etc/nginx/sites-enabled/
+   sudo nginx -t && sudo systemctl reload nginx
    sudo certbot certonly --webroot -w /var/www/html -d mcp.naga-films.com
-   sudo ln -s /etc/nginx/sites-available/mcp.naga-films.com /etc/nginx/sites-enabled/
+   # b) full config: put the two limit_*_zone lines from the top of deploy/nginx-mcp.conf into /etc/nginx/conf.d/mcp-ratelimit.conf, then
+   sudo cp deploy/nginx-mcp.conf /etc/nginx/sites-available/mcp.naga-films.com
    sudo nginx -t && sudo systemctl reload nginx
    ```
 5. Website (Vercel) must have the OAuth + `/api/gateway/*` code deployed and the DB migrated first: `pnpm db:migrate` (adds `oauth_clients`, `oauth_codes`, `api_tokens`, `generations.api_token_id`). Vercel needs `MUAPI_API_KEY` as today; optional `MCP_DEFAULT_DAILY_CAP` (default 100).
