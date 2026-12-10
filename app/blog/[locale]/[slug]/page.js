@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import BlogShell from '@/components/blog/BlogShell';
+import ShareButtons from '@/components/blog/ShareButtons';
 import {
   LOCALES, LOCALE_META, LOGO_URL, SITE_URL, STRINGS, blogPath, blogUrl, formatDate, isLocale,
 } from '@/lib/blog/config';
@@ -98,6 +99,11 @@ export default async function PostPage({ params }) {
             ))}
           </ul>
         )}
+        <ShareButtons
+          url={blogUrl(locale, slug)}
+          title={post.title}
+          labels={{ share: t.share, copyLink: t.copyLink, copied: t.copied, email: t.email }}
+        />
         <aside className="mt-12 rounded-xl border border-[#bef264]/20 bg-[#bef264]/[0.04] p-6">
           <h2 className="text-lg font-bold">{t.ctaTitle}</h2>
           <p className="mt-2 text-[14px] text-white/55">{t.ctaBody}</p>
