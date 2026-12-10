@@ -10,20 +10,20 @@ const FAQ = [
       <>
         <ol className="list-decimal space-y-2 pl-4">
           <li>
-            <Link href="/signup" className="text-[#00ff88] hover:underline">
+            <Link href="/signup" className="text-[#bef264] hover:underline">
               Create a free account
             </Link>{' '}
             — email and password, no API key.
           </li>
           <li>
-            <Link href="/credits" className="text-[#00ff88] hover:underline">
+            <Link href="/credits" className="text-[#bef264] hover:underline">
               Buy a credit pack
             </Link>{' '}
             with Stripe (one-time payment).
           </li>
           <li>
             Open the{' '}
-            <Link href="/studio/image" className="text-[#00ff88] hover:underline">
+            <Link href="/studio/image" className="text-[#bef264] hover:underline">
               Studio
             </Link>
             , pick a model, and generate. Costs are shown in the model picker before you run.
@@ -59,7 +59,7 @@ const FAQ = [
         </ul>
         <p className="mt-3">
           See live pack details on the{' '}
-          <Link href="/credits" className="text-[#00ff88] hover:underline">
+          <Link href="/credits" className="text-[#bef264] hover:underline">
             credits page
           </Link>
           .
@@ -89,7 +89,7 @@ const FAQ = [
       <>
         An in-browser timeline editor built into Studio. After you generate images or video, select
         clips and open{' '}
-        <Link href="/editor" className="text-[#00ff88] hover:underline">
+        <Link href="/editor" className="text-[#bef264] hover:underline">
           Editor
         </Link>
         . You get bins, timeline, and playback on the page — no separate install required for the
@@ -102,7 +102,7 @@ const FAQ = [
     a: (
       <>
         A download handoff for desktop effects work. Select a clip, open{' '}
-        <Link href="/motion" className="text-[#00ff88] hover:underline">
+        <Link href="/motion" className="text-[#bef264] hover:underline">
           Motion & VFX
         </Link>
         , download the package, finish the pass outside Naga, then import the render and add it to
@@ -141,7 +141,7 @@ export default function LandingFaq() {
             >
               <span className="text-[14px] font-bold tracking-tight text-white/90">{item.q}</span>
               <span
-                className={`mt-0.5 shrink-0 text-[#00ff88] transition-transform ${isOpen ? 'rotate-45' : ''}`}
+                className={`mt-0.5 shrink-0 text-[#bef264] transition-transform ${isOpen ? 'rotate-45' : ''}`}
                 aria-hidden
               >
                 +

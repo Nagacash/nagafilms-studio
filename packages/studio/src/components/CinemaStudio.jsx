@@ -824,6 +824,7 @@ export default function CinemaStudio({
           </div>
         ) : (
           <StudioEmptyState
+            docked
             label="Cinema studio"
             title="What would you shoot with infinite budget?"
             subtitle="Pick a camera, a lens and a focal length, then describe the scene."
