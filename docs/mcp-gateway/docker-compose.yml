@@ -1,0 +1,25 @@
+services:
+  mcp:
+    build: .
+    container_name: naga-mcp
+    restart: unless-stopped
+    env_file: .env
+    ports:
+      - "127.0.0.1:4391:4391"   # loopback only; nginx is the only way in
+    volumes:
+      - mcp-data:/data           # spend counters only (no secrets)
+    cpus: 0.5
+    mem_limit: 256m
+    pids_limit: 128
+    read_only: true
+    tmpfs:
+      - /tmp:size=16m,noexec,nosuid
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "5" }
+volumes:
+  mcp-data:
