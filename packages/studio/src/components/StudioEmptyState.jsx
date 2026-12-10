@@ -5,7 +5,9 @@
  * and optional one-click example prompts. Keeps every studio's first screen
  * consistent and guides new users toward their first generation.
  */
-export default function StudioEmptyState({ label, title, subtitle, steps = [], ideas = [], onPickIdea }) {
+import ShowcaseStrip from "./ShowcaseStrip.jsx";
+
+export default function StudioEmptyState({ label, title, subtitle, steps = [], ideas = [], onPickIdea, showcase = [] }) {
   return (
     <div className="flex flex-col items-center justify-center h-full animate-fade-in-up min-h-[50vh] px-4 pb-80 lg:pb-8">
       <span className="mb-6 rounded-xl border border-white/10 bg-white/5 px-3 py-1 text-[11px] font-medium text-white/50">
@@ -44,6 +46,7 @@ export default function StudioEmptyState({ label, title, subtitle, steps = [], i
           ))}
         </div>
       )}
+      <ShowcaseStrip items={showcase} onPick={onPickIdea} />
     </div>
   );
 }

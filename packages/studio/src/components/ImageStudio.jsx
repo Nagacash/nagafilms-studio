@@ -1,6 +1,8 @@
 "use client";
 
 import { useState, useEffect, useRef, useCallback } from "react";
+import ShowcaseStrip from "./ShowcaseStrip.jsx";
+import { SHOWCASE_STILLS } from "../showcase.js";
 import { generateImage, generateI2I, uploadFile } from "../muapi.js";
 import {
   t2iModels,
@@ -1235,6 +1237,13 @@ export default function ImageStudio({
                 </button>
               ))}
             </div>
+            <ShowcaseStrip
+              items={["s9","s1","s10","s2","s11","s3","s12","s13"].map((id) => SHOWCASE_STILLS.find((x) => x.id === id))}
+              onPick={(p) => {
+                setPrompt(p);
+                textareaRef.current?.focus();
+              }}
+            />
           </div>
         )}
       </div>

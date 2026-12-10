@@ -18,6 +18,7 @@ import {
 } from "../models.js";
 import LiveModelDropdown from "./LiveModelDropdown.jsx";
 import StudioEmptyState from "./StudioEmptyState.jsx";
+import { SHOWCASE_CLIPS } from "../showcase.js";
 import StudioSpecStrip from "./StudioSpecStrip.jsx";
 import { useLiveModels, creditLabel } from "../useLiveModels.js";
 import CharacterLibrary from "./CharacterLibrary.jsx";
@@ -1448,6 +1449,7 @@ export default function VideoStudio({
               "A ship captain turns toward the camera, soft window light",
               "Brushed gold bracelet rotating on black slate",
             ]}
+            showcase={SHOWCASE_CLIPS}
             onPickIdea={(idea) => {
               setPrompt(idea);
               textareaRef.current?.focus();

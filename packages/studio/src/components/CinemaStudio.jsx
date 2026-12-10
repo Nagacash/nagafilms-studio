@@ -6,6 +6,7 @@ import GalleryDeleteButton from "./GalleryDeleteButton.jsx";
 import { AiGeneratedMark, AiFullscreenCaption } from "./AiGeneratedMark.jsx";
 import { removeHistoryEntry, deleteGenerationRecord } from "../galleryHistory.js";
 import StudioEmptyState from "./StudioEmptyState.jsx";
+import { SHOWCASE_CLIPS, SHOWCASE_STILLS } from "../showcase.js";
 import StudioSpecStrip from "./StudioSpecStrip.jsx";
 
 // ─── Constants (inlined from promptUtils) ───────────────────────────────────
@@ -836,6 +837,7 @@ export default function CinemaStudio({
               "Handheld follow shot through a crowded Hamburg harbour market",
               "Golden-hour drone pull-back over a lone lighthouse",
             ]}
+            showcase={[SHOWCASE_CLIPS[0], SHOWCASE_CLIPS[3], SHOWCASE_STILLS.find((x) => x.id === "s12"), SHOWCASE_STILLS.find((x) => x.id === "s13")]}
             onPickIdea={(idea) => {
               setSettings((prev) => ({ ...prev, prompt: idea }));
               textareaRef.current?.focus();
