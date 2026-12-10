@@ -314,6 +314,40 @@ export default function Home() {
         </div>
       </section>
 
+      {/* promo — 13s vertical spot, served from ImageKit */}
+      <section className="relative z-10 border-t border-white/[0.06] py-24">
+        <div className="mx-auto grid max-w-6xl items-center gap-12 px-6 md:grid-cols-2">
+          <div>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#bef264]/70">The 13-second version</p>
+            <h2 className="mt-3 max-w-md text-3xl font-black leading-tight tracking-tight md:text-4xl">
+              Stop scrolling. Hit enter.
+            </h2>
+            <p className="mt-4 max-w-md text-[15px] leading-relaxed text-white/45">
+              One student, one laptop, and every studio in one wallet. The whole spot was generated in Naga Films.
+            </p>
+            <Link
+              href="/studio"
+              className="mt-8 inline-flex rounded-xl border border-[#bef264]/30 bg-[#bef264]/10 px-5 py-3 text-[12px] font-bold uppercase tracking-[0.08em] text-[#bef264] transition-colors hover:bg-[#bef264]/20"
+            >
+              Open the studio →
+            </Link>
+          </div>
+          <div className="mx-auto w-full max-w-[300px] overflow-hidden rounded-2xl border border-[#bef264]/25 bg-black shadow-[0_0_80px_rgba(190,242,100,0.18)]">
+            <video
+              src="https://ik.imagekit.io/bambi/naga-films/landing/naga-promo.mp4?tr=q-auto"
+              poster="https://ik.imagekit.io/bambi/naga-films/landing/naga-promo-poster.jpg?tr=w-600,q-auto,f-auto"
+              autoPlay
+              muted
+              loop
+              playsInline
+              controls
+              preload="metadata"
+              className="aspect-[9/16] w-full object-cover"
+            />
+          </div>
+        </div>
+      </section>
+
       {/* made with Naga — bright urban set (AI-generated) */}
       <section className="relative z-10 border-t border-white/[0.06] py-24">
         <div className="mx-auto max-w-6xl px-6">
