@@ -1,0 +1,39 @@
+# Keeps Nagacash/nagafilms-studio (the repo behind www.naga-films.com) in step
+# with this repo's main. Fast-forward only: it never force-pushes, so if the
+# mirror has commits of its own the job fails instead of overwriting them.
+name: Sync main to nagafilms-studio
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: sync-studio-mirror
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Check token is configured
+        env:
+          STUDIO_REPO_TOKEN: ${{ secrets.STUDIO_REPO_TOKEN }}
+        run: |
+          if [ -z "$STUDIO_REPO_TOKEN" ]; then
+            echo "::error::Secret STUDIO_REPO_TOKEN is not set. Add a token with write access to Nagacash/nagafilms-studio."
+            exit 1
+          fi
+
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Fast-forward mirror main
+        env:
+          STUDIO_REPO_TOKEN: ${{ secrets.STUDIO_REPO_TOKEN }}
+        run: |
+          git push "https://x-access-token:${STUDIO_REPO_TOKEN}@github.com/Nagacash/nagafilms-studio.git" HEAD:refs/heads/main
