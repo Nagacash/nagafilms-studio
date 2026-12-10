@@ -142,3 +142,19 @@ body {
   font-family: var(--font-geist-mono), 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
   font-variant-numeric: tabular-nums;
 }
+
+/* Blog article typography (see app/blog) */
+.blog-prose { color: rgb(255 255 255 / 0.7); font-size: 16px; line-height: 1.75; }
+.blog-prose > * + * { margin-top: 1.25rem; }
+.blog-prose h2 { color: #fff; font-size: 1.5rem; font-weight: 800; letter-spacing: -0.01em; margin-top: 2.5rem; }
+.blog-prose h3 { color: #fff; font-size: 1.15rem; font-weight: 700; margin-top: 2rem; }
+.blog-prose a { color: #bef264; text-decoration: underline; text-underline-offset: 3px; }
+.blog-prose strong { color: #fff; }
+.blog-prose ul, .blog-prose ol { padding-left: 1.25rem; }
+.blog-prose ul { list-style: disc; }
+.blog-prose ol { list-style: decimal; }
+.blog-prose li + li { margin-top: 0.4rem; }
+.blog-prose blockquote { border-left: 2px solid #bef264; padding-left: 1rem; color: rgb(255 255 255 / 0.6); }
+.blog-prose code { background: rgb(255 255 255 / 0.08); border-radius: 4px; padding: 0.1em 0.35em; font-size: 0.9em; }
+.blog-prose img { border-radius: 0.75rem; }
+.blog-prose hr { border-color: rgb(255 255 255 / 0.1); }

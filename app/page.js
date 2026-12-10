@@ -5,10 +5,24 @@ import LandingHeroVideo from '@/components/LandingHeroVideo';
 import { NeonMediaOverlays } from '@/components/NeonMediaFrame';
 import LandingShowcaseClip from '@/components/LandingShowcaseClip';
 import { SHOWCASE_CLIPS } from '@/lib/showcase-clips';
+import BlogNavLink from '@/components/blog/BlogNavLink';
+import LandingBlogSection from '@/components/blog/LandingBlogSection';
+import { LOCALES, blogPath } from '@/lib/blog/config';
+import { getPostsByLocale } from '@/lib/blog/posts';
 import { SHOWCASE_STILLS } from '../packages/studio/src/showcase.js';
 
 const URBAN_IDS = ['s9', 's10', 's11', 's12', 's13', 's14'];
 const URBAN = URBAN_IDS.map((id) => SHOWCASE_STILLS.find((x) => x.id === id)).filter(Boolean);
+
+// Latest two posts per language; the client picks one set by browser language (English by default).
+const BLOG_POSTS = Object.fromEntries(
+  LOCALES.map((l) => [
+    l,
+    getPostsByLocale(l)
+      .slice(0, 2)
+      .map((p) => ({ title: p.title, description: p.description, href: blogPath(p.locale, p.slug), cover: p.cover, date: p.date })),
+  ]),
+);
 
 export const metadata = {
   title: 'Naga Films Studio — Generative Production Stack',
@@ -112,6 +126,10 @@ export default function Home() {
           >
             Buy credits
           </Link>
+          <BlogNavLink
+            title="Blog: how Naga Films works and how to make AI films"
+            className="hidden text-[13px] font-semibold text-white/70 hover:text-[#bef264] sm:inline"
+          />
           <Link
             href="/film"
             title="Naga Film — movie stills, TV frames & cinematic references"
@@ -438,6 +456,8 @@ export default function Home() {
         </section>
       )}
 
+      <LandingBlogSection postsByLocale={BLOG_POSTS} />
+
       {/* capabilities */}
       <section id="capabilities" className="relative z-10 border-t border-white/[0.06] py-24">
         <div className="mx-auto max-w-6xl px-6">
@@ -592,6 +612,7 @@ export default function Home() {
               </p>
             </div>
             <nav aria-label="Legal" className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
+              <BlogNavLink className="text-white/50 transition-colors hover:text-[#bef264]" />
               <Link href="/terms" className="text-white/50 transition-colors hover:text-[#bef264]">
                 Terms
               </Link>
