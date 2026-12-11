@@ -6,9 +6,9 @@ export const metadata = {
     'KI-Bilder, Video, Cinema, Lip Sync, Naga Film Editor und Motion & VFX mit über 200 Modellen. Credit-Pakete kaufen, im Studio generieren und schneiden — kein Abo, kein API-Schlüssel nötig. Aus Claude per MCP verbinden.',
   alternates: {
     canonical: '/de',
-    languages: { en: '/', de: '/de', 'x-default': '/' },
+    languages: { en: '/', de: '/de', fr: '/fr', es: '/es', 'x-default': '/' },
   },
-  openGraph: { locale: 'de_DE', alternateLocale: ['en_US'] },
+  openGraph: { locale: 'de_DE', alternateLocale: ['en_US', 'fr_FR', 'es_ES'] },
 };
 
 export default function HomeDe() {

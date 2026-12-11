@@ -11,14 +11,16 @@ export default function sitemap() {
       url: SITE_URL,
       changeFrequency: 'weekly',
       priority: 1,
-      alternates: { languages: { en: SITE_URL, de: `${SITE_URL}/de` } },
+      alternates: { languages: { en: SITE_URL, de: `${SITE_URL}/de`, fr: `${SITE_URL}/fr`, es: `${SITE_URL}/es` } },
     },
-    {
-      url: `${SITE_URL}/de`,
+    ...['de', 'fr', 'es'].map((l) => ({
+      url: `${SITE_URL}/${l}`,
       changeFrequency: 'weekly',
       priority: 0.9,
-      alternates: { languages: { en: SITE_URL, de: `${SITE_URL}/de` } },
-    },
+      alternates: {
+        languages: { en: SITE_URL, de: `${SITE_URL}/de`, fr: `${SITE_URL}/fr`, es: `${SITE_URL}/es` },
+      },
+    })),
     { url: `${SITE_URL}/blog`, lastModified: latest, changeFrequency: 'weekly', priority: 0.6, alternates: { languages: blogLangs } },
     ...LOCALES.map((l) => ({
       url: blogUrl(l),
