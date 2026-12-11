@@ -12,7 +12,8 @@ export async function logoutEverywhere({ redirectTo = '/' } = {}) {
     // ignore
   }
   document.cookie = 'muapi_key=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT';
-  await signOut({ callbackUrl: redirectTo });
+  // Absolute URL on the current origin, so sign-out returns to the domain the user is on.
+  await signOut({ callbackUrl: new URL(redirectTo, window.location.origin).toString() });
 }
 
 export default function LogoutButton({
