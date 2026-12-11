@@ -93,6 +93,28 @@ const ONBOARDING = [
   { step: '03', title: 'Open Studio', desc: 'Pick a model, see the credit cost, generate. Failed jobs restore credits.' },
 ];
 
+const MCP_STEPS = [
+  { step: '01', title: 'Add the connector', desc: 'In Claude: Settings → Connectors → Add custom connector.' },
+  { step: '02', title: 'Paste the server URL', desc: 'Use the address below. Claude opens the Naga sign-in.' },
+  { step: '03', title: 'Sign in and approve', desc: 'Your own Naga account and credits pay for every generation.' },
+];
+
+const MCP_TOOLS = [
+  { name: 'list_models', desc: 'Models per category with approximate credit prices.' },
+  { name: 'check_credits', desc: 'Your balance and today’s spending limit.' },
+  { name: 'estimate_cost', desc: 'Free price check. Runs before every generation.' },
+  { name: 'generate_image', desc: 'Image generation. Spends credits only after you approve the price.' },
+  { name: 'generate_video', desc: 'Video generation, same approval step. Videos take minutes.' },
+  { name: 'get_task', desc: 'Status and result links for a running or finished job.' },
+];
+
+const MCP_GUARDRAILS = [
+  { title: 'Price first', desc: 'The assistant shows the cost. Nothing runs until you approve it.' },
+  { title: 'Daily cap', desc: 'Each connection has its own spending limit.' },
+  { title: 'Failed jobs refunded', desc: 'Credits return automatically when a generation fails.' },
+  { title: 'Your wallet only', desc: 'Your token, your credits, and only your own generations.' },
+];
+
 const STATS = [
   { figure: '200+', label: 'Live models' },
   { figure: '7', label: 'Studios + editor' },
@@ -485,6 +507,78 @@ export default function Home() {
                 </p>
               </Link>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* claude connector — MCP */}
+      <section id="mcp" className="relative z-10 border-t border-white/[0.06] py-24">
+        <div className="mx-auto max-w-6xl px-6">
+          <div className="flex flex-wrap items-center gap-3">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#bef264]/70">Claude connector</p>
+            <span className="rounded-full border border-[#bef264]/30 bg-[#bef264]/10 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.12em] text-[#bef264]">
+              MCP
+            </span>
+          </div>
+          <h2 className="mt-3 max-w-2xl text-2xl font-bold tracking-tight md:text-3xl">Generate from inside Claude</h2>
+          <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-white/45">
+            Naga Films runs a Model Context Protocol server. Add it to Claude once and the studio’s models become
+            tools in your chat: same wallet, same catalog, same spending rules as the website. No API key to create.
+          </p>
+
+          <div className="mt-14 grid gap-12 md:grid-cols-2">
+            <div>
+              <h3 className="text-[14px] font-bold">Connect in three steps</h3>
+              <ol className="mt-6 space-y-6">
+                {MCP_STEPS.map((item) => (
+                  <li key={item.step} className="flex gap-4">
+                    <span className="text-[11px] font-black tracking-widest text-[#bef264]/60">{item.step}</span>
+                    <div>
+                      <p className="text-[14px] font-bold">{item.title}</p>
+                      <p className="mt-1 text-[13px] leading-relaxed text-white/40">{item.desc}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+              <div className="mt-8 rounded-xl border border-white/10 bg-[#080808] px-5 py-4">
+                <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-white/30">Server URL</p>
+                <code className="mt-2 block break-all font-mono text-[14px] text-[#bef264]">
+                  https://mcp.naga-films.com/mcp
+                </code>
+              </div>
+            </div>
+
+            <div>
+              <h3 className="text-[14px] font-bold">Six tools, all metered</h3>
+              <ul className="mt-6 divide-y divide-white/[0.06] rounded-xl border border-white/[0.07] bg-[#080808]">
+                {MCP_TOOLS.map((tool) => (
+                  <li key={tool.name} className="flex flex-col gap-1 px-5 py-4 sm:flex-row sm:items-baseline sm:gap-6">
+                    <code className="shrink-0 font-mono text-[13px] font-semibold text-[#bef264]/90 sm:w-36">{tool.name}</code>
+                    <span className="text-[13px] leading-relaxed text-white/40">{tool.desc}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          <dl className="mt-12 grid gap-px overflow-hidden rounded-xl border border-white/[0.07] bg-white/[0.03] md:grid-cols-4">
+            {MCP_GUARDRAILS.map((g) => (
+              <div key={g.title} className="bg-[#080808] px-6 py-7">
+                <dt className="text-[13px] font-bold">{g.title}</dt>
+                <dd className="mt-2 text-[12px] leading-relaxed text-white/40">{g.desc}</dd>
+              </div>
+            ))}
+          </dl>
+
+          <div className="mt-10 flex flex-wrap items-center gap-4">
+            <Link
+              href="/signup"
+              title="Create a Naga account, buy credits, then connect Claude"
+              className="inline-flex rounded-xl bg-[#bef264] px-6 py-3 text-sm font-bold text-black hover:bg-[#d9f99d]"
+            >
+              Create account
+            </Link>
+            <p className="text-[12px] text-white/35">The connector draws on the credits in your Naga wallet.</p>
           </div>
         </div>
       </section>
