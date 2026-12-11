@@ -135,7 +135,7 @@ export default function CreditsClient() {
           {packs.map((p) => (
             <div key={p.id} className="border border-white/10 bg-[#0a0a0a] rounded-xl p-6">
               <h2 className="font-bold text-lg">{p.name}</h2>
-              <p className="mt-1 text-3xl font-black text-[#00ff88]">${p.priceUsd}</p>
+              <p className="mt-1 text-3xl font-black text-[#00ff88]">{p.priceEur} €</p>
               <p className="text-xs text-white/35 uppercase tracking-wider">{p.credits} credits</p>
               <p className="mt-3 text-sm text-white/45">{p.blurb}</p>
               <button
