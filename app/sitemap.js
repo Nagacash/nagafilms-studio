@@ -7,7 +7,18 @@ export default function sitemap() {
   const blogLangs = Object.fromEntries(LOCALES.map((l) => [l, blogUrl(l)]));
 
   const entries = [
-    { url: SITE_URL, changeFrequency: 'weekly', priority: 1 },
+    {
+      url: SITE_URL,
+      changeFrequency: 'weekly',
+      priority: 1,
+      alternates: { languages: { en: SITE_URL, de: `${SITE_URL}/de` } },
+    },
+    {
+      url: `${SITE_URL}/de`,
+      changeFrequency: 'weekly',
+      priority: 0.9,
+      alternates: { languages: { en: SITE_URL, de: `${SITE_URL}/de` } },
+    },
     { url: `${SITE_URL}/blog`, lastModified: latest, changeFrequency: 'weekly', priority: 0.6, alternates: { languages: blogLangs } },
     ...LOCALES.map((l) => ({
       url: blogUrl(l),
