@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 
-const FAQ = [
+const FAQ_EN = [
   {
     q: 'How do I get started?',
     a: (
@@ -46,15 +46,15 @@ const FAQ = [
       <>
         <ul className="space-y-2">
           <li>
-            <strong className="text-white/70">Starter</strong> — $9 · 500 credits · good for trying the
+            <strong className="text-white/70">Starter</strong> — 9 € · 500 credits · good for trying the
             studios
           </li>
           <li>
-            <strong className="text-white/70">Creator</strong> — $15 · 1,000 credits · regular production
+            <strong className="text-white/70">Creator</strong> — 15 € · 1,000 credits · regular production
             work
           </li>
           <li>
-            <strong className="text-white/70">Pro</strong> — $59 · 5,000 credits · volume / production days
+            <strong className="text-white/70">Pro</strong> — 59 € · 5,000 credits · volume / production days
           </li>
         </ul>
         <p className="mt-3">
@@ -124,12 +124,131 @@ const FAQ = [
   },
 ];
 
-export default function LandingFaq() {
+const FAQ_DE = [
+  {
+    q: 'Wie fange ich an?',
+    a: (
+      <ol className="list-decimal space-y-2 pl-4">
+        <li>
+          <Link href="/signup" className="text-[#bef264] hover:underline">
+            Kostenloses Konto erstellen
+          </Link>{' '}
+          — E-Mail und Passwort, kein API-Schlüssel.
+        </li>
+        <li>
+          <Link href="/credits" className="text-[#bef264] hover:underline">
+            Ein Credit-Paket kaufen
+          </Link>{' '}
+          mit Stripe (einmalige Zahlung).
+        </li>
+        <li>
+          Das{' '}
+          <Link href="/studio/image" className="text-[#bef264] hover:underline">
+            Studio
+          </Link>{' '}
+          öffnen, ein Modell wählen und generieren. Die Kosten werden vor dem Start im Modellmenü angezeigt.
+        </li>
+      </ol>
+    ),
+  },
+  {
+    q: 'Brauche ich einen API-Schlüssel?',
+    a: 'Nein. Als Nutzer brauchst du nur ein Naga-Films-Konto und Credits. Im Studio fügst du nie einen API-Schlüssel ein.',
+  },
+  {
+    q: 'Wie funktioniert die Preisgestaltung?',
+    a: 'Du kaufst Credit-Pakete im Voraus (Starter, Creator oder Pro). Jede Generierung kostet je nach Modell eine bestimmte Anzahl Credits — bei den meisten Bildern ein fester Betrag, bei Video und anderen dynamischen Modellen „ab ca. X Credits“. Du zahlst nur für das, was du generierst. Es gibt kein monatliches Abo.',
+  },
+  {
+    q: 'Was sind die Credit-Pakete?',
+    a: (
+      <>
+        <ul className="space-y-2">
+          <li>
+            <strong className="text-white/70">Starter</strong> — 9 € · 500 Credits · zum Ausprobieren der Studios
+          </li>
+          <li>
+            <strong className="text-white/70">Creator</strong> — 15 € · 1.000 Credits · regelmäßige Produktionsarbeit
+          </li>
+          <li>
+            <strong className="text-white/70">Pro</strong> — 59 € · 5.000 Credits · Volumen / Drehtage
+          </li>
+        </ul>
+        <p className="mt-3">
+          Aktuelle Paketdetails findest du auf der{' '}
+          <Link href="/credits" className="text-[#bef264] hover:underline">
+            Credits-Seite
+          </Link>
+          .
+        </p>
+      </>
+    ),
+  },
+  {
+    q: 'Was passiert, wenn eine Generierung fehlschlägt?',
+    a: 'Beim Start eines Jobs werden Credits vorübergehend reserviert. Schlägt die Generierung fehl oder wird sie abgebrochen, kommen die Credits automatisch auf dein Guthaben zurück. Für fehlgeschlagene Aufgaben wirst du nicht belastet.',
+  },
+  {
+    q: 'Speichert ihr meine Bilder und Videos?',
+    a: 'Der Verlauf in Image, Video, Lip Sync, Cinema und Marketing Studio wird nur im lokalen Speicher deines Browsers abgelegt — nicht auf Naga-Servern. Wenn du Website-Daten löschst, das Gerät wechselst oder einen anderen Browser nutzt, können die Dateien verschwinden. Lade alles herunter, was du behalten willst. Storyboard-Projekte werden für die Dauer des Projekts beim Generierungsanbieter gespeichert.',
+  },
+  {
+    q: 'Kann ich Credit-Pakete in bar zurückerstattet bekommen?',
+    a: 'Paketkäufe sind einmalig und nach erfolgreicher Zahlung nicht erstattungsfähig — ähnlich wie bei vorausbezahlten API-Credits. Wenn bei einer Generierung etwas schiefgeht, stellen wir die App-Credits wieder her; wir erstatten keine Kartenzahlungen für nicht genutzte Paketguthaben.',
+  },
+  {
+    q: 'Welche Modelle und Studios sind enthalten?',
+    a: 'Image, Video, Cinema, Lip Sync, Storyboard und Marketing Studio mit über 200 Live-Modellen aus dem MuAPI-Katalog — FLUX, Kling, Veo, Seedance, Wan, Lip-Sync-Engines und mehr. Der Naga Film Editor ist inklusive: Clips im Studio auswählen und im Browser auf einer Timeline schneiden. Die Modellauswahl wird aus dem Live-Katalog geladen und zeigt die ungefähren Credit-Kosten je Modell.',
+  },
+  {
+    q: 'Was ist der Naga Film Editor?',
+    a: (
+      <>
+        Ein Timeline-Editor im Browser, eingebaut ins Studio. Nachdem du Bilder oder Videos generiert hast,
+        wählst du Clips aus und öffnest den{' '}
+        <Link href="/editor" className="text-[#bef264] hover:underline">
+          Editor
+        </Link>
+        . Dort findest du Bins, Timeline und Wiedergabe auf der Seite — keine separate Installation nötig
+        für den Schnitt im Web. Wenn du möchtest, kannst du zusätzlich ein OTIO-Paket für FilmCraft am Desktop
+        herunterladen.
+      </>
+    ),
+  },
+  {
+    q: 'Was ist Motion & VFX?',
+    a: (
+      <>
+        Eine Übergabe für Effektarbeit am Desktop. Wähle einen Clip, öffne{' '}
+        <Link href="/motion" className="text-[#bef264] hover:underline">
+          Motion & VFX
+        </Link>
+        , lade das Paket herunter, schließe die Bearbeitung außerhalb von Naga ab und importiere danach das
+        Render, um es zu deiner Film-Timeline hinzuzufügen, sobald du ein verknüpftes Editor-Projekt hast.
+      </>
+    ),
+  },
+  {
+    q: 'Sind die Ergebnisse KI-generiert (EU AI Act)?',
+    a: 'Ja. Bild-, Video-, Cinema- und Lip-Sync-Ergebnisse aus dem Studio sind künstlich erzeugt oder durch KI-Modelle bearbeitet. Wenn du einen Deepfake einer echten Person veröffentlichst, musst du das offenlegen. Siehe Nutzungsbedingungen und Datenschutzerklärung (Hinweis zum AI Act).',
+  },
+  {
+    q: 'Gibt es ein Abo?',
+    a: 'Nein. Naga Films Studio funktioniert nur mit Credit-Paketen und Zahlung nach Nutzung. Wenn dir die Credits ausgehen, kaufst du einfach neue.',
+  },
+  {
+    q: 'Kann ich es selbst hosten oder meinen eigenen Schlüssel nutzen?',
+    a: 'Die Open-Source-Codebase kann für Teams selbst gehostet werden, die volle Kontrolle über die Infrastruktur wollen. Das gehostete Studio unter naga-films.com basiert auf Credits — kein eigener Schlüssel für Endnutzer. Die Admin-Werkzeuge für Betreiber sind getrennt und nicht in der Nutzeroberfläche sichtbar.',
+  },
+];
+
+export default function LandingFaq({ lang = 'en' }) {
+  const items = lang === 'de' ? FAQ_DE : FAQ_EN;
   const [open, setOpen] = useState(0);
 
   return (
     <div className="divide-y divide-white/[0.06] rounded-xl border border-white/[0.07] bg-[#080808]">
-      {FAQ.map((item, i) => {
+      {items.map((item, i) => {
         const isOpen = open === i;
         return (
           <div key={item.q}>
