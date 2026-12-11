@@ -120,7 +120,7 @@ const FAQ = [
   },
   {
     q: 'Can I self-host or use my own key?',
-    a: 'The open-source codebase can be self-hosted for teams that want full infrastructure control. The hosted studio at nagafilms-studio.vercel.app is credit-based — no BYO key for end users. Operator/admin tooling is separate and not exposed in the consumer UI.',
+    a: 'The open-source codebase can be self-hosted for teams that want full infrastructure control. The hosted studio at naga-films.com is credit-based — no BYO key for end users. Operator/admin tooling is separate and not exposed in the consumer UI.',
   },
 ];
 
