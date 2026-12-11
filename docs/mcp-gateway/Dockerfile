@@ -9,6 +9,8 @@ WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
 COPY package.json ./
 COPY src ./src
+# host file modes (e.g. 0600 from rsync/scp) must not stop the non-root user from reading the code
+RUN chmod -R a+rX /app
 RUN mkdir -p /data && chown node:node /data
 USER node
 ENV HOST=0.0.0.0 PORT=4391 STATE_DIR=/data
