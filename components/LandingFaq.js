@@ -242,8 +242,244 @@ const FAQ_DE = [
   },
 ];
 
+const FAQ_FR = [
+  {
+    q: 'Comment commencer ?',
+    a: (
+      <ol className="list-decimal space-y-2 pl-4">
+        <li>
+          <Link href="/signup" className="text-[#bef264] hover:underline">
+            Créer un compte gratuit
+          </Link>{' '}
+          — e-mail et mot de passe, sans clé API.
+        </li>
+        <li>
+          <Link href="/credits" className="text-[#bef264] hover:underline">
+            Acheter un pack de crédits
+          </Link>{' '}
+          avec Stripe (paiement unique).
+        </li>
+        <li>
+          Ouvrir le{' '}
+          <Link href="/studio/image" className="text-[#bef264] hover:underline">
+            Studio
+          </Link>
+          , choisir un modèle et générer. Le coût s’affiche dans le sélecteur avant de lancer.
+        </li>
+      </ol>
+    ),
+  },
+  {
+    q: 'Ai-je besoin d’une clé API ?',
+    a: 'Non. En tant qu’utilisateur, il te suffit d’un compte Naga Films et de crédits. Tu ne colles jamais de clé API dans le studio.',
+  },
+  {
+    q: 'Comment fonctionne la tarification ?',
+    a: 'Tu achètes des packs de crédits prépayés (Starter, Creator ou Pro). Chaque génération coûte un nombre de crédits selon le modèle — un montant fixe pour la plupart des images, « à partir de ~X crédits » pour la vidéo et les autres modèles dynamiques. Tu ne paies que ce que tu génères. Il n’y a pas d’abonnement mensuel.',
+  },
+  {
+    q: 'Quels sont les packs de crédits ?',
+    a: (
+      <>
+        <ul className="space-y-2">
+          <li>
+            <strong className="text-white/70">Starter</strong> — 9 € · 500 crédits · pour tester les studios
+          </li>
+          <li>
+            <strong className="text-white/70">Creator</strong> — 15 € · 1 000 crédits · travail de production régulier
+          </li>
+          <li>
+            <strong className="text-white/70">Pro</strong> — 59 € · 5 000 crédits · gros volume / jours de tournage
+          </li>
+        </ul>
+        <p className="mt-3">
+          Consulte les détails à jour sur la{' '}
+          <Link href="/credits" className="text-[#bef264] hover:underline">
+            page des crédits
+          </Link>
+          .
+        </p>
+      </>
+    ),
+  },
+  {
+    q: 'Que se passe-t-il si une génération échoue ?',
+    a: 'Les crédits sont réservés au lancement d’une tâche. Si la génération échoue ou est annulée, ces crédits sont restitués automatiquement sur ton portefeuille. Tu n’es pas facturé pour les tâches échouées.',
+  },
+  {
+    q: 'Stockes-tu mes images et vidéos ?',
+    a: 'L’historique des studios Image, Video, Lip Sync, Cinema et Marketing est enregistré uniquement dans le stockage local de ton navigateur — pas sur les serveurs de Naga. Si tu effaces les données du site, changes d’appareil ou utilises un autre navigateur, les fichiers peuvent disparaître. Télécharge tout ce que tu veux garder. Les projets Storyboard sont conservés chez le fournisseur de génération tant que le projet existe.',
+  },
+  {
+    q: 'Puis-je obtenir un remboursement en espèces sur les packs de crédits ?',
+    a: 'Les achats de packs sont uniques et non remboursables une fois le paiement réussi — comparable aux politiques des crédits API prépayés. Si une génération ne fonctionne pas, nous restituons les crédits de l’application ; nous ne remboursons pas les paiements par carte pour un solde de pack non utilisé.',
+  },
+  {
+    q: 'Quels modèles et studios sont inclus ?',
+    a: 'Les studios Image, Video, Cinema, Lip Sync, Storyboard et Marketing, avec plus de 200 modèles en direct du catalogue MuAPI — FLUX, Kling, Veo, Seedance, Wan, moteurs de lip sync, et plus. Naga Film Editor est inclus : sélectionne des clips dans le studio et monte-les sur une timeline dans le navigateur. Le sélecteur de modèles se synchronise avec le catalogue en direct et affiche le coût approximatif en crédits pour chaque modèle.',
+  },
+  {
+    q: 'Qu’est-ce que Naga Film Editor ?',
+    a: (
+      <>
+        Un éditeur de timeline dans le navigateur, intégré au studio. Après avoir généré des images ou des vidéos,
+        sélectionne des clips et ouvre{' '}
+        <Link href="/editor" className="text-[#bef264] hover:underline">
+          l’éditeur
+        </Link>
+        . Tu disposes de bins, d’une timeline et de la lecture sur la page — aucune installation nécessaire pour
+        le montage web. Tu peux aussi télécharger un paquet OTIO pour FilmCraft sur ordinateur si tu le souhaites.
+      </>
+    ),
+  },
+  {
+    q: 'Qu’est-ce que Motion & VFX ?',
+    a: (
+      <>
+        Une passerelle de téléchargement pour le travail d’effets sur ordinateur. Sélectionne un clip, ouvre{' '}
+        <Link href="/motion" className="text-[#bef264] hover:underline">
+          Motion & VFX
+        </Link>
+        , télécharge le paquet, termine le travail hors de Naga, puis importe le rendu et ajoute-le à ta timeline
+        de film lorsque tu as un projet d’éditeur lié.
+      </>
+    ),
+  },
+  {
+    q: 'Les résultats sont-ils générés par IA (AI Act européen) ?',
+    a: 'Oui. Les résultats d’image, de vidéo, de cinéma et de lip sync du studio sont créés ou modifiés artificiellement par des modèles d’IA. Si tu publies un deepfake d’une personne réelle, tu dois le signaler. Voir les conditions d’utilisation et la politique de confidentialité (avis sur l’AI Act).',
+  },
+  {
+    q: 'Y a-t-il un abonnement ?',
+    a: 'Non. Naga Films Studio fonctionne uniquement avec des packs de crédits, à l’usage. Rachète des crédits quand tu en manques.',
+  },
+  {
+    q: 'Puis-je l’héberger moi-même ou utiliser ma propre clé ?',
+    a: 'Le code source ouvert peut être auto-hébergé pour les équipes qui veulent un contrôle total de l’infrastructure. Le studio hébergé sur naga-films.com fonctionne par crédits — pas de clé personnelle pour les utilisateurs finaux. Les outils d’administration sont séparés et ne sont pas exposés dans l’interface grand public.',
+  },
+];
+
+const FAQ_ES = [
+  {
+    q: '¿Cómo empiezo?',
+    a: (
+      <ol className="list-decimal space-y-2 pl-4">
+        <li>
+          <Link href="/signup" className="text-[#bef264] hover:underline">
+            Crea una cuenta gratis
+          </Link>{' '}
+          — correo y contraseña, sin clave API.
+        </li>
+        <li>
+          <Link href="/credits" className="text-[#bef264] hover:underline">
+            Compra un pack de créditos
+          </Link>{' '}
+          con Stripe (pago único).
+        </li>
+        <li>
+          Abre el{' '}
+          <Link href="/studio/image" className="text-[#bef264] hover:underline">
+            Studio
+          </Link>
+          , elige un modelo y genera. El coste aparece en el selector antes de ejecutar.
+        </li>
+      </ol>
+    ),
+  },
+  {
+    q: '¿Necesito una clave API?',
+    a: 'No. Como usuario solo necesitas una cuenta de Naga Films y créditos. Nunca pegas una clave API en el estudio.',
+  },
+  {
+    q: '¿Cómo funciona el precio?',
+    a: 'Compras packs de créditos por adelantado (Starter, Creator o Pro). Cada generación cuesta un número de créditos según el modelo: un importe fijo para la mayoría de imágenes, «desde ~X créditos» para el vídeo y otros modelos dinámicos. Solo pagas lo que generas. No hay suscripción mensual.',
+  },
+  {
+    q: '¿Qué packs de créditos hay?',
+    a: (
+      <>
+        <ul className="space-y-2">
+          <li>
+            <strong className="text-white/70">Starter</strong> — 9 € · 500 créditos · para probar los estudios
+          </li>
+          <li>
+            <strong className="text-white/70">Creator</strong> — 15 € · 1.000 créditos · trabajo de producción habitual
+          </li>
+          <li>
+            <strong className="text-white/70">Pro</strong> — 59 € · 5.000 créditos · volumen / días de rodaje
+          </li>
+        </ul>
+        <p className="mt-3">
+          Consulta los detalles actualizados en la{' '}
+          <Link href="/credits" className="text-[#bef264] hover:underline">
+            página de créditos
+          </Link>
+          .
+        </p>
+      </>
+    ),
+  },
+  {
+    q: '¿Qué pasa si una generación falla?',
+    a: 'Los créditos se reservan cuando inicias un trabajo. Si la generación falla o se cancela, esos créditos se devuelven automáticamente a tu monedero. No se te cobra por los trabajos fallidos.',
+  },
+  {
+    q: '¿Guardas mis imágenes y vídeos?',
+    a: 'El historial de Image, Video, Lip Sync, Cinema y Marketing Studio se guarda solo en el almacenamiento local de tu navegador — no en los servidores de Naga. Si borras los datos del sitio, cambias de dispositivo o usas otro navegador, los archivos pueden desaparecer. Descarga lo que quieras conservar. Los proyectos de Storyboard se guardan en el proveedor de generación mientras el proyecto exista.',
+  },
+  {
+    q: '¿Puedo pedir un reembolso en efectivo de los packs de créditos?',
+    a: 'Las compras de packs son únicas y no reembolsables una vez que el pago se completa — similar a las políticas de créditos de API prepagados. Si algo falla en una generación, restauramos los créditos de la aplicación; no reembolsamos pagos con tarjeta por el saldo de un pack sin usar.',
+  },
+  {
+    q: '¿Qué modelos y estudios incluye?',
+    a: 'Image, Video, Cinema, Lip Sync, Storyboard y Marketing Studio con más de 200 modelos en directo del catálogo de MuAPI — FLUX, Kling, Veo, Seedance, Wan, motores de lip sync y más. Naga Film Editor está incluido: selecciona clips en el estudio y córtalos en una timeline en el navegador. El selector de modelos se sincroniza con el catálogo en directo y muestra el coste aproximado en créditos de cada modelo.',
+  },
+  {
+    q: '¿Qué es Naga Film Editor?',
+    a: (
+      <>
+        Un editor de timeline en el navegador, integrado en el estudio. Después de generar imágenes o vídeos,
+        selecciona clips y abre{' '}
+        <Link href="/editor" className="text-[#bef264] hover:underline">
+          el editor
+        </Link>
+        . Tienes bins, timeline y reproducción en la página — sin instalar nada para el montaje web. También puedes
+        descargar un paquete OTIO para FilmCraft de escritorio si lo quieres.
+      </>
+    ),
+  },
+  {
+    q: '¿Qué es Motion & VFX?',
+    a: (
+      <>
+        Un flujo de descarga para el trabajo de efectos en escritorio. Selecciona un clip, abre{' '}
+        <Link href="/motion" className="text-[#bef264] hover:underline">
+          Motion & VFX
+        </Link>
+        , descarga el paquete, termina el trabajo fuera de Naga y luego importa el render y añádelo a tu timeline
+        de película cuando tengas un proyecto de editor vinculado.
+      </>
+    ),
+  },
+  {
+    q: '¿Los resultados están generados por IA (AI Act de la UE)?',
+    a: 'Sí. Los resultados de imagen, vídeo, cine y lip sync del estudio están creados o modificados artificialmente por modelos de IA. Si publicas un deepfake de una persona real, debes indicarlo. Consulta los términos de uso y la política de privacidad (aviso sobre la AI Act).',
+  },
+  {
+    q: '¿Hay suscripción?',
+    a: 'No. Naga Films Studio funciona solo con packs de créditos, de pago por uso. Compra más créditos cuando se te acaben.',
+  },
+  {
+    q: '¿Puedo alojarlo yo mismo o usar mi propia clave?',
+    a: 'El código abierto se puede autohospedar para equipos que quieran control total de la infraestructura. El estudio alojado en naga-films.com funciona con créditos — sin clave propia para los usuarios finales. Las herramientas de administración están separadas y no se muestran en la interfaz de consumo.',
+  },
+];
+
+const FAQ_BY_LANG = { en: FAQ_EN, de: FAQ_DE, fr: FAQ_FR, es: FAQ_ES };
+
 export default function LandingFaq({ lang = 'en' }) {
-  const items = lang === 'de' ? FAQ_DE : FAQ_EN;
+  const items = FAQ_BY_LANG[lang] || FAQ_EN;
   const [open, setOpen] = useState(0);
 
   return (
