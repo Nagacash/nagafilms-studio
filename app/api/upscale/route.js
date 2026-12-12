@@ -113,18 +113,8 @@ export async function POST(req) {
       prompt: 'upscale',
       params: kind === 'video' ? { endpoint, [field]: url, upscale_factor: factor } : { endpoint, [field]: url },
     });
-    // Images usually finish within this window; videos come back as a requestId to poll.
-    for (let i = 0; i < 20; i++) {
-      await new Promise((r) => setTimeout(r, 2000));
-      const result = await getPredictionResult(requestId);
-      const state = isPredictionDone(result);
-      if (state === 'failed') throw new Error(result?.error || 'Upscale failed');
-      if (state === 'completed') {
-        const [out] = extractResultUrls(result);
-        if (!out) throw new Error('Upscale finished without a file');
-        return NextResponse.json({ url: out, costCredits: cost });
-      }
-    }
+    // Return at once with a token. The browser polls GET, so no request
+    // holds a serverless function past its time limit.
     return NextResponse.json({ token: signToken({ u: userId, r: requestId, c: cost }), pending: true }, { status: 202 });
   } catch (err) {
     await refund(userId, cost);
@@ -145,7 +135,9 @@ export async function GET(req) {
     return NextResponse.json({ error: 'Invalid request' }, { status: 400 });
   }
 
-  const result = await getPredictionResult(job.r).catch(() => null);
+  // MuAPI wraps some responses (failed jobs) in `detail`. Unwrap before reading status.
+  const raw = await getPredictionResult(job.r).catch(() => null);
+  const result = raw?.detail ?? raw;
   if (!result) return NextResponse.json({ pending: true }, { status: 202 });
   const state = isPredictionDone(result);
   if (state === 'completed') {
