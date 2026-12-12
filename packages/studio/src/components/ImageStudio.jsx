@@ -18,27 +18,11 @@ import {
 } from "../models.js";
 import LiveModelDropdown from "./LiveModelDropdown.jsx";
 import GalleryDeleteButton from "./GalleryDeleteButton.jsx";
+import DownloadMenu from "./DownloadMenu.jsx";
 import { AiGeneratedMark, AiFullscreenCaption } from "./AiGeneratedMark.jsx";
 import { removeHistoryEntry, deleteGenerationRecord } from "../galleryHistory.js";
 
 // ─── helpers ────────────────────────────────────────────────────────────────
-
-async function downloadImage(url, filename) {
-  try {
-    const response = await fetch(url);
-    const blob = await response.blob();
-    const blobUrl = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = blobUrl;
-    a.download = filename;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    URL.revokeObjectURL(blobUrl);
-  } catch {
-    window.open(url, "_blank");
-  }
-}
 
 // ─── UploadButton (inline picker) ───────────────────────────────────────────
 
@@ -1167,19 +1151,7 @@ export default function ImageStudio({
                       <line x1="3" y1="21" x2="10" y2="14" />
                     </svg>
                   </button>
-                  <button
-                    type="button"
-                    title="Download"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      downloadImage(entry.url, `muapi-${entry.id || idx}.jpg`);
-                    }}
-                    className="p-2 bg-black/60 backdrop-blur-md rounded-xl text-white hover:bg-accent hover:text-black transition-all border border-white/10"
-                  >
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                      <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3" />
-                    </svg>
-                  </button>
+                  <DownloadMenu url={entry.url} filename={`muapi-${entry.id || idx}`} />
                   {!historyItems && (
                     <GalleryDeleteButton
                       onClick={(e) => {

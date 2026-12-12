@@ -22,6 +22,7 @@ import { SHOWCASE_CLIPS } from "../showcase.js";
 import StudioSpecStrip from "./StudioSpecStrip.jsx";
 import { useLiveModels, creditLabel } from "../useLiveModels.js";
 import CharacterLibrary from "./CharacterLibrary.jsx";
+import DownloadMenu from "./DownloadMenu.jsx";
 import GalleryDeleteButton from "./GalleryDeleteButton.jsx";
 import { AiGeneratedMark, AiFullscreenCaption } from "./AiGeneratedMark.jsx";
 import { removeHistoryEntry, deleteGenerationRecord } from "../galleryHistory.js";
@@ -39,23 +40,6 @@ import {
 function getQualitiesForModel(modelList, modelId) {
   const model = modelList.find((m) => m.id === modelId);
   return model?.inputs?.quality?.enum || [];
-}
-
-async function downloadFile(url, filename) {
-  try {
-    const response = await fetch(url);
-    const blob = await response.blob();
-    const blobUrl = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = blobUrl;
-    a.download = filename;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    URL.revokeObjectURL(blobUrl);
-  } catch {
-    window.open(url, "_blank");
-  }
 }
 
 // ── SVG icons (kept inline to avoid extra deps) ───────────────────────────────
@@ -1401,19 +1385,7 @@ export default function VideoStudio({
                         <line x1="3" y1="21" x2="10" y2="14" />
                       </svg>
                     </button>
-                    <button
-                      type="button"
-                      title="Download"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        downloadFile(entry.url, `video-${entry.id || idx}.mp4`);
-                      }}
-                      className="p-2 bg-black/60 backdrop-blur-md rounded-xl text-white hover:bg-accent hover:text-black transition-all border border-white/10"
-                    >
-                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                        <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3" />
-                      </svg>
-                    </button>
+                    <DownloadMenu kind="video" url={entry.url} filename={`video-${entry.id || idx}`} />
                     {isSeedance2 && (
                       <button
                         type="button"
