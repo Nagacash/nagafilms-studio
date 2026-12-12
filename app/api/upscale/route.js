@@ -17,7 +17,8 @@ export const maxDuration = 60;
 
 // Download-only upscales. Charges credits, writes no generation row, so nothing lands in history.
 const KINDS = {
-  image: { model: 'topaz-image-upscale', field: 'image_url' },
+  // ai-image-upscaler takes no factor: it returns a fixed 4x result.
+  image: { model: 'ai-image-upscaler', field: 'image_url' },
   video: { model: 'topaz-video-upscale', field: 'video_url' },
 };
 
@@ -110,19 +111,19 @@ export async function POST(req) {
     const { requestId } = await submitImageGeneration({
       model,
       prompt: 'upscale',
-      params: { endpoint: model, [field]: url, upscale_factor: factor },
+      params: kind === 'video' ? { endpoint: model, [field]: url, upscale_factor: factor } : { endpoint: model, [field]: url },
     });
     // Images usually finish within this window; videos come back as a requestId to poll.
     for (let i = 0; i < 20; i++) {
       await new Promise((r) => setTimeout(r, 2000));
       const result = await getPredictionResult(requestId);
-      if (isPredictionDone(result)) {
+      const state = isPredictionDone(result);
+      if (state === 'failed') throw new Error(result?.error || 'Upscale failed');
+      if (state === 'completed') {
         const [out] = extractResultUrls(result);
         if (!out) throw new Error('Upscale finished without a file');
         return NextResponse.json({ url: out, costCredits: cost });
       }
-      const state = String(result?.status || result?.state || '').toLowerCase();
-      if (state === 'failed' || state === 'error') throw new Error(result?.error || 'Upscale failed');
     }
     return NextResponse.json({ token: signToken({ u: userId, r: requestId, c: cost }), pending: true }, { status: 202 });
   } catch (err) {
@@ -146,7 +147,8 @@ export async function GET(req) {
 
   const result = await getPredictionResult(job.r).catch(() => null);
   if (!result) return NextResponse.json({ pending: true }, { status: 202 });
-  if (isPredictionDone(result)) {
+  const state = isPredictionDone(result);
+  if (state === 'completed') {
     const [out] = extractResultUrls(result);
     if (!out) {
       await refund(job.u, job.c, job.r);
@@ -154,8 +156,7 @@ export async function GET(req) {
     }
     return NextResponse.json({ url: out, costCredits: job.c });
   }
-  const state = String(result?.status || result?.state || '').toLowerCase();
-  if (state === 'failed' || state === 'error') {
+  if (state === 'failed') {
     await refund(job.u, job.c, job.r);
     return NextResponse.json({ error: result?.error || 'Upscale failed' }, { status: 502 });
   }

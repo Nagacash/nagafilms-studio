@@ -18,7 +18,6 @@ async function saveUrl(url, filename) {
 const OPTIONS = {
   image: [
     { label: "1K", note: "Original size (1K)", factor: null },
-    { label: "2K", note: "Upscaled", factor: 2 },
     { label: "4K", note: "Upscaled", factor: 4 },
   ],
   video: [
