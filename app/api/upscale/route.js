@@ -17,8 +17,8 @@ export const maxDuration = 60;
 
 // Download-only upscales. Charges credits, writes no generation row, so nothing lands in history.
 const KINDS = {
-  // ai-image-upscaler takes no factor: it returns a fixed 4x result.
-  image: { model: 'ai-image-upscaler', field: 'image_url' },
+  // ai-image-upscaler takes no factor: it returns a fixed 4x result. Its MuAPI endpoint is ai-image-upscale.
+  image: { model: 'ai-image-upscaler', endpoint: 'ai-image-upscale', field: 'image_url' },
   video: { model: 'topaz-video-upscale', field: 'video_url' },
 };
 
@@ -99,7 +99,7 @@ export async function POST(req) {
     return NextResponse.json({ error: 'Invalid request' }, { status: 400 });
   }
   const { kind, url, factor } = parsed.data;
-  const { model, field } = KINDS[kind];
+  const { model, endpoint = model, field } = KINDS[kind];
 
   const cost = await estimateModelCredits(model);
   const held = await holdCredits(userId, cost, null);
@@ -111,7 +111,7 @@ export async function POST(req) {
     const { requestId } = await submitImageGeneration({
       model,
       prompt: 'upscale',
-      params: kind === 'video' ? { endpoint: model, [field]: url, upscale_factor: factor } : { endpoint: model, [field]: url },
+      params: kind === 'video' ? { endpoint, [field]: url, upscale_factor: factor } : { endpoint, [field]: url },
     });
     // Images usually finish within this window; videos come back as a requestId to poll.
     for (let i = 0; i < 20; i++) {
