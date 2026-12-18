@@ -170,6 +170,20 @@ export default function VideoStudio({
   );
   const { models: liveCostModels } = useLiveModels(imageMode ? "i2v" : "t2v");
   const selectedCost = creditLabel(liveCostModels.find((m) => m.id === selectedModel));
+  const [selectedAr, setSelectedAr] = useState(
+    defaultModel.inputs?.aspect_ratio?.default || "16:9",
+  );
+  const [selectedDuration, setSelectedDuration] = useState(
+    defaultModel.inputs?.duration?.default || 5,
+  );
+  const [selectedResolution, setSelectedResolution] = useState(
+    defaultModel.inputs?.resolution?.default || "",
+  );
+  const [selectedQuality, setSelectedQuality] = useState(
+    defaultModel.inputs?.quality?.default || "",
+  );
+  const [selectedMode, setSelectedMode] = useState("");
+
   // Exact price for the settings picked (the "from ~N" label is only the floor).
   const [exactCost, setExactCost] = useState(null);
   useEffect(() => {
@@ -207,19 +221,6 @@ export default function VideoStudio({
       controller.abort();
     };
   }, [selectedModel, selectedAr, selectedDuration, selectedResolution, selectedQuality, selectedMode]);
-  const [selectedAr, setSelectedAr] = useState(
-    defaultModel.inputs?.aspect_ratio?.default || "16:9",
-  );
-  const [selectedDuration, setSelectedDuration] = useState(
-    defaultModel.inputs?.duration?.default || 5,
-  );
-  const [selectedResolution, setSelectedResolution] = useState(
-    defaultModel.inputs?.resolution?.default || "",
-  );
-  const [selectedQuality, setSelectedQuality] = useState(
-    defaultModel.inputs?.quality?.default || "",
-  );
-  const [selectedMode, setSelectedMode] = useState("");
 
   // ── upload progress ──
   const [imageProgress, setImageProgress] = useState(0);
