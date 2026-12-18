@@ -12,7 +12,7 @@ translationKey: fascher-ai-trailer
 
 Nous avons réalisé une bande-annonce pour **Fascher**, le long-métrage sur lequel nous travaillons. Elle a été créée avec des outils d'IA pour promouvoir le projet, alors que le film lui-même est encore en développement.
 
-[Voir la bande-annonce de Fascher sur YouTube](https://www.youtube.com/watch?v=DYO5RJ9u2fs)
+@youtube DYO5RJ9u2fs
 
 ## Ce qu'est la bande-annonce
 

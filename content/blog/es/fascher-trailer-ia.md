@@ -12,7 +12,7 @@ translationKey: fascher-ai-trailer
 
 Hicimos un tráiler de **Fascher**, la película de largometraje en la que estamos trabajando. Se creó con herramientas de IA para promocionar el proyecto mientras la película sigue en desarrollo.
 
-[Ver el tráiler de Fascher en YouTube](https://www.youtube.com/watch?v=DYO5RJ9u2fs)
+@youtube DYO5RJ9u2fs
 
 ## Qué es el tráiler
 

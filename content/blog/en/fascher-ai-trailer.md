@@ -12,7 +12,7 @@ translationKey: fascher-ai-trailer
 
 We made a trailer for **Fascher**, the feature film we are working on. It was made with AI tools to promote the project while the movie itself is still in development.
 
-[Watch the Fascher trailer on YouTube](https://www.youtube.com/watch?v=DYO5RJ9u2fs)
+@youtube DYO5RJ9u2fs
 
 ## What the trailer is
 
