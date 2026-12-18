@@ -2826,6 +2826,62 @@ export const t2vModels = [
         "default": 5
       }
     }
+  },
+  {
+    "id": "kling-4.5-text-to-video",
+    "name": "Kling 4.5",
+    "endpoint": "kling-4.5-text-to-video",
+    "family": "kling-4.5",
+    "inputs": {
+      "prompt": {
+        "type": "string",
+        "title": "Prompt",
+        "name": "prompt",
+        "description": "Describe the scene, motion and sound."
+      },
+      "aspect_ratio": {
+        "enum": [
+          "auto",
+          "16:9",
+          "9:16",
+          "1:1",
+          "4:3",
+          "3:4",
+          "21:9"
+        ],
+        "type": "string",
+        "title": "Aspect Ratio",
+        "name": "aspect_ratio",
+        "description": "Aspect ratio of the video.",
+        "default": "16:9"
+      },
+      "duration": {
+        "type": "int",
+        "title": "Duration",
+        "name": "duration",
+        "description": "Video length in seconds (3-45).",
+        "enum": [
+          3,
+          5,
+          10,
+          15,
+          30,
+          45
+        ],
+        "default": 10
+      },
+      "resolution": {
+        "enum": [
+          "480p",
+          "1080p"
+        ],
+        "type": "string",
+        "title": "Resolution",
+        "name": "resolution",
+        "description": "480p is Draft Mode: a faster, cheaper preview.",
+        "default": "1080p"
+      }
+    }
   }
 ];
 
@@ -8807,6 +8863,49 @@ export const i2vModels = [
           30
         ],
         "default": 5
+      }
+    }
+  },
+  {
+    "id": "kling-4.5-image-to-video",
+    "name": "Kling 4.5 Image To Video",
+    "endpoint": "kling-4.5-image-to-video",
+    "family": "kling-4.5",
+    "imageField": "start_image_url",
+    "lastImageField": "end_image_url",
+    "hasPrompt": true,
+    "inputs": {
+      "prompt": {
+        "type": "string",
+        "title": "Prompt",
+        "name": "prompt",
+        "description": "Describe the scene, motion and sound."
+      },
+      "duration": {
+        "type": "int",
+        "title": "Duration",
+        "name": "duration",
+        "description": "Video length in seconds (3-45).",
+        "enum": [
+          3,
+          5,
+          10,
+          15,
+          30,
+          45
+        ],
+        "default": 10
+      },
+      "resolution": {
+        "enum": [
+          "480p",
+          "1080p"
+        ],
+        "type": "string",
+        "title": "Resolution",
+        "name": "resolution",
+        "description": "480p is Draft Mode: a faster, cheaper preview.",
+        "default": "1080p"
       }
     }
   }
