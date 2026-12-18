@@ -169,6 +169,42 @@ export default function VideoStudio({
   );
   const { models: liveCostModels } = useLiveModels(imageMode ? "i2v" : "t2v");
   const selectedCost = creditLabel(liveCostModels.find((m) => m.id === selectedModel));
+  // Exact price for the settings picked (the "from ~N" label is only the floor).
+  const [exactCost, setExactCost] = useState(null);
+  useEffect(() => {
+    setExactCost(null);
+    if (!selectedModel) return undefined;
+    const controller = new AbortController();
+    const timer = setTimeout(async () => {
+      try {
+        const res = await fetch("/api/estimate", {
+          method: "POST",
+          credentials: "include",
+          headers: { "Content-Type": "application/json" },
+          signal: controller.signal,
+          body: JSON.stringify({
+            model: selectedModelEndpoint || selectedModel,
+            params: {
+              aspect_ratio: selectedAr,
+              duration: selectedDuration,
+              resolution: selectedResolution,
+              quality: selectedQuality,
+              mode: selectedMode,
+            },
+          }),
+        });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (typeof data.costCredits === "number") setExactCost(data.costCredits);
+      } catch {
+        /* keep the floor label */
+      }
+    }, 400);
+    return () => {
+      clearTimeout(timer);
+      controller.abort();
+    };
+  }, [selectedModel, selectedModelEndpoint, selectedAr, selectedDuration, selectedResolution, selectedQuality, selectedMode]);
   const [selectedAr, setSelectedAr] = useState(
     defaultModel.inputs?.aspect_ratio?.default || "16:9",
   );
@@ -2091,9 +2127,9 @@ export default function VideoStudio({
               ) : (
                 <>
                   <span>Generate</span>
-                  {selectedCost && (
+                  {(exactCost != null || selectedCost) && (
                     <span className="rounded-full bg-black/10 px-2.5 py-1 text-xs font-semibold tabular-nums">
-                      {selectedCost}
+                      {exactCost != null ? `${exactCost} cr` : selectedCost}
                     </span>
                   )}
                   <span className="ml-auto flex h-8 w-8 items-center justify-center rounded-xl bg-black/10 transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:translate-x-0.5 group-hover:-translate-y-px group-hover:scale-105" aria-hidden>
