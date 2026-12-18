@@ -183,7 +183,8 @@ export default function VideoStudio({
           headers: { "Content-Type": "application/json" },
           signal: controller.signal,
           body: JSON.stringify({
-            model: selectedModelEndpoint || selectedModel,
+            // The model id, not the endpoint path: the price lookup matches ids.
+            model: selectedModel,
             params: {
               aspect_ratio: selectedAr,
               duration: selectedDuration,
@@ -204,7 +205,7 @@ export default function VideoStudio({
       clearTimeout(timer);
       controller.abort();
     };
-  }, [selectedModel, selectedModelEndpoint, selectedAr, selectedDuration, selectedResolution, selectedQuality, selectedMode]);
+  }, [selectedModel, selectedAr, selectedDuration, selectedResolution, selectedQuality, selectedMode]);
   const [selectedAr, setSelectedAr] = useState(
     defaultModel.inputs?.aspect_ratio?.default || "16:9",
   );
