@@ -146,7 +146,7 @@ export default function CharacterLibrary({ apiKey, onInsertTag }) {
       </button>
 
       {open && (
-        <div className="absolute bottom-12 left-0 z-50 w-[min(92vw,22rem)] rounded-xl border border-white/10 bg-[#0a0a0a]/95 p-3 shadow-2xl backdrop-blur-xl">
+        <div className="absolute bottom-12 left-0 z-50 max-h-[min(60vh,26rem)] w-[min(92vw,22rem)] overflow-y-auto rounded-xl border border-white/10 bg-[#0a0a0a]/95 p-3 shadow-2xl backdrop-blur-xl">
           <p className="text-[10px] uppercase tracking-[0.18em] text-accent/70 mb-2">
             Character consistency
           </p>
