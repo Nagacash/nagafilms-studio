@@ -5,6 +5,7 @@ import { auth } from '@/lib/auth';
 import { getDb, schema } from '@/lib/db';
 import {
   estimateImageCredits,
+  PriceUnavailableError,
   holdCredits,
   releaseHold,
   captureHold,
@@ -43,7 +44,13 @@ export async function POST(req) {
     }
 
     const { model, prompt, params = {} } = parsed.data;
-    const costCredits = await estimateImageCredits({ model });
+    let costCredits;
+    try {
+      costCredits = await estimateImageCredits({ model, params });
+    } catch (err) {
+      if (err instanceof PriceUnavailableError) return NextResponse.json({ error: err.message, code: err.code }, { status: 503 });
+      throw err;
+    }
     const db = getDb();
     const userId = session.user.id;
 

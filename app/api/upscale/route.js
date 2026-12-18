@@ -4,7 +4,7 @@ import { z } from 'zod';
 import { eq, sql } from 'drizzle-orm';
 import { auth } from '@/lib/auth';
 import { getDb, schema } from '@/lib/db';
-import { estimateModelCredits, holdCredits } from '@/lib/credits';
+import { estimateModelCredits, holdCredits, PriceUnavailableError } from '@/lib/credits';
 import {
   submitImageGeneration,
   getPredictionResult,
@@ -101,7 +101,13 @@ export async function POST(req) {
   const { kind, url, factor } = parsed.data;
   const { model, endpoint = model, field } = KINDS[kind];
 
-  const cost = await estimateModelCredits(model);
+  let cost;
+  try {
+    cost = await estimateModelCredits(model, { [field]: url, upscale_factor: factor });
+  } catch (err) {
+    if (err instanceof PriceUnavailableError) return NextResponse.json({ error: err.message, code: err.code }, { status: 503 });
+    throw err;
+  }
   const held = await holdCredits(userId, cost, null);
   if (!held) {
     return NextResponse.json({ error: 'Insufficient credits', costCredits: cost }, { status: 402 });

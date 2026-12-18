@@ -71,18 +71,18 @@ export function registerTools(server, ctx) {
     });
   });
 
-  async function estimate(m) {
-    const res = await call('POST', '/api/gateway/estimate', { model: m });
+  async function estimate(m, params) {
+    const res = await call('POST', '/api/gateway/estimate', { model: m, params: params || {} });
     if (res.status !== 200 || !Number.isInteger(res.json?.costCredits)) return { err: mapUpstreamError(res) };
     return { credits: res.json.costCredits, dynamic: !!res.json.dynamicPricing };
   }
 
   server.registerTool('estimate_cost', {
     description: 'Estimate the credit cost of one generation with a model. Free. Call this before generate_image or generate_video.',
-    inputSchema: { model },
+    inputSchema: { model, params: paramsSchema },
     annotations: { readOnlyHint: true, openWorldHint: true },
-  }, async ({ model: m }) => {
-    const e = await estimate(m);
+  }, async ({ model: m, params }) => {
+    const e = await estimate(m, params);
     if (e.err) return e.err;
     return text({ model: m, estimated_credits: e.credits, dynamic_pricing: e.dynamic });
   });
@@ -103,7 +103,7 @@ export function registerTools(server, ctx) {
       }
     }
 
-    const e = await estimate(args.model);
+    const e = await estimate(args.model, args.params);
     if (e.err) return e.err;
     if (e.credits > config.maxSingleCredits) {
       return fail(`Estimated ${e.credits} credits exceeds the per-generation limit of ${config.maxSingleCredits}`, { code: 'too_expensive' });

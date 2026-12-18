@@ -3,7 +3,7 @@ import { z } from 'zod';
 import { eq } from 'drizzle-orm';
 import { getDb, schema } from '@/lib/db';
 import { authenticateGatewayToken, spentTodayCredits } from '@/lib/gateway-auth';
-import { estimateModelCredits, holdCredits, releaseHold } from '@/lib/credits';
+import { estimateModelCredits, holdCredits, releaseHold, PriceUnavailableError } from '@/lib/credits';
 import { getModelPricing } from '@/lib/model-catalog';
 import { submitImageGeneration } from '@/lib/muapi-server';
 import { parsePublicHttpsUrl } from '@/lib/ssrf';
@@ -49,7 +49,13 @@ export async function POST(request) {
   }
 
   if (!(await getModelPricing(model))) return NextResponse.json({ error: 'Unknown model' }, { status: 404 });
-  const cost = await estimateModelCredits(model);
+  let cost;
+  try {
+    cost = await estimateModelCredits(model, params);
+  } catch (err) {
+    if (err instanceof PriceUnavailableError) return NextResponse.json({ error: err.message, code: err.code }, { status: 503 });
+    throw err;
+  }
   if (cost > expectedCredits) {
     return NextResponse.json({ error: `Price is now ${cost} credits, you approved ${expectedCredits}` }, { status: 409 });
   }
