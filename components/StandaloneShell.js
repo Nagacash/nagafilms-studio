@@ -9,6 +9,7 @@ import axios from 'axios';
 import StudioLoginGate from './StudioLoginGate';
 import LogoutButton, { logoutEverywhere } from './LogoutButton';
 import StudioTabMoodStrip from './StudioTabMoodStrip';
+import { shellStrings, readShellLang } from '@/lib/studio/shell-i18n';
 import { STUDIO_AESTHETICS } from '@/lib/studio-aesthetics';
 
 const TABS = [
@@ -131,6 +132,12 @@ export default function StandaloneShell() {
   const [apiKey, setApiKey] = useState(null);
   const [isAdmin, setIsAdmin] = useState(false);
   const [activeTab, setActiveTab] = useState(getInitialTab());
+  const [lang, setLang] = useState('en');
+  const t = shellStrings(lang);
+  const tabLabel = (tab) => t.tabs[tab.id] || tab.label;
+  useEffect(() => {
+    setLang(readShellLang(document.cookie));
+  }, []);
   const [balance, setBalance] = useState(null);
   const [displayBalance, setDisplayBalance] = useState(null);
   const [recentDelta, setRecentDelta] = useState(null);
@@ -258,15 +265,16 @@ export default function StandaloneShell() {
         });
       }
 
-      if (phase === 'hold' && costCredits > 0) {
-        setRecentDelta({ amount: -costCredits, label: `−${Number(costCredits).toLocaleString()} cr` });
-      } else if (restoredCredits > 0) {
+      if (restoredCredits > 0) {
         setRecentDelta({
           amount: restoredCredits,
-          label: `+${Number(restoredCredits).toLocaleString()} cr restored`,
+          label: `+${Number(restoredCredits).toLocaleString()} cr ${t.restored}`,
         });
       } else if (phase === 'denied') {
-        setRecentDelta({ amount: 0, label: 'Insufficient credits' });
+        setRecentDelta({ amount: 0, label: t.insufficient });
+      } else if (costCredits > 0) {
+        // Show the charge for every charging event, not only the initial hold.
+        setRecentDelta({ amount: -costCredits, label: `−${Number(costCredits).toLocaleString()} cr` });
       }
 
       if (deltaTimerRef.current) window.clearTimeout(deltaTimerRef.current);
@@ -422,7 +430,7 @@ export default function StandaloneShell() {
 
         <nav
           className="hidden items-center justify-center gap-1 overflow-x-auto md:flex"
-          aria-label="Studios"
+          aria-label={t.studios}
         >
           {TABS.map((tab) => {
             const isActive = activeTab === tab.id;
@@ -431,7 +439,7 @@ export default function StandaloneShell() {
                 key={tab.id}
                 type="button"
                 onClick={() => handleTabChange(tab.id)}
-                title={`${tab.label}: ${tab.blurb}`}
+                title={`${tabLabel(tab)}: ${tab.blurb}`}
                 aria-current={isActive ? 'page' : undefined}
                 className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-2 text-[13px] font-semibold tracking-[-0.005em] transition-colors ${
                   isActive
@@ -439,7 +447,7 @@ export default function StandaloneShell() {
                     : 'text-white/50 hover:bg-white/5 hover:text-white'
                 }`}
               >
-                {tab.label}
+                {tabLabel(tab)}
                 {galleryCounts[tab.id] > 0 && (
                   <span
                     className={`rounded-full px-1.5 py-0 text-[10px] font-bold tabular-nums leading-[1.6] ${
@@ -495,7 +503,7 @@ export default function StandaloneShell() {
               aria-hidden
             />
             <span className="flex items-baseline gap-1.5 leading-none">
-              <span className="text-[11px] font-medium text-white/40">Credits</span>
+              <span className="text-[11px] font-medium text-white/40">{t.credits}</span>
               <span
                 className={`text-[13px] font-semibold tabular-nums transition-colors ${
                   isEmptyCredits
@@ -606,7 +614,7 @@ export default function StandaloneShell() {
                       : 'border border-[#ffffff]/15 text-white/55 hover:border-[#ffffff]/30 hover:text-[#ffffff]'
                   }`}
                 >
-                  {tab.label}
+                  {tabLabel(tab)}
                   {galleryCounts[tab.id] > 0 && (
                     <span
                       className={`rounded-full px-1.5 py-0 text-[10px] font-bold tabular-nums leading-[1.6] ${
@@ -670,7 +678,7 @@ export default function StandaloneShell() {
       {showSettings && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#0a0812]/70 backdrop-blur-md animate-fade-in-up">
           <div className="w-full max-w-sm rounded-xl border border-[#ffffff]/20 bg-[var(--bg-panel)] p-8 shadow-2xl shadow-[#ffffff]/10">
-            <h2 className="mb-2 text-lg font-bold text-white">Settings</h2>
+            <h2 className="mb-2 text-lg font-bold text-white">{t.settings}</h2>
             <p className="mb-8 text-[13px] text-white/55">
               Wallet, gallery, and Naga Film Editor (timeline cut in the browser via Editor
               in the top bar).
@@ -678,7 +686,7 @@ export default function StandaloneShell() {
 
             <div className="mb-8 space-y-4">
               <div className="rounded-md border border-[#ffffff]/15 bg-[#ffffff]/5 p-4">
-                <label className="mb-2 block text-xs font-bold text-[#ffffff]/80">Your balance</label>
+                <label className="mb-2 block text-xs font-bold text-[#ffffff]/80">{t.balance}</label>
                 <div className="text-2xl font-black text-[#bef264]">{balanceLabel}</div>
                 <p className="text-[13px] text-white/35 mt-2">
                   Model costs are shown in the picker. Failed generations restore credits automatically.
@@ -687,7 +695,7 @@ export default function StandaloneShell() {
                   href="/credits"
                   className="inline-block mt-3 text-[12px] font-semibold text-[#bef264]/80 hover:text-[#bef264]"
                 >
-                  Buy credit packs →
+                  {t.buyPacks}
                 </Link>
               </div>
 
