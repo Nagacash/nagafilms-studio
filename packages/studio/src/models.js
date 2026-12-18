@@ -2742,6 +2742,90 @@ export const t2vModels = [
       "duration": { "title": "Duration", "name": "duration", "type": "int", "description": "The duration of the generated video in seconds", "default": 5 },
       "resolution": { "enum": ["480p", "720p", "1080p"], "title": "Resolution", "name": "resolution", "type": "string", "description": "The resolution of the generated video.", "default": "720p" }
     }
+  },
+  {
+    "id": "muse-video-2-text-to-video",
+    "name": "Muse Video 2",
+    "endpoint": "muse-video-2-text-to-video",
+    "family": "muse-video-2",
+    "inputs": {
+      "prompt": {
+        "type": "string",
+        "title": "Prompt",
+        "name": "prompt",
+        "description": "Describe the scene, motion, dialogue and sound."
+      },
+      "aspect_ratio": {
+        "enum": [
+          "16:9",
+          "9:16",
+          "1:1"
+        ],
+        "title": "Aspect Ratio",
+        "name": "aspect_ratio",
+        "type": "string",
+        "description": "Aspect ratio of the output video.",
+        "default": "16:9"
+      },
+      "duration": {
+        "type": "int",
+        "title": "Duration",
+        "name": "duration",
+        "description": "Video duration in whole seconds (4-30).",
+        "enum": [
+          4,
+          5,
+          8,
+          10,
+          15,
+          20,
+          30
+        ],
+        "default": 5
+      }
+    }
+  },
+  {
+    "id": "muse-video-2-text-to-video-cheap",
+    "name": "Muse Video 2 Cheap",
+    "endpoint": "muse-video-2-text-to-video-cheap",
+    "family": "muse-video-2",
+    "inputs": {
+      "prompt": {
+        "type": "string",
+        "title": "Prompt",
+        "name": "prompt",
+        "description": "Describe the scene, motion, dialogue and sound."
+      },
+      "aspect_ratio": {
+        "enum": [
+          "16:9",
+          "9:16",
+          "1:1"
+        ],
+        "title": "Aspect Ratio",
+        "name": "aspect_ratio",
+        "type": "string",
+        "description": "Aspect ratio of the output video.",
+        "default": "16:9"
+      },
+      "duration": {
+        "type": "int",
+        "title": "Duration",
+        "name": "duration",
+        "description": "Video duration in whole seconds (4-30).",
+        "enum": [
+          4,
+          5,
+          8,
+          10,
+          15,
+          20,
+          30
+        ],
+        "default": 5
+      }
+    }
   }
 ];
 
@@ -8569,6 +8653,162 @@ export const i2vModels = [
     "isCharacterTrain": true,
     "hasPrompt": false,
     "description": "Train a Kinovi identity from one portrait. Use returned ID as @omni-character:<char_id> in Omni Reference."
+  },
+  {
+    "id": "muse-video-2-image-to-video",
+    "name": "Muse Video 2 Image To Video",
+    "endpoint": "muse-video-2-image-to-video",
+    "family": "muse-video-2",
+    "imageField": "image_url",
+    "hasPrompt": true,
+    "inputs": {
+      "prompt": {
+        "type": "string",
+        "title": "Prompt",
+        "name": "prompt",
+        "description": "Describe the scene, motion, dialogue and sound."
+      },
+      "aspect_ratio": {
+        "enum": [
+          "16:9",
+          "9:16",
+          "1:1"
+        ],
+        "title": "Aspect Ratio",
+        "name": "aspect_ratio",
+        "type": "string",
+        "description": "Aspect ratio of the output video.",
+        "default": "16:9"
+      },
+      "duration": {
+        "type": "int",
+        "title": "Duration",
+        "name": "duration",
+        "description": "Video duration in whole seconds (4-30).",
+        "enum": [
+          4,
+          5,
+          8,
+          10,
+          15,
+          20,
+          30
+        ],
+        "default": 5
+      }
+    }
+  },
+  {
+    "id": "muse-video-2-reference-to-video",
+    "name": "Muse Video 2 Reference To Video",
+    "endpoint": "muse-video-2-reference-to-video",
+    "family": "muse-video-2",
+    "imageField": "images_list",
+    "hasPrompt": true,
+    "inputs": {
+      "prompt": {
+        "type": "string",
+        "title": "Prompt",
+        "name": "prompt",
+        "description": "Describe the scene, motion, dialogue and sound."
+      },
+      "images_list": {
+        "type": "array",
+        "title": "Reference Images",
+        "name": "images_list",
+        "description": "Reference images for the video (optional)."
+      },
+      "audios_list": {
+        "type": "array",
+        "title": "Reference Audio",
+        "name": "audios_list",
+        "description": "Reference audio clips (optional)."
+      },
+      "aspect_ratio": {
+        "enum": [
+          "16:9",
+          "9:16",
+          "1:1"
+        ],
+        "title": "Aspect Ratio",
+        "name": "aspect_ratio",
+        "type": "string",
+        "description": "Aspect ratio of the output video.",
+        "default": "16:9"
+      },
+      "duration": {
+        "type": "int",
+        "title": "Duration",
+        "name": "duration",
+        "description": "Video duration in whole seconds (4-30).",
+        "enum": [
+          4,
+          5,
+          8,
+          10,
+          15,
+          20,
+          30
+        ],
+        "default": 5
+      }
+    }
+  },
+  {
+    "id": "muse-video-2-reference-to-video-cheap",
+    "name": "Muse Video 2 Reference To Video Cheap",
+    "endpoint": "muse-video-2-reference-to-video-cheap",
+    "family": "muse-video-2",
+    "imageField": "images_list",
+    "hasPrompt": true,
+    "inputs": {
+      "prompt": {
+        "type": "string",
+        "title": "Prompt",
+        "name": "prompt",
+        "description": "Describe the scene, motion, dialogue and sound."
+      },
+      "images_list": {
+        "type": "array",
+        "title": "Reference Images",
+        "name": "images_list",
+        "description": "Reference images for the video (optional)."
+      },
+      "audios_list": {
+        "type": "array",
+        "title": "Reference Audio",
+        "name": "audios_list",
+        "description": "Reference audio clips (optional)."
+      },
+      "aspect_ratio": {
+        "enum": [
+          "16:9",
+          "9:16",
+          "1:1"
+        ],
+        "title": "Aspect Ratio",
+        "name": "aspect_ratio",
+        "type": "string",
+        "description": "Aspect ratio of the output video.",
+        "default": "16:9"
+      },
+      "duration": {
+        "type": "int",
+        "title": "Duration",
+        "name": "duration",
+        "description": "Video duration in whole seconds (4-30).",
+        "enum": [
+          4,
+          5,
+          8,
+          10,
+          15,
+          20,
+          30
+        ],
+        "default": 5
+      }
+    }
   }
 ];
 
@@ -8714,6 +8954,116 @@ export const v2vModels = [
     "imageField": "image_url",
     "hasPrompt": true,
     "description": "Kling V3.0 Pro Motion Control provides the highest level of detail and control for video generation."
+  },
+  {
+    "id": "muse-video-2-video-edit",
+    "name": "Muse Video 2 Video Edit",
+    "endpoint": "muse-video-2-video-edit",
+    "family": "muse-video-2",
+    "videoField": "video_url",
+    "imageField": "images_list",
+    "hasPrompt": true,
+    "inputs": {
+      "prompt": {
+        "type": "string",
+        "title": "Prompt",
+        "name": "prompt",
+        "description": "Describe the scene, motion, dialogue and sound."
+      },
+      "video_url": {
+        "type": "string",
+        "title": "Source Video",
+        "name": "video_url",
+        "description": "Video to edit or extend."
+      },
+      "images_list": {
+        "type": "array",
+        "title": "Reference Images",
+        "name": "images_list",
+        "description": "Reference images for the video (optional)."
+      },
+      "audios_list": {
+        "type": "array",
+        "title": "Reference Audio",
+        "name": "audios_list",
+        "description": "Reference audio clips (optional)."
+      },
+      "aspect_ratio": {
+        "enum": [
+          "16:9",
+          "9:16",
+          "1:1"
+        ],
+        "title": "Aspect Ratio",
+        "name": "aspect_ratio",
+        "type": "string",
+        "description": "Aspect ratio of the output video.",
+        "default": "16:9"
+      }
+    }
+  },
+  {
+    "id": "muse-video-2-video-extend",
+    "name": "Muse Video 2 Video Extend",
+    "endpoint": "muse-video-2-video-extend",
+    "family": "muse-video-2",
+    "videoField": "video_url",
+    "imageField": "images_list",
+    "hasPrompt": true,
+    "inputs": {
+      "prompt": {
+        "type": "string",
+        "title": "Prompt",
+        "name": "prompt",
+        "description": "Describe the scene, motion, dialogue and sound."
+      },
+      "video_url": {
+        "type": "string",
+        "title": "Source Video",
+        "name": "video_url",
+        "description": "Video to edit or extend."
+      },
+      "images_list": {
+        "type": "array",
+        "title": "Reference Images",
+        "name": "images_list",
+        "description": "Reference images for the video (optional)."
+      },
+      "audios_list": {
+        "type": "array",
+        "title": "Reference Audio",
+        "name": "audios_list",
+        "description": "Reference audio clips (optional)."
+      },
+      "aspect_ratio": {
+        "enum": [
+          "16:9",
+          "9:16",
+          "1:1"
+        ],
+        "title": "Aspect Ratio",
+        "name": "aspect_ratio",
+        "type": "string",
+        "description": "Aspect ratio of the output video.",
+        "default": "16:9"
+      },
+      "duration": {
+        "type": "int",
+        "title": "Duration",
+        "name": "duration",
+        "description": "Video duration in whole seconds (4-30).",
+        "enum": [
+          4,
+          5,
+          8,
+          10,
+          15,
+          20,
+          30
+        ],
+        "default": 5
+      }
+    }
   }
 ];
 
