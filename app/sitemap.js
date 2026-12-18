@@ -38,6 +38,7 @@ export default function sitemap() {
         languages: Object.fromEntries(getTranslations(p).map((t) => [t.locale, blogUrl(t.locale, t.slug)])),
       },
     })),
+    { url: `${SITE_URL}/resources`, changeFrequency: 'monthly', priority: 0.7 },
     ...['/terms', '/policy', '/impressum'].map((path) => ({ url: `${SITE_URL}${path}`, changeFrequency: 'yearly', priority: 0.2 })),
   ];
   return entries;

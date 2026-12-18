@@ -54,6 +54,9 @@ export default function LandingPage({ lang = 'en' }) {
             {t.nav.buy}
           </Link>
           <BlogNavLink title={t.nav.blogTitle} className={NAV_LINK} />
+          <Link href="/resources" className={NAV_LINK}>
+            Resources
+          </Link>
           <Link href="/film" title={t.nav.filmTitle} className={NAV_LINK}>
             {t.nav.film}
           </Link>
@@ -523,6 +526,9 @@ export default function LandingPage({ lang = 'en' }) {
             </div>
             <nav aria-label={t.footer.legal} className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
               <BlogNavLink className="text-white/50 transition-colors hover:text-[#bef264]" />
+              <Link href="/resources" className="text-white/50 transition-colors hover:text-[#bef264]">
+                Resources
+              </Link>
               <Link href="/terms" className="text-white/50 transition-colors hover:text-[#bef264]">
                 {t.footer.terms}
               </Link>
