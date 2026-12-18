@@ -21,7 +21,7 @@ import StudioEmptyState from "./StudioEmptyState.jsx";
 import { SHOWCASE_CLIPS } from "../showcase.js";
 import StudioSpecStrip from "./StudioSpecStrip.jsx";
 import { useLiveModels, creditLabel } from "../useLiveModels.js";
-import CharacterLibrary from "./CharacterLibrary.jsx";
+import CharacterLibrary, { loadLibrary } from "./CharacterLibrary.jsx";
 import DownloadMenu from "./DownloadMenu.jsx";
 import GalleryDeleteButton from "./GalleryDeleteButton.jsx";
 import { AiGeneratedMark, AiFullscreenCaption } from "./AiGeneratedMark.jsx";
@@ -620,9 +620,29 @@ export default function VideoStudio({
     return () => window.removeEventListener("click", handler);
   }, [openDropdown]);
 
+  // ── @ character picker ───────────────────────────────────────────────────
+  const [atQuery, setAtQuery] = useState(null);
+  const [atChars, setAtChars] = useState([]);
+  const atMatches = atQuery === null
+    ? []
+    : atChars.filter((c) => (c.name || "").toLowerCase().includes(atQuery.toLowerCase()));
+
+  const pickCharacter = (entry) => {
+    setPrompt((prev) => prev.replace(/@[\w-]*$/, `${entry.tag} `));
+    setAtQuery(null);
+    textareaRef.current?.focus();
+  };
+
   // ── textarea auto-resize ──────────────────────────────────────────────────
   const handlePromptInput = (e) => {
     setPrompt(e.target.value);
+    const at = e.target.value.match(/@([\w-]*)$/);
+    if (at) {
+      setAtQuery(at[1]);
+      setAtChars(loadLibrary());
+    } else {
+      setAtQuery(null);
+    }
     const el = e.target;
     el.style.height = "auto";
     const maxH = window.innerWidth < 768 ? 150 : 250;
@@ -1767,7 +1787,31 @@ export default function VideoStudio({
             </div>
 
             {/* Prompt textarea */}
-            <div className="flex-1 flex flex-col gap-1 lg:order-last lg:basis-full lg:rounded-2xl lg:bg-white/[0.03] lg:p-3 lg:ring-1 lg:ring-white/5">
+            <div className="relative flex-1 flex flex-col gap-1 lg:order-last lg:basis-full lg:rounded-2xl lg:bg-white/[0.03] lg:p-3 lg:ring-1 lg:ring-white/5">
+              {atQuery !== null && (
+                <div className="absolute left-0 bottom-full mb-2 z-50 w-[min(92vw,20rem)] max-h-48 overflow-y-auto rounded-xl border border-white/10 bg-[#0a0a0a]/95 p-1.5 shadow-2xl backdrop-blur-xl">
+                  {atMatches.length > 0 ? (
+                    atMatches.map((c) => (
+                      <button
+                        key={c.id}
+                        type="button"
+                        onMouseDown={(ev) => ev.preventDefault()}
+                        onClick={() => pickCharacter(c)}
+                        className="flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-left text-[12px] text-white/75 hover:bg-accent/10 hover:text-accent"
+                      >
+                        <span className="truncate font-semibold">{c.name || "Character"}</span>
+                        <span className="shrink-0 text-[10px] text-white/35">{c.tag.startsWith("@omni") ? "Omni" : "Sheet"}</span>
+                      </button>
+                    ))
+                  ) : (
+                    <p className="px-2.5 py-2 text-[11px] text-white/40">
+                      {atChars.length === 0
+                        ? "No saved characters yet. Create one with the Characters button."
+                        : "No character matches."}
+                    </p>
+                  )}
+                </div>
+              )}
               <textarea
                 ref={textareaRef}
                 value={prompt}

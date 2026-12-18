@@ -9,7 +9,7 @@ import {
 
 const STORAGE_KEY = "naga_character_library_v1";
 
-function loadLibrary() {
+export function loadLibrary() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     const parsed = raw ? JSON.parse(raw) : [];
