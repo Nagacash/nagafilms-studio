@@ -4,8 +4,8 @@ description: "Muse Video 2 is available in the Naga Films video studio: text-to-
 date: 2026-12-18
 locale: en
 slug: muse-video-2-in-naga-films
-cover: /assets/showcase/still-02.jpg
-coverAlt: "A woman with dark hair and gold hoop earrings, lit by green neon through a rain-streaked window at night"
+cover: /assets/blog/muse-video-2-cover.jpg
+coverAlt: "An anime director with silver hair works at an editing desk, surrounded by floating film strips showing a red fox in different scenes"
 tags: [Muse Video 2, video generation, Naga Films Studio, model update]
 translationKey: muse-video-2-in-naga-films
 ---
