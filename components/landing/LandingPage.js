@@ -10,7 +10,8 @@ import LandingBlogSection from '@/components/blog/LandingBlogSection';
 import { LOCALES, blogPath } from '@/lib/blog/config';
 import { getPostsByLocale } from '@/lib/blog/posts';
 import { SHOWCASE_STILLS } from '../../packages/studio/src/showcase.js';
-import { COPY, LANDING_LANGS as LANGS, LANG_ROUTES, STUDIO_HREFS } from '@/lib/landing/copy';
+import { COPY, STUDIO_HREFS } from '@/lib/landing/copy';
+import LanguageSwitch from '@/components/landing/LanguageSwitch';
 
 const URBAN_IDS = ['s9', 's10', 's11', 's12', 's13', 's14'];
 const URBAN = URBAN_IDS.map((id) => SHOWCASE_STILLS.find((x) => x.id === id)).filter(Boolean);
@@ -60,24 +61,7 @@ export default function LandingPage({ lang = 'en' }) {
           <Link href="/film" title={t.nav.filmTitle} className={NAV_LINK}>
             {t.nav.film}
           </Link>
-          <nav aria-label="Language" className="flex items-center gap-1">
-            {LANGS.map((code) => (
-              <Link
-                key={code}
-                href={LANG_ROUTES[code]}
-                hrefLang={code}
-                aria-current={code === lang ? 'true' : undefined}
-                title={COPY[code].nav.langSwitchTitle}
-                className={`rounded-md border px-2 py-1 text-[11px] font-bold uppercase tracking-[0.12em] backdrop-blur-md transition-colors ${
-                  code === lang
-                    ? 'border-[#bef264]/60 bg-[#bef264]/15 text-[#bef264]'
-                    : 'border-white/15 bg-black/40 text-white/70 hover:border-[#bef264]/50 hover:text-[#bef264]'
-                }`}
-              >
-                {code}
-              </Link>
-            ))}
-          </nav>
+          <LanguageSwitch lang={lang} />
           <Link
             href="/login"
             title={t.nav.loginTitle}

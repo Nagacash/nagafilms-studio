@@ -109,6 +109,9 @@ async function main() {
   await sql`CREATE INDEX IF NOT EXISTS generations_user_created_idx ON generations (user_id, created_at DESC)`;
   await sql`CREATE INDEX IF NOT EXISTS generations_muapi_req_idx ON generations (muapi_request_id)`;
 
+  // --- Account language (de, fr, es, en); null = not chosen yet ---
+  await sql`ALTER TABLE users ADD COLUMN IF NOT EXISTS language text`;
+
   // --- MCP gateway: OAuth sign-in + hashed access tokens ---
   await sql`ALTER TABLE generations ADD COLUMN IF NOT EXISTS api_token_id uuid`;
   await sql`CREATE INDEX IF NOT EXISTS generations_api_token_idx ON generations (api_token_id, created_at)`;
