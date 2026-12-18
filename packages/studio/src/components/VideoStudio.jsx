@@ -26,6 +26,7 @@ import DownloadMenu from "./DownloadMenu.jsx";
 import GalleryDeleteButton from "./GalleryDeleteButton.jsx";
 import { AiGeneratedMark, AiFullscreenCaption } from "./AiGeneratedMark.jsx";
 import { removeHistoryEntry, deleteGenerationRecord } from "../galleryHistory.js";
+import { getGenerationCharge } from "../walletEvents.js";
 import {
   isI2vModelId,
   isLiveI2vModel,
@@ -1484,6 +1485,11 @@ export default function VideoStudio({
                         )}
                         {entry.duration && (
                           <span className="text-[10px] text-white/40">{entry.duration}s</span>
+                        )}
+                        {getGenerationCharge(entry.id) != null && (
+                          <span className="text-[10px] font-semibold text-[#bef264]/80" title="Credits charged for this generation">
+                            {getGenerationCharge(entry.id).toLocaleString()} cr
+                          </span>
                         )}
                       </div>
                     </div>

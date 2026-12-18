@@ -21,6 +21,7 @@ import GalleryDeleteButton from "./GalleryDeleteButton.jsx";
 import DownloadMenu from "./DownloadMenu.jsx";
 import { AiGeneratedMark, AiFullscreenCaption } from "./AiGeneratedMark.jsx";
 import { removeHistoryEntry, deleteGenerationRecord } from "../galleryHistory.js";
+import { getGenerationCharge } from "../walletEvents.js";
 
 // ─── helpers ────────────────────────────────────────────────────────────────
 
@@ -1171,7 +1172,14 @@ export default function ImageStudio({
                     <span className="text-[10px] font-bold text-accent px-2 py-0.5 bg-accent/10 rounded border border-accent/20">
                       {entry.model?.replace("-", " ")}
                     </span>
-                    <span className="text-[10px] text-white/40">{entry.aspect_ratio}</span>
+                    <span className="text-[10px] text-white/40">
+                      {entry.aspect_ratio}
+                      {getGenerationCharge(entry.id) != null && (
+                        <span className="ml-2 font-semibold text-[#bef264]/80" title="Credits charged for this generation">
+                          {getGenerationCharge(entry.id).toLocaleString()} cr
+                        </span>
+                      )}
+                    </span>
                   </div>
                 </div>
               </div>
