@@ -5,6 +5,7 @@ import { getDb, schema } from '@/lib/db';
 import { authenticateGatewayToken, spentTodayCredits } from '@/lib/gateway-auth';
 import { estimateModelCredits, holdCredits, releaseHold, PriceUnavailableError } from '@/lib/credits';
 import { getModelPricing } from '@/lib/model-catalog';
+import { modelLimitError } from '@/lib/model-limits';
 import { submitImageGeneration } from '@/lib/muapi-server';
 import { parsePublicHttpsUrl } from '@/lib/ssrf';
 import { rateLimit, tooMany } from '@/lib/rate-limit';
@@ -49,6 +50,8 @@ export async function POST(request) {
   }
 
   if (!(await getModelPricing(model))) return NextResponse.json({ error: 'Unknown model' }, { status: 404 });
+  const limit = await modelLimitError(model, params);
+  if (limit) return NextResponse.json({ error: limit }, { status: 400 });
   let cost;
   try {
     cost = await estimateModelCredits(model, params);
