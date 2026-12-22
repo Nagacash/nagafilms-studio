@@ -158,3 +158,15 @@ body {
 .blog-prose code { background: rgb(255 255 255 / 0.08); border-radius: 4px; padding: 0.1em 0.35em; font-size: 0.9em; }
 .blog-prose img { border-radius: 0.75rem; }
 .blog-prose hr { border-color: rgb(255 255 255 / 0.1); }
+
+/* landing updates ticker */
+.ticker { overflow-x: auto; }
+.ticker-track, .ticker-row { display: flex; width: max-content; white-space: nowrap; }
+.ticker-copy { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .ticker { overflow: hidden; }
+  .ticker-copy { display: flex; }
+  .ticker-track { animation: ticker 60s linear infinite; }
+  .ticker:hover .ticker-track, .ticker:focus-within .ticker-track { animation-play-state: paused; }
+}
+@keyframes ticker { to { transform: translateX(-50%); } }

@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import LandingFaq from '@/components/LandingFaq';
+import UpdatesTicker from '@/components/landing/UpdatesTicker';
 import LandingShowreel from '@/components/LandingShowreel';
 import LandingHeroVideo from '@/components/LandingHeroVideo';
 import { NeonMediaOverlays } from '@/components/NeonMediaFrame';
@@ -26,6 +27,17 @@ const BLOG_POSTS = Object.fromEntries(
   ]),
 );
 
+// Newest posts per language for the header ticker.
+const TICKER = Object.fromEntries(
+  LOCALES.map((l) => [
+    l,
+    [...getPostsByLocale(l)]
+      .sort((a, b) => String(b.date).localeCompare(String(a.date)))
+      .slice(0, 6)
+      .map((p) => ({ title: p.title, href: blogPath(p.locale, p.slug) })),
+  ]),
+);
+
 const NAV_LINK = 'hidden text-[13px] font-semibold text-white/70 hover:text-[#bef264] sm:inline';
 const BTN_OUTLINE_LIME =
   'inline-flex rounded-xl border border-[#bef264]/30 bg-[#bef264]/10 px-5 py-3 text-[12px] font-bold uppercase tracking-[0.08em] text-[#bef264] transition-colors hover:bg-[#bef264]/20';
@@ -39,8 +51,10 @@ export default function LandingPage({ lang = 'en' }) {
 
   return (
     <main className="min-h-screen bg-[#050505] text-white antialiased overflow-x-hidden">
+      <UpdatesTicker items={TICKER[lang] || TICKER.en} />
+
       {/* nav — floats over hero */}
-      <header className="absolute inset-x-0 top-0 z-20 mx-auto flex max-w-6xl items-center justify-between px-6 py-6">
+      <header className="absolute inset-x-0 top-9 z-20 mx-auto flex max-w-6xl items-center justify-between px-6 py-6">
         <div className="flex items-center gap-3">
           <img src="/assets/NAGA_round.png" alt="Naga Films" width={36} height={36} className="h-9 w-9 object-contain drop-shadow-[0_0_12px_rgba(0,0,0,0.6)]" />
           <span className="text-sm font-bold tracking-tight drop-shadow-[0_1px_8px_rgba(0,0,0,0.7)]">
