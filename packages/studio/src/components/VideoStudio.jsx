@@ -21,7 +21,8 @@ import StudioEmptyState from "./StudioEmptyState.jsx";
 import { SHOWCASE_CLIPS } from "../showcase.js";
 import StudioSpecStrip from "./StudioSpecStrip.jsx";
 import { useLiveModels, creditLabel } from "../useLiveModels.js";
-import CharacterLibrary, { loadLibrary } from "./CharacterLibrary.jsx";
+import CharacterLibrary, { loadLibrary, rememberCharacter } from "./CharacterLibrary.jsx";
+import { modelLabel, readablePrompt, restoreTags, showNames } from "../displayText.js";
 import DownloadMenu from "./DownloadMenu.jsx";
 import GalleryDeleteButton from "./GalleryDeleteButton.jsx";
 import { AiGeneratedMark, AiFullscreenCaption } from "./AiGeneratedMark.jsx";
@@ -673,9 +674,13 @@ export default function VideoStudio({
   };
 
   // ── textarea auto-resize ──────────────────────────────────────────────────
+  const characters = loadLibrary();
+
   const handlePromptInput = (e) => {
-    setPrompt(e.target.value);
-    const at = e.target.value.match(/@([\w-]*)$/);
+    const next = restoreTags(e.target.value, characters);
+    setPrompt(next);
+    // match on the stored text, so the @ menu closes once a full name has become a tag
+    const at = next.match(/@([\w-]*)$/);
     if (at) {
       setAtQuery(at[1]);
       setAtChars(loadLibrary());
@@ -1060,9 +1065,10 @@ export default function VideoStudio({
           const sheetId = resSheet.request_id || resSheet.id;
           if (!sheetId) throw new Error("No character sheet id returned");
           const tag = `@character:${sheetId}`;
+          const characterName = rememberCharacter("sheet", sheetId, tag);
           insertPromptTag(tag);
           alert(
-            `Character sheet ready. Inserted ${tag} into your prompt — pick an Omni Reference model to generate video.`,
+            `Character sheet ready. Added @${characterName} to your prompt — pick an Omni Reference model to generate video.`,
           );
           setGenerating(false);
           return;
@@ -1076,9 +1082,10 @@ export default function VideoStudio({
             resTrain.character_id || resTrain.request_id || resTrain.id;
           if (!charId) throw new Error("No trained character id returned");
           const tag = `@omni-character:${charId}`;
+          const characterName = rememberCharacter("trained", charId, tag);
           insertPromptTag(tag);
           alert(
-            `Character trained. Inserted ${tag} into your prompt — pick an Omni Reference model to generate video.`,
+            `Character trained. Added @${characterName} to your prompt — pick an Omni Reference model to generate video.`,
           );
           setGenerating(false);
           return;
@@ -1397,7 +1404,9 @@ export default function VideoStudio({
                   }`}
                 >
                   <video
-                    src={entry.url}
+                    // start past the first frame: many clips fade in from black
+                    src={`${entry.url}#t=0.5`}
+                    preload="metadata"
                     className="w-full aspect-video object-cover bg-black/40 cursor-pointer hover:opacity-80 transition-opacity"
                     onClick={() => setFullscreenUrl(entry.url)}
                     controls={false}
@@ -1407,7 +1416,7 @@ export default function VideoStudio({
                     onMouseOver={(e) => e.target.play()}
                     onMouseOut={(e) => {
                       e.target.pause();
-                      e.target.currentTime = 0;
+                      e.target.currentTime = 0.5;
                     }}
                   />
                   <AiGeneratedMark className="absolute top-2 left-2 z-10" />
@@ -1473,12 +1482,12 @@ export default function VideoStudio({
 
                   {/* Prompt & Details */}
                   <div className="p-3 bg-black/80 backdrop-blur-sm border-t border-white/5 flex-1 flex flex-col justify-between gap-2">
-                    <p className="text-white/70 text-xs line-clamp-3 leading-relaxed" title={entry.prompt}>
-                      {entry.prompt || "No prompt provided"}
+                    <p className="text-white/70 text-xs line-clamp-3 leading-relaxed" title={readablePrompt(entry.prompt, characters)}>
+                      {readablePrompt(entry.prompt, characters) || "No prompt provided"}
                     </p>
                     <div className="flex items-center justify-between mt-1 flex-wrap gap-1">
-                      <span className="text-[10px] font-bold text-accent px-2 py-0.5 bg-accent/10 rounded border border-accent/20 whitespace-nowrap">
-                        {entry.model?.replace("-", " ")}
+                      <span className="text-[10px] font-bold text-accent px-2 py-0.5 bg-accent/10 rounded border border-accent/20 leading-snug">
+                        {modelLabel(entry.model, [...t2vModels, ...i2vModels, ...v2vModels])}
                       </span>
                       <div className="flex gap-2">
                         {entry.resolution && (
@@ -1858,7 +1867,7 @@ export default function VideoStudio({
               )}
               <textarea
                 ref={textareaRef}
-                value={prompt}
+                value={showNames(prompt, characters)}
                 onChange={handlePromptInput}
                 placeholder={promptPlaceholder}
                 disabled={promptDisabled}

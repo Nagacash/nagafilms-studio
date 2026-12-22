@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import {
   createCharacterSheet,
   trainOmniCharacter,
@@ -21,6 +22,16 @@ export function loadLibrary() {
 
 function saveLibrary(entries) {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(entries.slice(0, 40)));
+}
+
+/** Save a character made outside this panel, so its name can be shown instead of its id. */
+export function rememberCharacter(type, id, tag) {
+  const library = loadLibrary();
+  let n = 1;
+  while (library.some((e) => e.name === `Character ${n}`)) n += 1;
+  const name = `Character ${n}`;
+  saveLibrary([{ type, id, name, tag, createdAt: new Date().toISOString() }, ...library]);
+  return name;
 }
 
 /**
@@ -96,7 +107,7 @@ export default function CharacterLibrary({ apiKey, onInsertTag }) {
           thumb: res.url || refs[0],
           createdAt: new Date().toISOString(),
         };
-        persist([entry, ...entries]);
+        persist([entry, ...loadLibrary()]);
         onInsertTag?.(entry.tag);
       } else {
         const res = await trainOmniCharacter(apiKey, {
@@ -114,7 +125,7 @@ export default function CharacterLibrary({ apiKey, onInsertTag }) {
           thumb: refs[0],
           createdAt: new Date().toISOString(),
         };
-        persist([entry, ...entries]);
+        persist([entry, ...loadLibrary()]);
         onInsertTag?.(entry.tag);
       }
       setRefs([]);
@@ -145,11 +156,25 @@ export default function CharacterLibrary({ apiKey, onInsertTag }) {
         Characters
       </button>
 
-      {open && (
-        <div className="absolute bottom-12 left-0 z-50 max-h-[min(60vh,26rem)] w-[min(92vw,22rem)] overflow-y-auto rounded-xl border border-white/10 bg-[#0a0a0a]/95 p-3 shadow-2xl backdrop-blur-xl">
-          <p className="text-[10px] uppercase tracking-[0.18em] text-accent/70 mb-2">
-            Character consistency
-          </p>
+      {/* Portal: the studio column clips anything opening upward out of it */}
+      {open && createPortal(
+        <div
+          translate="no"
+          className="fixed bottom-4 left-4 z-[100] max-h-[calc(100dvh-2rem)] w-[min(92vw,22rem)] overflow-y-auto rounded-xl border border-white/10 bg-[#0a0a0a]/95 p-3 shadow-2xl backdrop-blur-xl"
+        >
+          <div className="mb-2 flex items-center justify-between">
+            <p className="text-[10px] uppercase tracking-[0.18em] text-accent/70">
+              Character consistency
+            </p>
+            <button
+              type="button"
+              onClick={() => setOpen(false)}
+              aria-label="Close characters"
+              className="-mr-1 rounded px-2 text-base leading-none text-white/50 hover:text-white"
+            >
+              ×
+            </button>
+          </div>
           <p className="text-[11px] text-white/40 mb-3 leading-relaxed">
             Create a Seedance sheet or train an Omni identity, then inject{" "}
             <code className="text-white/60">@character:</code> /{" "}
@@ -265,7 +290,8 @@ export default function CharacterLibrary({ apiKey, onInsertTag }) {
               </div>
             ))}
           </div>
-        </div>
+        </div>,
+        document.body,
       )}
     </div>
   );

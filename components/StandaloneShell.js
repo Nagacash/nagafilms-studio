@@ -397,7 +397,9 @@ export default function StandaloneShell() {
   }
 
   return (
+    // translate="no": browser auto-translate mixed German into the English studio UI
     <div
+      translate="no"
       className="studio-ambient relative flex h-screen flex-col  bg-[var(--bg-app)] text-white"
       onDragOver={handleDragOver}
       onDragEnter={handleDragEnter}
@@ -638,8 +640,8 @@ export default function StandaloneShell() {
         </div>
       )}
 
-      {/* Storyboard draws its own hero filmstrip; skip the shared banner so it isn't shown twice. */}
-      <StudioTabMoodStrip aesthetic={activeTab === 'storyboard' ? null : STUDIO_AESTHETICS[activeTab]} />
+      {/* Banner is for empty tabs only: once there is work, it gets the space. Storyboard draws its own. */}
+      <StudioTabMoodStrip aesthetic={activeTab === 'storyboard' || galleryCounts[activeTab] ? null : STUDIO_AESTHETICS[activeTab]} />
 
       <div className="relative z-10 min-h-0 flex-1 ">
         {activeTab === 'image' && (

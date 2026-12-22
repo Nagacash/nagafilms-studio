@@ -18,6 +18,8 @@ export default function FilmCraftWebLoader({
   className = '',
   projectId,
   assets = [],
+  /** receives window.filmcraft once the editor is ready */
+  apiRef,
   /** workspace = fill parent height (editor page); compact = short banner only */
   variant = 'workspace',
 }) {
@@ -61,9 +63,12 @@ export default function FilmCraftWebLoader({
       try {
         const api = await waitForApi(iframe.contentWindow);
         if (cancelled) return;
+        if (apiRef) apiRef.current = api;
+        // onLoad can fire twice; claim the key before importing or clips are added twice
+        if (assetKey === importedKey.current) return;
+        importedKey.current = assetKey;
 
         if (!assets.length) {
-          importedKey.current = assetKey;
           setStatus('ready');
           setMessage('Ready — drop media onto the timeline.');
           return;
@@ -92,7 +97,6 @@ export default function FilmCraftWebLoader({
           }
         }
 
-        importedKey.current = assetKey;
         if (errors.length) {
           setStatus('partial');
           setMessage(`Imported with errors: ${errors.slice(0, 3).join('; ')}`);
@@ -124,7 +128,7 @@ export default function FilmCraftWebLoader({
       if (timer) clearTimeout(timer);
       iframe?.removeEventListener('load', onLoad);
     };
-  }, [enabled, projectId, assets, variant]);
+  }, [enabled, projectId, assets, variant, apiRef]);
 
   if (!enabled) {
     return (

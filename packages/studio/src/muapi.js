@@ -1,3 +1,4 @@
+import { errorText } from "./displayText.js";
 import { getModelById, getVideoModelById, getI2IModelById, getI2VModelById, getV2VModelById, getLipSyncModelById } from './models.js';
 import { emitWalletUpdate, parseNagaWalletPayload } from './walletEvents.js';
 
@@ -300,7 +301,7 @@ export function uploadFile(apiKey, file, onProgress) {
                 } catch (e) {
                     // fallback to statusText
                 }
-                reject(new Error(`File upload failed: ${xhr.status} - ${detail}`));
+                reject(new Error(`File upload failed: ${xhr.status} - ${errorText(detail)}`));
             }
         };
 

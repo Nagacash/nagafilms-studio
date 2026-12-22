@@ -16,6 +16,7 @@ import {
   getMaxImagesForI2IModel,
   isCharacterConsistencyI2I,
 } from "../models.js";
+import { modelLabel } from "../displayText.js";
 import LiveModelDropdown from "./LiveModelDropdown.jsx";
 import GalleryDeleteButton from "./GalleryDeleteButton.jsx";
 import DownloadMenu from "./DownloadMenu.jsx";
@@ -1273,7 +1274,7 @@ export default function ImageStudio({
                   </p>
                   <div className="flex items-center justify-between mt-1">
                     <span className="text-[10px] font-bold text-accent px-2 py-0.5 bg-accent/10 rounded border border-accent/20">
-                      {entry.model?.replace("-", " ")}
+                      {modelLabel(entry.model, [...t2iModels, ...i2iModels])}
                     </span>
                     {entry.characterName && (
                       <span className="text-[10px] text-white/60">{entry.characterName}</span>

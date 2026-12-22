@@ -1,8 +1,9 @@
 'use client';
 
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import FilmCraftWebLoader from '@/components/FilmCraftWebLoader';
+import { exportCut } from '@/lib/filmcraft/browser-export';
 
 export default function EditorDetailClient({ initialProject, initialAssets }) {
   const [project, setProject] = useState(initialProject);
@@ -29,6 +30,27 @@ export default function EditorDetailClient({ initialProject, initialAssets }) {
     setProject(data.project);
     setAssets(data.assets || []);
   }, [project.id]);
+
+  const editorApi = useRef(null);
+
+  async function exportMyCut() {
+    setBusy('cut');
+    setError('');
+    try {
+      if (!editorApi.current) throw new Error('The editor is still loading. Try again in a moment.');
+      const bytes = await exportCut(editorApi.current);
+      const url = URL.createObjectURL(new Blob([bytes], { type: 'video/mp4' }));
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `${project.name.replace(/[^\w-]+/g, '-')}.mp4`;
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(url), 60000);
+    } catch (err) {
+      setError(err.message || String(err));
+    } finally {
+      setBusy('');
+    }
+  }
 
   async function requestExport() {
     setBusy('export');
@@ -143,6 +165,17 @@ export default function EditorDetailClient({ initialProject, initialAssets }) {
           <div className="flex flex-col gap-2">
             <button
               type="button"
+              disabled={busy === 'cut'}
+              onClick={exportMyCut}
+              className="rounded-md bg-[#00ff88] px-3 py-2.5 text-sm font-bold text-black transition hover:brightness-110 active:translate-y-px focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white disabled:opacity-50"
+            >
+              {busy === 'cut' ? 'Rendering your cut…' : 'Export MP4'}
+            </button>
+            <p className="mb-2 text-[11px] leading-snug text-white/45">
+              Renders your timeline, trims included. Keep this tab open while it runs.
+            </p>
+            <button
+              type="button"
               onClick={downloadPackage}
               className="rounded-md border border-white/15 px-3 py-2 text-left text-xs text-white/80 hover:border-[#00ff88]/40"
             >
@@ -154,7 +187,7 @@ export default function EditorDetailClient({ initialProject, initialAssets }) {
               onClick={requestExport}
               className="rounded-md border border-white/15 px-3 py-2 text-left text-xs text-white/80 hover:border-[#00ff88]/40 disabled:opacity-40"
             >
-              {busy === 'export' ? 'Exporting…' : 'Request export'}
+              {busy === 'export' ? 'Joining…' : 'Join original clips'}
             </button>
             {project.exportUrl && exportSecondsLeft > 0 && (
               <a
@@ -168,11 +201,11 @@ export default function EditorDetailClient({ initialProject, initialAssets }) {
             )}
             {project.exportUrl && exportSecondsLeft === 0 && (
               <p className="text-[11px] text-white/40">
-                Last export link expired. Request export again for a new one.
+                Last download link expired. Join the clips again for a new one.
               </p>
             )}
             <p className="text-[11px] leading-snug text-white/35">
-              Export joins your clips in order. Trims made in the editor are not included.
+              Joining uses the untouched source clips, without your trims.
             </p>
             <button
               type="button"
@@ -256,6 +289,7 @@ export default function EditorDetailClient({ initialProject, initialAssets }) {
             className="h-full"
             projectId={project.id}
             assets={assets}
+            apiRef={editorApi}
             variant="workspace"
           />
         </section>
