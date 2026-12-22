@@ -473,6 +473,13 @@ export default function StandaloneShell() {
               Editor
             </Link>
           )}
+          <Link
+            href="/style-studio"
+            title="Style Studio — make your script in the style of your reference clips"
+            className="hidden sm:inline-flex rounded-xl border border-white/10 bg-white/5 px-3.5 py-2 text-[13px] font-medium text-white/80 hover:bg-white/10 hover:text-white"
+          >
+            Styles
+          </Link>
           {(process.env.NEXT_PUBLIC_MOTION_ENABLED === 'true' ||
             process.env.NEXT_PUBLIC_MOTION_ENABLED === '1') && (
             <Link

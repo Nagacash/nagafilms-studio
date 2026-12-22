@@ -51,12 +51,18 @@ async function pollForResult(requestId, key, maxAttempts = 900, interval = 2000)
             if (wallet) emitWalletUpdate(wallet);
             const status = data.status?.toLowerCase();
             if (status === 'completed' || status === 'succeeded' || status === 'success') return data;
-            if (status === 'failed' || status === 'error') throw new Error(`Generation failed: ${data.error || 'Unknown error'}`);
+            if (status === 'failed' || status === 'error') throw Object.assign(new Error(`Generation failed: ${data.error || 'Unknown error'}`), { terminal: true });
         } catch (error) {
-            if (attempt === maxAttempts) throw error;
+            if (error.terminal || attempt === maxAttempts) throw error;
         }
     }
     throw new Error('Generation timed out after polling.');
+}
+
+/** Waits for a job that was already submitted and charged, so it is not paid for twice. */
+export async function resumeGeneration(key, requestId) {
+    const result = await pollForResult(requestId, key);
+    return { ...result, url: result.outputs?.[0] || result.url || result.output?.url };
 }
 
 async function submitAndPoll(endpoint, payload, key, onRequestId, maxAttempts = 60) {
@@ -290,7 +296,7 @@ export function uploadFile(apiKey, file, onProgress) {
                 let detail = xhr.statusText;
                 try {
                     const errObj = JSON.parse(xhr.responseText);
-                    detail = errObj.detail || detail;
+                    detail = errObj.detail || errObj.error || detail;
                 } catch (e) {
                     // fallback to statusText
                 }

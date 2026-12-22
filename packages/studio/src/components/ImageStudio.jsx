@@ -20,7 +20,7 @@ import LiveModelDropdown from "./LiveModelDropdown.jsx";
 import GalleryDeleteButton from "./GalleryDeleteButton.jsx";
 import DownloadMenu from "./DownloadMenu.jsx";
 import { AiGeneratedMark, AiFullscreenCaption } from "./AiGeneratedMark.jsx";
-import { removeHistoryEntry, deleteGenerationRecord } from "../galleryHistory.js";
+import { removeHistoryEntry, deleteGenerationRecord, loadCharacters, saveCharacters } from "../galleryHistory.js";
 import { getGenerationCharge } from "../walletEvents.js";
 
 // ─── helpers ────────────────────────────────────────────────────────────────
@@ -671,6 +671,13 @@ export default function ImageStudio({
   // ── Prompt / upload state ───────────────────────────────────────────────
   const [prompt, setPrompt] = useState("");
   const [uploadedImageUrls, setUploadedImageUrls] = useState([]);
+  const [characters, setCharacters] = useState(loadCharacters);
+  const [activeCharacterId, setActiveCharacterId] = useState(null);
+  const [copyNotice, setCopyNotice] = useState(null);
+  const activeCharacter = characters.find((c) => c.id === activeCharacterId) || null;
+  useEffect(() => {
+    saveCharacters(characters);
+  }, [characters]);
 
   // ── UI state ────────────────────────────────────────────────────────────
   const [dropdownOpen, setDropdownOpen] = useState(null); // 'model' | 'ar' | 'quality' | null
@@ -999,12 +1006,93 @@ export default function ImageStudio({
     setMaxImages(1);
   };
 
+  // ── Characters ───────────────────────────────────────────────────────────
+  const enterImageMode = () => {
+    if (imageMode) return;
+    const firstI2I = i2iModels[0];
+    const ars = getAspectRatiosForI2IModel(firstI2I.id);
+    const resolutions = getResolutionsForI2IModel(firstI2I.id);
+    setImageMode(true);
+    setSelectedModelId(firstI2I.id);
+    setSelectedModelName(firstI2I.name);
+    setSelectedAr(ars[0] || "1:1");
+    setSelectedQuality(resolutions[0] || null);
+    setMaxImages(getMaxImagesForI2IModel(firstI2I.id));
+  };
+
+  const activateCharacter = (id) => {
+    setActiveCharacterId(id);
+    const c = characters.find((x) => x.id === id);
+    if (c?.canonUrl) enterImageMode();
+  };
+
+  const addCharacter = () => {
+    const c = { id: Date.now().toString(36), name: "New character", identity: "", canonUrl: null };
+    setCharacters((prev) => [...prev, c]);
+    setActiveCharacterId(c.id);
+  };
+
+  const updateActiveCharacter = (patch) =>
+    setCharacters((prev) => prev.map((c) => (c.id === activeCharacterId ? { ...c, ...patch } : c)));
+
+  const deleteActiveCharacter = () => {
+    if (!activeCharacter || !window.confirm(`Delete character "${activeCharacter.name}"?`)) return;
+    setCharacters((prev) => prev.filter((c) => c.id !== activeCharacterId));
+    setActiveCharacterId(null);
+  };
+
+  // Face-lock prompt from the identity block: neutral, dead-on, neck-up (see Film Director Brain)
+  const copyFaceLockPrompt = async () => {
+    const identityText = activeCharacter?.identity?.trim();
+    if (!identityText) {
+      alert("Type the identity block first, then copy the face-lock prompt.");
+      return;
+    }
+    const faceLock =
+      `Facial close-up: ${identityText}. Framed from the neck up, head and neck only, ` +
+      `no shoulders, no chest. The entire head fully inside the frame, nothing cropped. ` +
+      `Dead-on, looking straight into the lens, calm neutral expression, mouth closed. ` +
+      `Flat neutral grey studio background, soft even shadow-free clinical light. ` +
+      `Shot on 85mm portrait lens, photorealistic RAW detail, zero retouching.`;
+    try {
+      await navigator.clipboard.writeText(faceLock);
+      setCopyNotice("Face-lock prompt copied");
+    } catch {
+      setCopyNotice("Copy failed. Select the identity text and copy it by hand.");
+    }
+    setTimeout(() => setCopyNotice(null), 2500);
+  };
+
+  const setCanonFromEntry = (entry) => {
+    if (!activeCharacter) {
+      alert("Pick or create a character first, then set its canon image.");
+      return;
+    }
+    updateActiveCharacter({ canonUrl: entry.url });
+    enterImageMode();
+  };
+
   // ── Generation ───────────────────────────────────────────────────────────
   const handleGenerate = async () => {
     if (generating) return;
 
+    const canonUrl = activeCharacter?.canonUrl || null;
+    const refUrls = canonUrl ? [canonUrl, ...uploadedImageUrls] : uploadedImageUrls;
+    const identityText = activeCharacter?.identity?.trim() || "";
+    const finalPrompt = [
+      canonUrl ? "Same character as the reference image." : "",
+      prompt.trim(),
+      identityText,
+    ].filter(Boolean).join("\n\n");
+
+    if (canonUrl && !imageMode) {
+      enterImageMode();
+      alert("Switched to an image model so the character canon can be used. Press Generate again.");
+      return;
+    }
+
     if (imageMode) {
-      if (uploadedImageUrls.length === 0) {
+      if (refUrls.length === 0) {
         alert("Please upload a reference image first.");
         return;
       }
@@ -1024,11 +1112,11 @@ export default function ImageStudio({
           if (imageMode) {
             const genParams = {
               model: selectedModelId,
-              images_list: uploadedImageUrls,
-              image_url: uploadedImageUrls[0],
+              images_list: refUrls,
+              image_url: refUrls[0],
               aspect_ratio: selectedAr,
             };
-            if (prompt.trim()) genParams.prompt = prompt.trim();
+            if (finalPrompt) genParams.prompt = finalPrompt;
             if (currentQualityField && selectedQuality) {
               genParams[currentQualityField] = selectedQuality;
             }
@@ -1036,7 +1124,7 @@ export default function ImageStudio({
           } else {
             const genParams = {
               model: selectedModelId,
-              prompt: prompt.trim(),
+              prompt: finalPrompt,
               aspect_ratio: selectedAr,
             };
             if (currentQualityField && selectedQuality) {
@@ -1060,6 +1148,7 @@ export default function ImageStudio({
             prompt: prompt.trim(),
             model: selectedModelId,
             aspect_ratio: selectedAr,
+            characterName: activeCharacter?.name || null,
             timestamp: new Date().toISOString(),
           };
           addToHistory(entry);
@@ -1152,6 +1241,20 @@ export default function ImageStudio({
                       <line x1="3" y1="21" x2="10" y2="14" />
                     </svg>
                   </button>
+                  <button
+                    type="button"
+                    title="Set as character canon"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setCanonFromEntry(entry);
+                    }}
+                    className="p-2 bg-black/60 backdrop-blur-md rounded-xl text-white hover:bg-accent hover:text-black transition-all border border-white/10"
+                  >
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                      <circle cx="12" cy="8" r="4" />
+                      <path d="M4 21c0-4 4-6 8-6s8 2 8 6" />
+                    </svg>
+                  </button>
                   <DownloadMenu url={entry.url} filename={`muapi-${entry.id || idx}`} />
                   {!historyItems && (
                     <GalleryDeleteButton
@@ -1172,6 +1275,9 @@ export default function ImageStudio({
                     <span className="text-[10px] font-bold text-accent px-2 py-0.5 bg-accent/10 rounded border border-accent/20">
                       {entry.model?.replace("-", " ")}
                     </span>
+                    {entry.characterName && (
+                      <span className="text-[10px] text-white/60">{entry.characterName}</span>
+                    )}
                     <span className="text-[10px] text-white/40">
                       {entry.aspect_ratio}
                       {getGenerationCharge(entry.id) != null && (
@@ -1270,6 +1376,66 @@ export default function ImageStudio({
       >
         <div className="w-full rounded-[2rem] bg-white/[0.04] p-1.5 ring-1 ring-white/10 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.9)] backdrop-blur-2xl">
         <div className="w-full rounded-[calc(2rem-0.375rem)] bg-[var(--bg-panel)]/95 p-4 flex flex-col gap-2 shadow-[inset_0_1px_0_rgba(255,255,255,0.07)]">
+          {/* Character row: saved identity block and canon image */}
+          <div className="flex flex-wrap items-center gap-2 text-xs">
+            <select
+              value={activeCharacterId || ""}
+              onChange={(e) => activateCharacter(e.target.value || null)}
+              className="bg-transparent border border-white/10 rounded-md px-2 py-1 text-white/80 focus:outline-none"
+            >
+              <option value="">No character</option>
+              {characters.map((c) => (
+                <option key={c.id} value={c.id}>{c.name}</option>
+              ))}
+            </select>
+            <button
+              type="button"
+              onClick={addCharacter}
+              className="px-2 py-1 rounded-md border border-white/10 text-white/70 hover:text-[#bef264] transition-colors"
+            >
+              + New
+            </button>
+            {activeCharacter && (
+              <>
+                <input
+                  value={activeCharacter.name}
+                  onChange={(e) => updateActiveCharacter({ name: e.target.value })}
+                  aria-label="Character name"
+                  className="bg-transparent border border-white/10 rounded-md px-2 py-1 text-white/80 w-40 focus:outline-none"
+                />
+                <span className="text-white/40">
+                  {activeCharacter.canonUrl
+                    ? "Canon set"
+                    : "No canon yet: open a gallery image and choose Set as canon"}
+                </span>
+                <button
+                  type="button"
+                  onClick={copyFaceLockPrompt}
+                  className="text-white/60 hover:text-[#bef264] transition-colors"
+                >
+                  Copy face-lock prompt
+                </button>
+                {copyNotice && <span className="text-[#bef264]/80">{copyNotice}</span>}
+                <button
+                  type="button"
+                  onClick={deleteActiveCharacter}
+                  className="ml-auto text-white/40 hover:text-red-400 transition-colors"
+                >
+                  Delete
+                </button>
+              </>
+            )}
+          </div>
+          {activeCharacter && (
+            <textarea
+              value={activeCharacter.identity}
+              onChange={(e) => updateActiveCharacter({ identity: e.target.value })}
+              placeholder="Identity block: face, hair, age, outfit, distinctive marks. Added to every prompt for this character."
+              rows={2}
+              className="w-full bg-transparent border border-white/10 rounded-md px-2 py-1 text-white/80 text-xs focus:outline-none resize-none"
+            />
+          )}
+
           {/* Top row: upload picker + textarea */}
           <div className="flex items-center gap-2">
             <UploadButton

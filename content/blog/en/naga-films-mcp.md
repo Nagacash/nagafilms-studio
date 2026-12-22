@@ -49,7 +49,7 @@ The price check is what keeps this safe. A generation cannot start without the c
 - **No credits, no connection.** An empty wallet stops you from signing in.
 - **Approval before spend.** Every generation needs the price you approved.
 - **Per-generation ceiling.** One generation can cost at most 50 credits.
-- **Daily cap.** Each connection has a daily spending limit, 100 credits by default. The lower of the gateway's cap and the account's cap applies.
+- **Daily cap.** You choose each connection's daily spending limit when you approve it; the default is 100 credits.
 - **Rate limits.** There are limits on requests per minute, generations per hour and simultaneous requests, so one connection cannot starve the others.
 - **Failed jobs are refunded** to your daily total.
 

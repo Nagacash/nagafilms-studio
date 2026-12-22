@@ -24,3 +24,23 @@ export async function deleteGenerationRecord(generationId) {
     /* local gallery removal still succeeds */
   }
 }
+
+const CHARACTERS_KEY = "hg_studio_characters";
+
+/** Saved characters: { id, name, identity, canonUrl }. Browser-local, like the gallery. */
+export function loadCharacters() {
+  try {
+    const list = JSON.parse(localStorage.getItem(CHARACTERS_KEY));
+    return Array.isArray(list) ? list : [];
+  } catch {
+    return [];
+  }
+}
+
+export function saveCharacters(list) {
+  try {
+    localStorage.setItem(CHARACTERS_KEY, JSON.stringify(list));
+  } catch {
+    /* storage full or disabled: characters stay in memory for this session */
+  }
+}

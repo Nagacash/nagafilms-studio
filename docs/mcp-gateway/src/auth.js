@@ -43,7 +43,7 @@ export function createAuthenticator({ upstream, config, now = Date.now }) {
       token,
       balance: Number(res.json.wallet?.balance ?? 0),
       // Cap reported by the website for this token; the lower of it and the gateway default applies.
-      dailyCap: Math.min(config.dailyCapCredits, Number(res.json.token?.dailyCapCredits ?? Infinity)),
+      dailyCap: Math.min(config.dailyCapCredits, Number(res.json.token?.dailyCapCredits ?? 100)),
     };
     if (cache.size > 5000) cache.clear();
     cache.set(key, { principal, exp: now() + config.authCacheMs });

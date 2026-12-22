@@ -134,6 +134,7 @@ async function main() {
       used_at timestamptz
     )
   `;
+  await sql`ALTER TABLE oauth_codes ADD COLUMN IF NOT EXISTS daily_cap_credits integer NOT NULL DEFAULT 100`;
   await sql`
     CREATE TABLE IF NOT EXISTS api_tokens (
       id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -227,6 +228,18 @@ async function main() {
 
   await sql`CREATE INDEX IF NOT EXISTS motion_projects_user_created_idx ON motion_projects (user_id, created_at DESC)`;
   await sql`CREATE INDEX IF NOT EXISTS motion_outputs_project_created_idx ON motion_outputs (motion_project_id, created_at DESC)`;
+
+  await sql`
+    CREATE TABLE IF NOT EXISTS style_cards (
+      id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+      user_id uuid NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      name text NOT NULL,
+      card jsonb NOT NULL,
+      created_at timestamptz NOT NULL DEFAULT now(),
+      updated_at timestamptz NOT NULL DEFAULT now()
+    )
+  `;
+  await sql`CREATE INDEX IF NOT EXISTS style_cards_user_updated_idx ON style_cards (user_id, updated_at DESC)`;
 
   console.log('Migration complete');
 }

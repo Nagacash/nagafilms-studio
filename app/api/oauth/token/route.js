@@ -2,7 +2,7 @@ import { and, eq, gt, isNull, sql } from 'drizzle-orm';
 import { getDb, schema } from '@/lib/db';
 import { getBalance } from '@/lib/credits';
 import {
-  ACCESS_TTL_MS, DEFAULT_DAILY_CAP_CREDITS, REFRESH_TTL_MS, newAccessToken, newRefreshToken, oauthError, sha256, verifyPkce,
+  ACCESS_TTL_MS, REFRESH_TTL_MS, newAccessToken, newRefreshToken, oauthError, sha256, verifyPkce,
 } from '@/lib/oauth';
 import { clientKey, rateLimit, tooMany } from '@/lib/rate-limit';
 
@@ -40,7 +40,7 @@ export async function POST(request) {
       userId: code.userId, clientId: code.clientId, label: client?.name || null,
       accessHash: sha256(access), refreshHash: sha256(refresh),
       accessExpiresAt: new Date(now + ACCESS_TTL_MS), refreshExpiresAt: new Date(now + REFRESH_TTL_MS),
-      dailyCapCredits: DEFAULT_DAILY_CAP_CREDITS,
+      dailyCapCredits: code.dailyCapCredits,
     });
     return tokenResponse(access, refresh);
   }

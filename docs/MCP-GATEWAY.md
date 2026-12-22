@@ -29,7 +29,7 @@ Admins (`ADMIN_EMAILS` / role `admin`) currently follow the same rules as everyo
 1. No credits → cannot connect (402).
 2. `generate_*` does nothing until the caller passes `confirm_credits` that covers the fresh estimate (so the assistant has to show the user the price). The website re-checks the price and rejects with 409 if it went up.
 3. Per-generation ceiling `MAX_SINGLE_CREDITS` (50).
-4. Daily cap per connection: gateway (`DAILY_CAP_CREDITS`, persisted in a volume) **and** website (`api_tokens.daily_cap_credits`, summed per user across all their MCP connections from the `generations` table, failed jobs refunded). The lower wins.
+4. Daily limit per connection: each user sets it on the Connect screen (default 100). The website enforces it per user (summed across their MCP connections, failed jobs refunded); the gateway tracks it too. `DAILY_CAP_CREDITS` and `MAX_SINGLE_CREDITS` are optional server-wide ceilings.
 5. Rate limits: per IP, failed logins per IP, requests/min per token, generations/hour per token, concurrent requests per token (plus nginx `limit_req`).
 6. The website still holds credits atomically before calling the provider, exactly like `/api/generate`.
 

@@ -3,15 +3,15 @@ import { auth } from '@/lib/auth';
 import { getDb, schema } from '@/lib/db';
 import { getBalance } from '@/lib/credits';
 import {
-  CODE_TTL_MS, escapeHtml, isValidChallenge, newCode, redirectUriMatches, sha256, siteOrigin,
+  CODE_TTL_MS, DEFAULT_DAILY_CAP_CREDITS, parseDailyCap, escapeHtml, isValidChallenge, newCode, redirectUriMatches, sha256, siteOrigin,
 } from '@/lib/oauth';
+import { consentBody, page } from '@/lib/oauth-page';
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const html = (body, status = 200) =>
   new Response(
-    `<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Naga Films</title>` +
-      `<body style="font:16px system-ui;background:#0b0b0c;color:#eee;max-width:30rem;margin:12vh auto;padding:0 1rem">${body}</body>`,
-    { status, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-frame-options': 'DENY', 'content-security-policy': "default-src 'none'; style-src 'unsafe-inline'; form-action 'self' https: http://localhost:* http://127.0.0.1:*; frame-ancestors 'none'" } },
+    page(body),
+    { status, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-frame-options': 'DENY', 'content-security-policy': "default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; form-action 'self' https: http://localhost:* http://127.0.0.1:*; frame-ancestors 'none'" } },
   );
 
 /** Validates client + redirect_uri + PKCE. Errors here are shown, never redirected (RFC 6749 §3.1.2.4). */
@@ -43,17 +43,10 @@ export async function GET(request) {
   }
   const balance = await getBalance(session.user.id);
   if (balance <= 0) {
-    return html(`<h1>No credits left</h1><p>The MCP connection uses your Naga credits. Top up at <a style="color:#fc0" href="/pricing">naga-films.com</a>, then connect again.</p>`, 402);
+    return html(`<h1>No credits left</h1><p>The MCP connection uses your Naga credits. Top up at <a href="/pricing">naga-films.com</a>, then connect again.</p>`, 402);
   }
   const host = new URL(p.redirect_uri).host;
-  const hidden = Object.entries(p).map(([k, val]) => `<input type="hidden" name="${k}" value="${escapeHtml(val)}">`).join('');
-  return html(
-    `<h1>Connect ${escapeHtml(v.client.name)}?</h1>` +
-      `<p>Signed in as <b>${escapeHtml(session.user.email || '')}</b>. This app will be able to see your credit balance and generate images and videos that use your credits (${escapeHtml(balance)} left), up to a daily limit. It cannot see your password or payment details. You can revoke access any time.</p>` +
-      `<p style="color:#999">It will receive the result at <code>${escapeHtml(host)}</code>.</p>` +
-      `<form method="post">${hidden}<button name="decision" value="allow" style="padding:.7rem 1.4rem;background:#fc0;border:0;font-weight:700">Allow</button> ` +
-      `<button name="decision" value="deny" style="padding:.7rem 1.4rem">Cancel</button></form>`,
-  );
+  return html(consentBody({ clientName: v.client.name, email: session.user.email || '', balance, host, params: p, dailyCap: DEFAULT_DAILY_CAP_CREDITS }));
 }
 
 export async function POST(request) {
@@ -81,7 +74,7 @@ export async function POST(request) {
   const code = newCode();
   await getDb().insert(schema.oauthCodes).values({
     codeHash: sha256(code), clientId: v.client.id, userId: session.user.id,
-    redirectUri: p.redirect_uri, codeChallenge: p.code_challenge, expiresAt: new Date(Date.now() + CODE_TTL_MS),
+    redirectUri: p.redirect_uri, codeChallenge: p.code_challenge, dailyCapCredits: parseDailyCap(form.get('daily_cap')), expiresAt: new Date(Date.now() + CODE_TTL_MS),
   });
   dest.searchParams.set('code', code);
   return Response.redirect(dest.toString(), 302);

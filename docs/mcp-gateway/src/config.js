@@ -36,8 +36,8 @@ export function loadConfig(env = process.env) {
     tokenGenPerHour: int(env.TOKEN_GEN_PER_HOUR, 20, 1),
     tokenConcurrency: int(env.TOKEN_CONCURRENCY, 4, 1),
     // Spend controls (credits). The website enforces its own per-token cap too; the lower one wins.
-    dailyCapCredits: int(env.DAILY_CAP_CREDITS, 100, 0),
-    maxSingleCredits: int(env.MAX_SINGLE_CREDITS, 50, 1),
+    dailyCapCredits: int(env.DAILY_CAP_CREDITS, 100000, 0),
+    maxSingleCredits: int(env.MAX_SINGLE_CREDITS, 100000, 1),
     authCacheMs: int(env.AUTH_CACHE_MS, 30000, 0, 300000),
     stateDir: env.STATE_DIR || '/data',
   };
