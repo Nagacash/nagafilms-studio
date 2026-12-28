@@ -13,7 +13,7 @@ export default async function EditorDetailPage({ params }) {
   if (!isFilmCraftEnabled()) {
     return (
       <main className="min-h-screen bg-[#050505] px-6 py-16 text-white">
-        <p className="text-sm text-white/50">FilmCraft handoff is disabled.</p>
+        <p className="text-sm text-white/50">Naga Film Editor is turned off.</p>
         <Link href="/editor" className="mt-4 inline-block text-[#00ff88]">
           ← Back
         </Link>

@@ -93,7 +93,7 @@ const FAQ_EN = [
           Editor
         </Link>
         . You get bins, timeline, and playback on the page — no separate install required for the
-        web cut. You can still download an OTIO package for FilmCraft desktop if you want.
+        web cut. You can also download your clips and timeline if you want.
       </>
     ),
   },
@@ -210,7 +210,7 @@ const FAQ_DE = [
           Editor
         </Link>
         . Dort findest du Bins, Timeline und Wiedergabe auf der Seite — keine separate Installation nötig
-        für den Schnitt im Web. Wenn du möchtest, kannst du zusätzlich ein OTIO-Paket für FilmCraft am Desktop
+        für den Schnitt im Web. Wenn du möchtest, kannst du zusätzlich deine Clips und die Timeline
         herunterladen.
       </>
     ),
@@ -328,7 +328,7 @@ const FAQ_FR = [
           l’éditeur
         </Link>
         . Tu disposes de bins, d’une timeline et de la lecture sur la page — aucune installation nécessaire pour
-        le montage web. Tu peux aussi télécharger un paquet OTIO pour FilmCraft sur ordinateur si tu le souhaites.
+        le montage web. Tu peux aussi télécharger tes clips et la timeline si tu le souhaites.
       </>
     ),
   },
@@ -445,7 +445,7 @@ const FAQ_ES = [
           el editor
         </Link>
         . Tienes bins, timeline y reproducción en la página — sin instalar nada para el montaje web. También puedes
-        descargar un paquete OTIO para FilmCraft de escritorio si lo quieres.
+        descargar tus clips y la línea de tiempo si lo quieres.
       </>
     ),
   },

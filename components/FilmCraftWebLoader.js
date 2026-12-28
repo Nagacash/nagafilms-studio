@@ -18,7 +18,7 @@ export default function FilmCraftWebLoader({
   className = '',
   projectId,
   assets = [],
-  /** receives window.filmcraft once the editor is ready */
+  /** receives { api: window.filmcraft, frame } once the editor is ready */
   apiRef,
   /** workspace = fill parent height (editor page); compact = short banner only */
   variant = 'workspace',
@@ -48,7 +48,7 @@ export default function FilmCraftWebLoader({
           timer = setTimeout(r, 250);
         });
       }
-      throw new Error('FilmCraft web did not become ready (WASM load timeout)');
+      throw new Error('Naga Film Editor did not become ready (WASM load timeout)');
     }
 
     async function runImport() {
@@ -63,7 +63,7 @@ export default function FilmCraftWebLoader({
       try {
         const api = await waitForApi(iframe.contentWindow);
         if (cancelled) return;
-        if (apiRef) apiRef.current = api;
+        if (apiRef) apiRef.current = { api, frame: iframe.contentWindow };
         // onLoad can fire twice; claim the key before importing or clips are added twice
         if (assetKey === importedKey.current) return;
         importedKey.current = assetKey;

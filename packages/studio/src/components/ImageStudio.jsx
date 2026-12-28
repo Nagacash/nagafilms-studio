@@ -724,7 +724,7 @@ export default function ImageStudio({
         body: JSON.stringify({ generationIds }),
       });
       const data = await res.json();
-      if (!res.ok) throw new Error(data.error || "Could not create FilmCraft project");
+      if (!res.ok) throw new Error(data.error || "Could not create the editor project");
       const projectId = data.project?.id;
       if (projectId) {
         window.location.href = `/editor/${projectId}`;
@@ -732,7 +732,7 @@ export default function ImageStudio({
       }
       throw new Error("No project id returned");
     } catch (err) {
-      setFilmCraftError(err.message || "FilmCraft handoff failed");
+      setFilmCraftError(err.message || "Could not open Naga Film Editor");
     } finally {
       setFilmCraftBusy(false);
     }
@@ -1256,7 +1256,7 @@ export default function ImageStudio({
                       <path d="M4 21c0-4 4-6 8-6s8 2 8 6" />
                     </svg>
                   </button>
-                  <DownloadMenu url={entry.url} filename={`muapi-${entry.id || idx}`} />
+                  <DownloadMenu url={entry.url} filename={`naga-films-${entry.id || idx}`} />
                   {!historyItems && (
                     <GalleryDeleteButton
                       onClick={(e) => {
@@ -1347,7 +1347,7 @@ export default function ImageStudio({
               onClick={createFilmCraftProject}
               className="rounded-xl bg-accent px-4 py-1.5 text-xs font-bold text-black disabled:opacity-50"
             >
-              {filmCraftBusy ? "Creating…" : "Edit in FilmCraft"}
+              {filmCraftBusy ? "Creating…" : "Edit in Naga Film Editor"}
             </button>
           )}
           {motionEnabled && (

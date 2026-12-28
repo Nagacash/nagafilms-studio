@@ -1334,7 +1334,7 @@ export default function VideoStudio({
         body: JSON.stringify({ generationIds }),
       });
       const data = await res.json();
-      if (!res.ok) throw new Error(data.error || "Could not create FilmCraft project");
+      if (!res.ok) throw new Error(data.error || "Could not create the editor project");
       const projectId = data.project?.id;
       if (projectId) {
         window.location.href = `/editor/${projectId}`;
@@ -1342,7 +1342,7 @@ export default function VideoStudio({
       }
       throw new Error("No project id returned");
     } catch (err) {
-      setFilmCraftError(err.message || "FilmCraft handoff failed");
+      setFilmCraftError(err.message || "Could not open Naga Film Editor");
     } finally {
       setFilmCraftBusy(false);
     }
@@ -1453,7 +1453,7 @@ export default function VideoStudio({
                         <line x1="3" y1="21" x2="10" y2="14" />
                       </svg>
                     </button>
-                    <DownloadMenu kind="video" url={entry.url} filename={`video-${entry.id || idx}`} />
+                    <DownloadMenu kind="video" url={entry.url} filename={`naga-films-${entry.id || idx}`} />
                     {isSeedance2 && (
                       <button
                         type="button"
@@ -1545,7 +1545,7 @@ export default function VideoStudio({
               onClick={createFilmCraftProject}
               className="rounded-xl bg-accent px-4 py-1.5 text-xs font-bold text-black disabled:opacity-50"
             >
-              {filmCraftBusy ? "Creating…" : "Edit in FilmCraft"}
+              {filmCraftBusy ? "Creating…" : "Edit in Naga Film Editor"}
             </button>
           )}
           {motionEnabled && (

@@ -43,7 +43,7 @@ export default async function EditorListPage() {
               <h1 className="text-3xl font-black tracking-tight">Naga Film Editor</h1>
               <p className="mt-2 text-sm text-white/45">
                 Timeline editing in the browser. Send clips from Image or Video Studio,
-                then cut here — or download an OTIO package for FilmCraft desktop.
+                then cut here — or download your clips and timeline.
               </p>
             </div>
           </div>
@@ -75,7 +75,7 @@ export default async function EditorListPage() {
         {enabled && session?.user?.id && !error && projects.length === 0 && (
           <p className="rounded-md border border-dashed border-white/15 px-4 py-10 text-center text-sm text-white/40">
             No projects yet. In Image or Video Studio, select clips and click Edit in
-            FilmCraft.
+            Naga Film Editor.
           </p>
         )}
 

@@ -38,7 +38,8 @@ export default function EditorDetailClient({ initialProject, initialAssets }) {
     setError('');
     try {
       if (!editorApi.current) throw new Error('The editor is still loading. Try again in a moment.');
-      const bytes = await exportCut(editorApi.current);
+      const { api, frame } = editorApi.current;
+      const bytes = await exportCut(api, { frame });
       const url = URL.createObjectURL(new Blob([bytes], { type: 'video/mp4' }));
       const link = document.createElement('a');
       link.href = url;
@@ -148,12 +149,12 @@ export default function EditorDetailClient({ initialProject, initialAssets }) {
             <h2 className="text-sm font-bold text-white">Cut in the browser</h2>
             <p className="mt-2 text-[13px] leading-relaxed text-white/50">
               Naga Film Editor is built in — timeline, bins, and playback on this page.
-              Clips from Studio land here when you use Edit in FilmCraft.
+              Clips from Studio land here when you use Edit in Naga Film Editor.
             </p>
             <ul className="mt-3 space-y-1.5 text-[12px] text-white/40">
               <li>· Trim and arrange on the timeline</li>
               <li>· Drop more media onto the canvas</li>
-              <li>· Download OTIO zip for desktop FilmCraft if you need it</li>
+              <li>· Download your clips and timeline if you need them</li>
             </ul>
           </div>
 
@@ -179,7 +180,7 @@ export default function EditorDetailClient({ initialProject, initialAssets }) {
               onClick={downloadPackage}
               className="rounded-md border border-white/15 px-3 py-2 text-left text-xs text-white/80 hover:border-[#00ff88]/40"
             >
-              Download package
+              Download clips and timeline
             </button>
             <button
               type="button"
