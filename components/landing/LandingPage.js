@@ -13,6 +13,7 @@ import { CREDIT_PACKS } from '@/lib/packs';
 import { getPostsByLocale } from '@/lib/blog/posts';
 import { SHOWCASE_STILLS } from '../../packages/studio/src/showcase.js';
 import { COPY, STUDIO_HREFS } from '@/lib/landing/copy';
+import CopyUrl from '@/components/landing/CopyUrl';
 import LanguageSwitch from '@/components/landing/LanguageSwitch';
 
 const URBAN_IDS = ['s9', 's10', 's11', 's12', 's13', 's14'];
@@ -39,9 +40,10 @@ const TICKER = Object.fromEntries(
   ]),
 );
 
-const NAV_LINK = 'hidden text-[13px] font-semibold text-white/70 hover:text-[#bef264] sm:inline';
+const NAV_LINK = 'hidden text-[13px] font-semibold text-white/70 hover:text-[#bef264] lg:inline';
 const BTN_OUTLINE_LIME =
   'inline-flex rounded-xl border border-[#bef264]/30 bg-[#bef264]/10 px-5 py-3 text-[12px] font-bold uppercase tracking-[0.08em] text-[#bef264] transition-colors hover:bg-[#bef264]/20';
+const MCP_URL = 'https://mcp.naga-films.com/mcp';
 const EYEBROW = 'text-[11px] font-semibold uppercase tracking-[0.2em] text-[#bef264]/70';
 
 /** Full landing page. `lang` picks the copy set (see lib/landing/copy.js). */
@@ -76,7 +78,7 @@ export default function LandingPage({ lang = 'en' }) {
       <header className="absolute inset-x-0 top-9 z-20 mx-auto flex max-w-6xl items-center justify-between px-6 py-6">
         <div className="flex items-center gap-3">
           <img src="/assets/NAGA_round.png" alt="Naga Films" width={36} height={36} className="h-9 w-9 object-contain drop-shadow-[0_0_12px_rgba(0,0,0,0.6)]" />
-          <span className="text-sm font-bold tracking-tight drop-shadow-[0_1px_8px_rgba(0,0,0,0.7)]">
+          <span className="hidden whitespace-nowrap text-sm font-bold tracking-tight drop-shadow-[0_1px_8px_rgba(0,0,0,0.7)] sm:inline">
             NAGA FILMS <span className="font-medium text-white/50">Studio</span>
           </span>
         </div>
@@ -114,10 +116,10 @@ export default function LandingPage({ lang = 'en' }) {
           <p className="mb-5 animate-fade-in-up text-[11px] font-semibold uppercase tracking-[0.25em] text-[#bef264]/80">
             {t.hero.eyebrow}
           </p>
-          <h1 className="max-w-3xl animate-fade-in-up text-4xl font-black leading-[1.05] tracking-tight [animation-delay:80ms] md:text-6xl">
+          <h1 className="max-w-4xl animate-fade-in-up text-4xl font-black leading-[1.05] tracking-tight [animation-delay:80ms] md:text-6xl">
             {t.hero.h1a}
             <br />
-            <span className="text-white/40">{t.hero.h1b}</span>
+            <span className="text-white/75">{t.hero.h1b}</span>
           </h1>
           <p className="mt-7 max-w-lg animate-fade-in-up text-[15px] leading-relaxed text-white/55 [animation-delay:160ms]">
             {t.hero.lead}
@@ -145,6 +147,11 @@ export default function LandingPage({ lang = 'en' }) {
               </Link>
               <p className="mt-2 max-w-[14rem] text-[11px] leading-snug text-white/40">{t.hero.ctaSecondaryNote}</p>
             </div>
+          </div>
+
+          <div className="mt-6 max-w-md animate-fade-in-up rounded-xl border border-white/10 bg-black/50 px-4 py-3 backdrop-blur-sm [animation-delay:320ms]">
+            <a href="#mcp" className="mb-1.5 block text-[11px] font-semibold text-white/50 hover:text-[#bef264]">{t.mcp.title} →</a>
+            <CopyUrl url={MCP_URL} lang={lang} />
           </div>
         </div>
       </section>
@@ -192,7 +199,7 @@ export default function LandingPage({ lang = 'en' }) {
       </section>
 
       {/* packs */}
-      <section id="packs" className="relative z-10 border-t border-white/[0.06] py-24">
+      <section id="packs" className="glow relative z-10 border-t border-white/[0.06] py-24">
         <div className="mx-auto max-w-6xl px-6">
           <p className={EYEBROW}>{t.packs.eyebrow}</p>
           <h2 className="mt-3 text-2xl font-bold tracking-tight md:text-3xl">{t.packs.title}</h2>
@@ -360,7 +367,7 @@ export default function LandingPage({ lang = 'en' }) {
       <LandingBlogSection postsByLocale={BLOG_POSTS} />
 
       {/* studios */}
-      <section id="capabilities" className="relative z-10 border-t border-white/[0.06] py-24">
+      <section id="capabilities" className="glow relative z-10 border-t border-white/[0.06] py-24">
         <div className="mx-auto max-w-6xl px-6">
           <p className={EYEBROW}>{t.studiosSection.eyebrow}</p>
           <h2 className="mt-3 text-2xl font-bold tracking-tight md:text-3xl">{t.studiosSection.title}</h2>
@@ -415,7 +422,9 @@ export default function LandingPage({ lang = 'en' }) {
               </ol>
               <div className="mt-8 rounded-xl border border-white/10 bg-[#080808] px-5 py-4">
                 <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-white/30">{t.mcp.serverLabel}</p>
-                <code className="mt-2 block break-all font-mono text-[14px] text-[#bef264]">https://mcp.naga-films.com/mcp</code>
+                <div className="mt-2">
+                  <CopyUrl url={MCP_URL} lang={lang} />
+                </div>
               </div>
             </div>
 
@@ -491,7 +500,7 @@ export default function LandingPage({ lang = 'en' }) {
       <section className="relative z-10 min-h-[28rem] overflow-hidden border-t border-white/[0.06] py-28">
         <div className="pointer-events-none absolute inset-0">
           <LandingShowreel blur className="h-full w-full object-cover object-top" />
-          <div className="absolute inset-0 bg-[#0a0812]/65" />
+          <div className="glow absolute inset-0 z-0 bg-[#0a0812]/65" />
         </div>
         <div className="relative mx-auto max-w-6xl px-6 text-center">
           <img src="/assets/NAGA_round.png" alt="" width={56} height={56} className="mx-auto mb-8 h-14 w-14 object-contain opacity-90" />

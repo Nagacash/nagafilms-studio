@@ -170,3 +170,19 @@ body {
   .ticker:hover .ticker-track, .ticker:focus-within .ticker-track { animation-play-state: paused; }
 }
 @keyframes ticker { to { transform: translateX(-50%); } }
+
+/* Grainy lime-to-violet glow behind a landing section. The host needs its own stacking context. */
+.glow::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.07'/%3E%3C/svg%3E"),
+    radial-gradient(60% 55% at 15% 20%, rgba(190, 242, 100, 0.16), transparent 70%),
+    radial-gradient(55% 60% at 85% 35%, rgba(139, 92, 246, 0.24), transparent 70%),
+    radial-gradient(50% 45% at 55% 90%, rgba(236, 72, 153, 0.12), transparent 70%);
+  /* Fade the edges so the colour never ends in a hard line. */
+  mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent);
+}
