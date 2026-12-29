@@ -9,7 +9,7 @@ import { clientKey, rateLimit, tooMany } from '@/lib/rate-limit';
 const bodySchema = z.object({
   email: z.string().email(),
   password: z.string().min(8).max(128),
-  name: z.string().min(1).max(120).optional(),
+  name: z.string().trim().max(120).optional(), // the form sends "" when left blank
   source: z.string().max(100).optional(),
 });
 
