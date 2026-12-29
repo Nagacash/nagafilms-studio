@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { auth } from '@/lib/auth';
 import { rateLimit, tooMany } from '@/lib/rate-limit';
-import { analyzeFrames } from '@/lib/style-studio/analyze';
+import { analyzeFrames, keyProvider } from '@/lib/style-studio/analyze';
 import { analyzeSchema } from '@/lib/style-studio/validation';
 
 export const runtime = 'nodejs';
@@ -11,7 +11,13 @@ export async function POST(req) {
   const session = await auth();
   if (!session?.user?.id) return NextResponse.json({ error: 'Login required' }, { status: 401 });
 
-  const apiKey = process.env.OPENROUTER_API_KEY;
+  // The visitor's own key is used for this request only: never stored or logged.
+  const ownKey = req.headers.get('x-ai-key')?.trim();
+  const provider = ownKey ? keyProvider(ownKey) : undefined;
+  if (provider === null) {
+    return NextResponse.json({ error: 'That does not look like an OpenRouter or OpenAI key' }, { status: 400 });
+  }
+  const apiKey = ownKey || process.env.OPENROUTER_API_KEY;
   if (!apiKey) return NextResponse.json({ error: 'Style analysis is not set up' }, { status: 503 });
 
   // 10 an hour per user: the free model has one daily limit shared by everyone.
@@ -24,6 +30,7 @@ export async function POST(req) {
   try {
     const card = await analyzeFrames(parsed.data.frames, parsed.data.duration, {
       apiKey,
+      provider,
       model: process.env.OPENROUTER_VIDEO_MODEL || undefined,
     });
     return NextResponse.json({ card });

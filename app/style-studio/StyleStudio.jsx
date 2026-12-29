@@ -52,10 +52,10 @@ const input = 'w-full rounded-md border border-white/10 bg-black px-3 py-2 text-
 const button =
   'rounded-full bg-[#bef264] px-4 py-2 text-sm font-semibold text-black disabled:opacity-40';
 
-async function api(url, method = 'GET', body) {
+async function api(url, method = 'GET', body, ownKey) {
   const res = await fetch(url, {
     method,
-    headers: { 'Content-Type': 'application/json' },
+    headers: { 'Content-Type': 'application/json', ...(ownKey && { 'x-ai-key': ownKey }) },
     body: body ? JSON.stringify(body) : undefined,
   });
   const data = await res.json().catch(() => ({}));
@@ -75,6 +75,26 @@ export default function StyleStudio({ editorEnabled }) {
   const [done, setDone] = useState(NONE); // shot key -> { requestId, url }, no url while rendering
   const [busy, setBusy] = useState('');
   const [error, setError] = useState('');
+  const [ownKey, setOwnKey] = useState('');
+
+  // Kept for this tab only, so it is gone when the tab closes.
+  useEffect(() => {
+    try {
+      setOwnKey(sessionStorage.getItem('style-studio-ai-key') || '');
+    } catch {
+      // blocked storage: the key stays in memory
+    }
+  }, []);
+
+  function changeKey(value) {
+    setOwnKey(value);
+    try {
+      if (value) sessionStorage.setItem('style-studio-ai-key', value);
+      else sessionStorage.removeItem('style-studio-ai-key');
+    } catch {
+      // blocked storage
+    }
+  }
 
   // Submitted shots are paid for, so they survive a reload of this browser.
   useEffect(() => {
@@ -147,7 +167,7 @@ export default function StyleStudio({ editorEnabled }) {
       for (let i = results.length; i < files.length; i++) {
         setBusy(`Analysing clip ${i + 1} of ${files.length}`);
         const sample = await sampleFrames(files[i]);
-        results.push((await api('/api/style-studio/analyze', 'POST', sample)).card);
+        results.push((await api('/api/style-studio/analyze', 'POST', sample, ownKey.trim())).card);
         setAnalyzed([...results]);
       }
       const saved = await api('/api/style-studio/cards', 'POST', {
@@ -212,8 +232,8 @@ export default function StyleStudio({ editorEnabled }) {
       <section className={box}>
         <h2 className="mb-2 font-semibold">1. Reference clips</h2>
         <p className="mb-3 text-xs text-white/45">
-          3 to 5 clips. They stay on your device: only 8 still frames from each are sent to a free third-party AI
-          model, which may keep or train on them. Only use clips you may share. Free.
+          3 to 5 clips. They stay on your device: only 8 still frames from each are sent to a third-party AI model,
+          which may keep or train on them. Only use clips you may share. Free, unless you add your own key below.
         </p>
         <input
           type="file"
@@ -231,6 +251,23 @@ export default function StyleStudio({ editorEnabled }) {
           value={name}
           onChange={(e) => setName(e.target.value)}
         />
+        <details className="mb-3 text-xs text-white/45">
+          <summary className="cursor-pointer">Free models busy? Use your own OpenRouter or OpenAI key (optional)</summary>
+          <input
+            type="password"
+            autoComplete="off"
+            className={`${input} mt-2`}
+            aria-label="Your OpenRouter or OpenAI key"
+            placeholder="sk-or-... (OpenRouter) or sk-... (OpenAI)"
+            value={ownKey}
+            onChange={(e) => changeKey(e.target.value)}
+          />
+          <p className="mt-2">
+            Analysis then uses a small paid model (Mistral through OpenRouter, or GPT through OpenAI), billed to your
+            account. Your key is sent with the request, not saved on our server, and forgotten when you close this tab.
+            Give it a spending limit.
+          </p>
+        </details>
         <button className={button} disabled={Boolean(busy) || files.length === 0} onClick={analyze}>
           Make style card
         </button>
