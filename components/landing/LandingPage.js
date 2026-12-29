@@ -8,7 +8,8 @@ import LandingShowcaseClip from '@/components/LandingShowcaseClip';
 import { SHOWCASE_CLIPS } from '@/lib/showcase-clips';
 import BlogNavLink from '@/components/blog/BlogNavLink';
 import LandingBlogSection from '@/components/blog/LandingBlogSection';
-import { LOCALES, blogPath } from '@/lib/blog/config';
+import { LOCALES, blogPath, SITE_URL, LOGO_URL } from '@/lib/blog/config';
+import { CREDIT_PACKS } from '@/lib/packs';
 import { getPostsByLocale } from '@/lib/blog/posts';
 import { SHOWCASE_STILLS } from '../../packages/studio/src/showcase.js';
 import { COPY, STUDIO_HREFS } from '@/lib/landing/copy';
@@ -49,10 +50,28 @@ export default function LandingPage({ lang = 'en' }) {
   const studios = t.studios.map((s, i) => ({ ...s, href: STUDIO_HREFS[i] }));
   const year = new Date().getFullYear();
 
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      { '@type': 'Organization', '@id': `${SITE_URL}/#org`, name: 'Naga Films', url: SITE_URL, logo: LOGO_URL },
+      {
+        '@type': 'SoftwareApplication',
+        name: 'Naga Films Studio',
+        url: SITE_URL,
+        applicationCategory: 'MultimediaApplication',
+        operatingSystem: 'Web',
+        description: `${t.hero.h1a} ${t.hero.h1b}`,
+        publisher: { '@id': `${SITE_URL}/#org` },
+        offers: CREDIT_PACKS.map((p) => ({ '@type': 'Offer', name: `${p.name} (${p.credits} credits)`, price: p.priceEur, priceCurrency: 'EUR', url: `${SITE_URL}/credits` })),
+      },
+    ],
+  };
+
   return (
     <main className="min-h-screen bg-[#050505] text-white antialiased overflow-x-hidden">
       <UpdatesTicker items={TICKER[lang] || TICKER.en} />
 
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
       {/* nav — floats over hero */}
       <header className="absolute inset-x-0 top-9 z-20 mx-auto flex max-w-6xl items-center justify-between px-6 py-6">
         <div className="flex items-center gap-3">
@@ -95,7 +114,7 @@ export default function LandingPage({ lang = 'en' }) {
           <p className="mb-5 animate-fade-in-up text-[11px] font-semibold uppercase tracking-[0.25em] text-[#bef264]/80">
             {t.hero.eyebrow}
           </p>
-          <h1 className="max-w-3xl animate-fade-in-up text-5xl font-black leading-[1.02] tracking-tight [animation-delay:80ms] md:text-7xl">
+          <h1 className="max-w-3xl animate-fade-in-up text-4xl font-black leading-[1.05] tracking-tight [animation-delay:80ms] md:text-6xl">
             {t.hero.h1a}
             <br />
             <span className="text-white/40">{t.hero.h1b}</span>
@@ -198,7 +217,8 @@ export default function LandingPage({ lang = 'en' }) {
             ))}
           </div>
 
-          <p className="mt-8 max-w-2xl text-[13px] leading-relaxed text-white/35">{t.packs.footnote}</p>
+          <p className="mt-8 max-w-2xl text-[13px] leading-relaxed text-white/55">{t.packs.estimateNote}</p>
+          <p className="mt-3 max-w-2xl text-[13px] leading-relaxed text-white/35">{t.packs.footnote}</p>
 
           <Link href="/credits" className="mt-8 inline-flex rounded-xl bg-[#bef264] px-6 py-3 text-sm font-bold text-black hover:bg-[#d9f99d]">
             {t.packs.cta}

@@ -1,6 +1,7 @@
 import { errorText } from "./displayText.js";
 import { getModelById, getVideoModelById, getI2IModelById, getI2VModelById, getV2VModelById, getLipSyncModelById } from './models.js';
 import { emitWalletUpdate, parseNagaWalletPayload } from './walletEvents.js';
+import { shrinkVideo } from './shrinkVideo.js';
 
 const BASE_URL = typeof window !== 'undefined' ? '/api' : 'https://api.muapi.ai';
 /** Browser: /api/v1 → middleware rewrites to api.muapi.ai (NOT /api/api/v1 — that path is only for legacy double-api proxy). */
@@ -260,7 +261,8 @@ export async function processLipSync(apiKey, params) {
     return submitAndPoll(endpoint, payload, apiKey, params.onRequestId, 900);
 }
 
-export function uploadFile(apiKey, file, onProgress) {
+export async function uploadFile(apiKey, original, onProgress) {
+    const file = await shrinkVideo(original);
     return new Promise((resolve, reject) => {
         const url = `${V1_URL}/upload_file`;
         const formData = new FormData();
@@ -301,7 +303,9 @@ export function uploadFile(apiKey, file, onProgress) {
                 } catch (e) {
                     // fallback to statusText
                 }
-                reject(new Error(`File upload failed: ${xhr.status} - ${errorText(detail)}`));
+                reject(new Error(xhr.status === 413
+                    ? 'File is too large to upload. Keep it under 4 MB.'
+                    : `File upload failed: ${xhr.status} - ${errorText(detail)}`));
             }
         };
 

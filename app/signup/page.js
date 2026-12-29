@@ -5,6 +5,15 @@ import Link from 'next/link';
 import { signIn, useSession } from 'next-auth/react';
 import { useRouter } from 'next/navigation';
 
+/** Where this visit came from: utm_source of the first page loaded, else the referring site. No cookie or storage. */
+function signupSource() {
+  const first = performance.getEntriesByType('navigation')[0]?.name || window.location.href;
+  const utm = new URL(first).searchParams.get('utm_source');
+  if (utm) return utm.slice(0, 100);
+  const host = document.referrer ? new URL(document.referrer).hostname : '';
+  return host && host !== window.location.hostname ? host.slice(0, 100) : 'direct';
+}
+
 export default function SignupPage() {
   const router = useRouter();
   const { update } = useSession();
@@ -21,7 +30,7 @@ export default function SignupPage() {
     const res = await fetch('/api/auth/signup', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ name, email, password }),
+      body: JSON.stringify({ name, email, password, source: signupSource() }),
     });
     const data = await res.json().catch(() => ({}));
     if (!res.ok) {

@@ -241,6 +241,14 @@ async function main() {
   `;
   await sql`CREATE INDEX IF NOT EXISTS style_cards_user_updated_idx ON style_cards (user_id, updated_at DESC)`;
 
+  await sql`
+    CREATE TABLE IF NOT EXISTS signup_sources (
+      user_id uuid PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+      source text NOT NULL,
+      created_at timestamptz NOT NULL DEFAULT now()
+    )
+  `;
+
   console.log('Migration complete');
 }
 

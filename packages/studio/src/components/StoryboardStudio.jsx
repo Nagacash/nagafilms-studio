@@ -63,13 +63,13 @@ const WORKFLOW_STEPS = [
   },
   {
     n: "02",
-    title: "Generate library",
-    body: "Persistent character identities across every episode.",
+    title: "Add episode",
+    body: "Use Manual add. Everything else builds on an episode.",
   },
   {
     n: "03",
-    title: "Generate shots",
-    body: "Frame-by-frame boards across episodes and scenes.",
+    title: "Library + shots",
+    body: "Character identities, then frame-by-frame boards.",
   },
   {
     n: "04",
@@ -406,6 +406,7 @@ export default function StoryboardStudio({ apiKey }) {
   const [addDescription, setAddDescription] = useState("");
   const pollBusyRef = useRef(false);
   const heroFilmstripRef = useRef(null);
+  const shownFailureRef = useRef(null);
 
   const selected = useMemo(
     () => projects.find((p) => String(p.id) === String(selectedId)) || project,
@@ -517,6 +518,13 @@ export default function StoryboardStudio({ apiKey }) {
         setShots(flat.length ? flat : nested);
         setCharacters(extractLibraryCharacters(library));
         setPdfStatus(pdf);
+        const failure = proj?.naga?.lastFailure;
+        if (failure && shownFailureRef.current !== failure.id) {
+          shownFailureRef.current = failure.id;
+          setError(
+            `${failure.step} failed: ${failure.message} (${failure.refundedCredits} credits returned)`,
+          );
+        }
         setProjects((prev) =>
           prev.map((p) =>
             String(p.id) === String(id)

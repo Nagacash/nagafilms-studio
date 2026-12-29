@@ -23,7 +23,7 @@ const geist = Geist({
 
 // Share tags must show the public domain, not the Vercel address. NEXT_PUBLIC_APP_URL
 // is left alone because Stripe and webhooks use it.
-const SOCIAL_IMAGE = '/assets/a93d164450bb4867af3a4af58d3c1470.png';
+const SOCIAL_IMAGE = '/og';
 
 export const viewport = {
   width: 'device-width',
@@ -51,8 +51,8 @@ export const metadata = {
     images: [
       {
         url: SOCIAL_IMAGE,
-        width: 1024,
-        height: 1024,
+        width: 1200,
+        height: 630,
         alt: 'Naga Films Studio — generative production stack',
       },
     ],

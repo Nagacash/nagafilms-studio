@@ -44,6 +44,8 @@ export async function POST(req) {
     }
 
     const { model, prompt, params = {} } = parsed.data;
+    // submitImageGeneration lets params.endpoint override the model; only the priced model may run.
+    delete params.endpoint;
     let costCredits;
     try {
       costCredits = await estimateImageCredits({ model, params });

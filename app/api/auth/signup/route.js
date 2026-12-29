@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import bcrypt from 'bcryptjs';
 import { z } from 'zod';
-import { eq } from 'drizzle-orm';
+import { eq, sql } from 'drizzle-orm';
 import { getDb, schema } from '@/lib/db';
 import { resolveRole } from '@/lib/admin';
 import { clientKey, rateLimit, tooMany } from '@/lib/rate-limit';
@@ -10,6 +10,7 @@ const bodySchema = z.object({
   email: z.string().email(),
   password: z.string().min(8).max(128),
   name: z.string().min(1).max(120).optional(),
+  source: z.string().max(100).optional(),
 });
 
 export async function POST(req) {
@@ -53,6 +54,15 @@ export async function POST(req) {
       .insert(schema.creditWallets)
       .values({ userId: user.id, balance: 0 })
       .onConflictDoNothing();
+
+    // Attribution must never block a signup (e.g. before the migration has run).
+    try {
+      await db.execute(
+        sql`INSERT INTO signup_sources (user_id, source) VALUES (${user.id}, ${parsed.data.source || 'direct'}) ON CONFLICT DO NOTHING`,
+      );
+    } catch (err) {
+      console.warn('[signup] source not saved', err.message);
+    }
 
     return NextResponse.json({ user }, { status: 201 });
   } catch (err) {

@@ -1,0 +1,19 @@
+# Naga Films Studio
+
+> AI video and image studio with 200+ models, in the browser. One-time credit packs, no subscription, no API key. Built in Hamburg for our own feature film.
+
+## Studios
+Seven studios (Image, Video, Cinema, Lip Sync, Storyboard, Marketing, Motion & VFX) and a timeline editor (Naga Film Editor).
+
+## Pricing
+One-time packs: Starter 9 € (500 credits), Creator 15 € (1,000), Pro 59 € (5,000). Failed generations restore credits.
+500 credits is about 100 Nano Banana images or six 5-second Kling 2.5 Turbo Pro clips.
+
+## Links
+- [Home](https://www.naga-films.com/)
+- [Credit packs](https://www.naga-films.com/credits)
+- [Blog](https://www.naga-films.com/blog)
+- [Terms](https://www.naga-films.com/terms)
+- [Privacy](https://www.naga-films.com/policy)
+- [Impressum](https://www.naga-films.com/impressum)
+- MCP server for Claude: https://mcp.naga-films.com/mcp

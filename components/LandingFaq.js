@@ -478,12 +478,32 @@ const FAQ_ES = [
 
 const FAQ_BY_LANG = { en: FAQ_EN, de: FAQ_DE, fr: FAQ_FR, es: FAQ_ES };
 
+/** Plain text of an FAQ answer (string or JSX), for JSON-LD. */
+function textOf(node) {
+  if (node == null || typeof node === 'boolean') return '';
+  if (typeof node !== 'object') return String(node);
+  if (Array.isArray(node)) return node.map(textOf).join('');
+  const inner = textOf(node.props?.children);
+  return ['li', 'p', 'ol', 'ul', 'br'].includes(node.type) ? ` ${inner} ` : inner;
+}
+
 export default function LandingFaq({ lang = 'en' }) {
   const items = FAQ_BY_LANG[lang] || FAQ_EN;
   const [open, setOpen] = useState(0);
 
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: items.map(({ q, a }) => ({
+      '@type': 'Question',
+      name: q,
+      acceptedAnswer: { '@type': 'Answer', text: textOf(a).replace(/\s+/g, ' ').trim() },
+    })),
+  };
+
   return (
     <div className="divide-y divide-white/[0.06] rounded-xl border border-white/[0.07] bg-[#080808]">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
       {items.map((item, i) => {
         const isOpen = open === i;
         return (
