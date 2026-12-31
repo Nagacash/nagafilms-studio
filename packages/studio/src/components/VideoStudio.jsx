@@ -1574,7 +1574,7 @@ export default function VideoStudio({
       <div className="relative shrink-0 my-3 lg:my-0 w-full max-w-[95%] z-40 animate-fade-in-up lg:static lg:order-1 lg:w-[400px] lg:max-w-none lg:shrink-0 lg:h-full lg:p-3 lg:pr-0" style={{ animationDelay: "0.2s" }}>
         <div className="w-full rounded-[1.75rem] border border-white/10 bg-[var(--bg-panel)]/90 p-4 flex flex-col gap-3 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.9),inset_0_1px_0_rgba(255,255,255,0.06)] backdrop-blur-2xl lg:h-full lg:justify-between">
           <StudioSpecStrip label="Video" items={[selectedModelName, selectedAr, selectedDuration ? `${selectedDuration}s` : null, selectedResolution]} />
-          <div className="flex items-center gap-2 px-1 lg:flex-wrap lg:items-start">
+          <div className="flex flex-wrap items-center gap-2 px-1 lg:items-start">
             {/* Pick a generated image from Image studio */}
             <div className="relative flex items-center">
               <button
@@ -1842,7 +1842,7 @@ export default function VideoStudio({
             </div>
 
             {/* Prompt textarea */}
-            <div className="relative flex-1 flex flex-col gap-1 lg:order-last lg:basis-full lg:rounded-2xl lg:bg-white/[0.03] lg:p-3 lg:ring-1 lg:ring-white/5">
+            <div className="relative order-last basis-full flex flex-col gap-1 lg:rounded-2xl lg:bg-white/[0.03] lg:p-3 lg:ring-1 lg:ring-white/5">
               {atQuery !== null && (
                 <div className="absolute left-0 bottom-full mb-2 z-50 w-[min(92vw,20rem)] max-h-48 overflow-y-auto rounded-xl border border-white/10 bg-[#0a0a0a]/95 p-1.5 shadow-2xl backdrop-blur-xl">
                   {atMatches.length > 0 ? (
