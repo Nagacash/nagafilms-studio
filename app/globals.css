@@ -157,6 +157,7 @@ body {
 .blog-prose blockquote { border-left: 2px solid #bef264; padding-left: 1rem; color: rgb(255 255 255 / 0.6); }
 .blog-prose code { background: rgb(255 255 255 / 0.08); border-radius: 4px; padding: 0.1em 0.35em; font-size: 0.9em; }
 .blog-prose img { border-radius: 0.75rem; }
+.blog-prose video { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 0.75rem; background: #000; }
 .blog-prose hr { border-color: rgb(255 255 255 / 0.1); }
 
 /* landing updates ticker */
