@@ -382,7 +382,7 @@ export default function MarketingStudio({ apiKey, droppedFiles, onFilesHandled }
       <style>{SCROLLBAR_STYLE}</style>
       
       {/* ── MAIN CONTENT AREA ── */}
-      <div className="flex-1 overflow-y-auto custom-scrollbar p-6 pb-40">
+      <div className="flex-1 min-h-0 w-full overflow-y-auto custom-scrollbar p-6">
         <GalleryKeepBar entries={history} kind="video" />
         {history.length > 0 ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 animate-fade-in-up">
@@ -452,7 +452,7 @@ export default function MarketingStudio({ apiKey, droppedFiles, onFilesHandled }
       </div>
 
       {/* ── BOTTOM PROMPT BAR ── */}
-      <div style={{ animationDelay: "0.2s" }} className="absolute bottom-4 w-full max-w-[95%] lg:max-w-4xl z-40 animate-fade-in-up">
+      <div style={{ animationDelay: "0.2s" }} className="relative shrink-0 mt-3 w-full max-w-[95%] lg:max-w-4xl z-40 animate-fade-in-up">
         <div className="bg-[#0a0a0a]/80 backdrop-blur-3xl rounded-[1.75rem] border border-white/10 p-4 flex flex-col gap-2 shadow-2xl">
           {additionalImages.length > 0 && (
             <div className="flex items-center gap-1.5">

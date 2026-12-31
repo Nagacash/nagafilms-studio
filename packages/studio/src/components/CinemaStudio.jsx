@@ -733,7 +733,7 @@ export default function CinemaStudio({
     <div className="w-full h-full flex flex-col items-center justify-center bg-black relative overflow-hidden lg:flex-row lg:items-stretch lg:justify-start">
       
       {/* ── CENTRAL GALLERY AREA ── */}
-      <div className="flex-1 w-full max-w-7xl mx-auto overflow-y-auto custom-scrollbar pb-40 lg:pb-8 px-2 lg:order-2 lg:max-w-none lg:px-6">
+      <div className="flex-1 min-h-0 w-full max-w-7xl mx-auto overflow-y-auto custom-scrollbar pb-4 lg:pb-8 px-2 lg:order-2 lg:max-w-none lg:px-6">
         <GalleryKeepBar entries={history} kind="image" />
         {history.length > 0 ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 w-full pt-4 animate-fade-in-up">
@@ -850,7 +850,7 @@ export default function CinemaStudio({
       </div>
 
       {/* ── BOTTOM PROMPT BAR ── */}
-      <div className="absolute bottom-4 left-4 right-4 md:left-0 md:right-0 md:mx-auto md:max-w-[95%] lg:static lg:order-1 lg:mx-0 lg:w-[400px] lg:max-w-none lg:shrink-0 lg:h-full lg:p-3 lg:pr-0 z-30 transition-all duration-700 animate-fade-in-up">
+      <div className="relative shrink-0 my-3 lg:my-0 w-[calc(100%-2rem)] md:max-w-[95%] lg:static lg:order-1 lg:w-[400px] lg:max-w-none lg:shrink-0 lg:h-full lg:p-3 lg:pr-0 z-30 transition-all duration-700 animate-fade-in-up">
         <div className="bg-panel-bg/85 backdrop-blur-3xl border border-[#ffffff]/15 rounded-xl p-4 flex justify-between shadow-2xl shadow-[#ffffff]/5 items-end relative gap-2 lg:h-full lg:flex-col lg:items-stretch lg:rounded-[1.75rem]">
           <StudioSpecStrip label="Cinema" items={[settings.aspect_ratio, resolution]} />
           {/* Left Column */}

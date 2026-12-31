@@ -1383,7 +1383,7 @@ export default function VideoStudio({
       className="w-full h-full flex flex-col items-center justify-center bg-app-bg relative overflow-hidden lg:flex-row lg:items-stretch lg:justify-start"
     >
       {/* ── CENTRAL GALLERY AREA ── */}
-      <div className="flex-1 w-full max-w-7xl mx-auto overflow-y-auto custom-scrollbar pb-40 px-2 lg:order-2 lg:max-w-none lg:pb-8 lg:px-6 lg:pt-3">
+      <div className="flex-1 min-h-0 w-full max-w-7xl mx-auto overflow-y-auto custom-scrollbar pb-4 px-2 lg:order-2 lg:max-w-none lg:pb-8 lg:px-6 lg:pt-3">
         {(filmCraftEnabled || motionEnabled) && (filmCraftError || motionError) && (
           <p className="mt-4 text-center text-sm text-red-400">
             {filmCraftError || motionError}
@@ -1536,7 +1536,7 @@ export default function VideoStudio({
       </div>
 
       {handoffSelectEnabled && filmCraftSelected.size > 0 && (
-        <div className="absolute bottom-28 left-1/2 z-50 flex -translate-x-1/2 items-center gap-3 rounded-xl border border-accent/30 bg-black/85 px-4 py-2 shadow-xl backdrop-blur-md">
+        <div className="absolute top-3 left-1/2 z-50 flex -translate-x-1/2 items-center gap-3 rounded-xl border border-accent/30 bg-black/85 px-4 py-2 shadow-xl backdrop-blur-md">
           <span className="text-xs text-white/70">
             {filmCraftSelected.size} clip{filmCraftSelected.size === 1 ? "" : "s"} selected
           </span>
@@ -1571,7 +1571,7 @@ export default function VideoStudio({
       )}
 
       {/* ── BOTTOM PROMPT BAR ── */}
-      <div className="absolute bottom-4 w-full max-w-[95%] z-40 animate-fade-in-up lg:static lg:order-1 lg:w-[400px] lg:max-w-none lg:shrink-0 lg:h-full lg:p-3 lg:pr-0" style={{ animationDelay: "0.2s" }}>
+      <div className="relative shrink-0 my-3 lg:my-0 w-full max-w-[95%] z-40 animate-fade-in-up lg:static lg:order-1 lg:w-[400px] lg:max-w-none lg:shrink-0 lg:h-full lg:p-3 lg:pr-0" style={{ animationDelay: "0.2s" }}>
         <div className="w-full rounded-[1.75rem] border border-white/10 bg-[var(--bg-panel)]/90 p-4 flex flex-col gap-3 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.9),inset_0_1px_0_rgba(255,255,255,0.06)] backdrop-blur-2xl lg:h-full lg:justify-between">
           <StudioSpecStrip label="Video" items={[selectedModelName, selectedAr, selectedDuration ? `${selectedDuration}s` : null, selectedResolution]} />
           <div className="flex items-center gap-2 px-1 lg:flex-wrap lg:items-start">

@@ -774,7 +774,7 @@ export default function LipSyncStudio({
     <div className="w-full h-full flex flex-col items-center justify-center bg-app-bg relative overflow-hidden lg:flex-row lg:items-stretch lg:justify-start">
       
       {/* ── CENTRAL GALLERY AREA ── */}
-      <div className="flex-1 w-full max-w-7xl mx-auto overflow-y-auto custom-scrollbar pb-40 lg:pb-8 px-2 lg:order-2 lg:max-w-none lg:px-6">
+      <div className="flex-1 min-h-0 w-full max-w-7xl mx-auto overflow-y-auto custom-scrollbar pb-4 lg:pb-8 px-2 lg:order-2 lg:max-w-none lg:px-6">
         <GalleryKeepBar entries={history} kind="video" />
         {history.length > 0 ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 w-full pt-4 animate-fade-in-up">
@@ -874,7 +874,7 @@ export default function LipSyncStudio({
       </div>
 
       {/* ── BOTTOM PROMPT BAR ── */}
-      <div className="absolute bottom-4 w-full max-w-[95%] lg:static lg:order-1 lg:w-[400px] lg:max-w-none lg:shrink-0 lg:h-full lg:p-3 lg:pr-0 z-40 animate-fade-in-up" style={{ animationDelay: "0.2s" }}>
+      <div className="relative shrink-0 my-3 lg:my-0 w-full max-w-[95%] lg:static lg:order-1 lg:w-[400px] lg:max-w-none lg:shrink-0 lg:h-full lg:p-3 lg:pr-0 z-40 animate-fade-in-up" style={{ animationDelay: "0.2s" }}>
         <div className="w-full bg-[#0a0a0a]/80 backdrop-blur-3xl rounded-[1.75rem] border border-white/10 p-4 flex flex-col gap-2 shadow-2xl lg:h-full lg:justify-between">
           <StudioSpecStrip label="Lip sync" items={[selectedModelId, selectedResolution]} />
           {/* Mode toggle: segmented control */}

@@ -1184,7 +1184,7 @@ export default function ImageStudio({
     <div className="w-full h-full flex flex-col items-center justify-center bg-app-bg relative p-4 md:p-6 overflow-hidden">
       
       {/* ── CENTRAL GALLERY AREA ── */}
-      <div className="flex-1 w-full max-w-7xl mx-auto overflow-y-auto custom-scrollbar pb-40 lg:pb-32 px-2">
+      <div className="flex-1 min-h-0 w-full max-w-7xl mx-auto overflow-y-auto custom-scrollbar pb-4 px-2">
         {(filmCraftEnabled || motionEnabled) && (filmCraftError || motionError) && (
           <p className="mt-4 text-center text-sm text-red-400">
             {filmCraftError || motionError}
@@ -1297,7 +1297,7 @@ export default function ImageStudio({
             })}
           </div>
         ) : (
-          <div className="flex flex-col items-center justify-center h-full animate-fade-in-up transition-all duration-700 min-h-[50vh] pb-40">
+          <div className="flex flex-col items-center justify-center min-h-full animate-fade-in-up transition-all duration-700">
             <span className="mb-6 rounded-xl border border-white/10 bg-white/5 px-3 py-1 text-[11px] font-medium text-white/50">
               Image studio
             </span>
@@ -1339,7 +1339,7 @@ export default function ImageStudio({
       </div>
 
       {handoffSelectEnabled && filmCraftSelected.size > 0 && (
-        <div className="absolute bottom-28 left-1/2 z-50 flex -translate-x-1/2 items-center gap-3 rounded-xl border border-accent/30 bg-black/85 px-4 py-2 shadow-xl backdrop-blur-md">
+        <div className="absolute top-3 left-1/2 z-50 flex -translate-x-1/2 items-center gap-3 rounded-xl border border-accent/30 bg-black/85 px-4 py-2 shadow-xl backdrop-blur-md">
           <span className="text-xs text-white/70">
             {filmCraftSelected.size} image{filmCraftSelected.size === 1 ? "" : "s"} selected
           </span>
@@ -1375,7 +1375,7 @@ export default function ImageStudio({
 
       {/* ── BOTTOM PROMPT BAR ── */}
       <div 
-        className="absolute bottom-4 w-full max-w-[95%] lg:max-w-4xl z-40 animate-fade-in-up" 
+        className="relative shrink-0 mt-3 w-full max-w-[95%] lg:max-w-4xl z-40 animate-fade-in-up" 
         style={{ animationDelay: "0.2s" }}
       >
         <div className="w-full rounded-[2rem] bg-white/[0.04] p-1.5 ring-1 ring-white/10 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.9)] backdrop-blur-2xl">
