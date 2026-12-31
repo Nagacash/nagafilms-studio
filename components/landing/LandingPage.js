@@ -13,6 +13,7 @@ import { CREDIT_PACKS } from '@/lib/packs';
 import { getPostsByLocale } from '@/lib/blog/posts';
 import { SHOWCASE_STILLS } from '../../packages/studio/src/showcase.js';
 import { COPY, STUDIO_HREFS } from '@/lib/landing/copy';
+import CharacterScroll from '@/components/landing/CharacterScroll';
 import CopyUrl from '@/components/landing/CopyUrl';
 import LanguageSwitch from '@/components/landing/LanguageSwitch';
 
@@ -70,7 +71,7 @@ export default function LandingPage({ lang = 'en' }) {
   };
 
   return (
-    <main className="min-h-screen bg-[#050505] text-white antialiased overflow-x-hidden">
+    <main className="min-h-screen bg-[#050505] text-white antialiased overflow-x-clip">
       <UpdatesTicker items={TICKER[lang] || TICKER.en} />
 
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
@@ -198,6 +199,9 @@ export default function LandingPage({ lang = 'en' }) {
         </div>
       </section>
 
+      {/* character scroll — reference, lit still, moving shot */}
+      <CharacterScroll {...t.showreel} eyebrowClassName={EYEBROW} ctaClassName={BTN_OUTLINE_LIME} />
+
       {/* packs */}
       <section id="packs" className="glow relative z-10 border-t border-white/[0.06] py-24">
         <div className="mx-auto max-w-6xl px-6">
@@ -243,23 +247,6 @@ export default function LandingPage({ lang = 'en' }) {
             </div>
           ))}
         </dl>
-      </section>
-
-      {/* showreel — same hero portrait, animated for lower sections */}
-      <section className="relative z-10 border-t border-white/[0.06] py-24">
-        <div className="mx-auto grid max-w-6xl items-center gap-10 px-6 md:grid-cols-2 md:gap-14">
-          <div>
-            <p className={EYEBROW}>{t.showreel.eyebrow}</p>
-            <h2 className="mt-3 text-2xl font-bold tracking-tight md:text-3xl">{t.showreel.title}</h2>
-            <p className="mt-4 text-[15px] leading-relaxed text-white/45">{t.showreel.body}</p>
-            <Link href="/studio/video" className={`mt-8 ${BTN_OUTLINE_LIME}`}>
-              {t.showreel.cta}
-            </Link>
-          </div>
-          <div className="border border-white/10 bg-[#080808]">
-            <LandingShowreel poster="/hero.jpg" className="aspect-square w-full object-cover object-top" compact />
-          </div>
-        </div>
       </section>
 
       {/* promo — 13s vertical spot, served from ImageKit */}
