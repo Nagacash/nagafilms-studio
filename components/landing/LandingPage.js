@@ -55,7 +55,7 @@ export default function LandingPage({ lang = 'en' }) {
   const jsonLd = {
     '@context': 'https://schema.org',
     '@graph': [
-      { '@type': 'Organization', '@id': `${SITE_URL}/#org`, name: 'Naga Films', url: SITE_URL, logo: LOGO_URL },
+      { '@type': 'Organization', '@id': `${SITE_URL}/#org`, name: 'Naga Films', url: SITE_URL, logo: LOGO_URL, parentOrganization: { '@type': 'Organization', name: 'Naga Apparel', url: 'https://www.nagaclub.de' } },
       {
         '@type': 'SoftwareApplication',
         name: 'Naga Films Studio',
@@ -535,11 +535,11 @@ export default function LandingPage({ lang = 'en' }) {
               <p>{t.footer.copyright(year)}</p>
               <p>
                 {t.footer.official}{' '}
-                <a href="https://nagaclub.de" target="_blank" rel="noreferrer" className="text-white/50 transition-colors hover:text-[#bef264]">
+                <a href="https://www.nagaclub.de" target="_blank" rel="noreferrer" className="text-white/50 transition-colors hover:text-[#bef264]">
                   Naga Apparel
                 </a>{' '}
                 —{' '}
-                <a href="https://nagaclub.de" target="_blank" rel="noreferrer" className="text-white/50 transition-colors hover:text-[#bef264]">
+                <a href="https://www.nagaclub.de" target="_blank" rel="noreferrer" className="text-white/50 transition-colors hover:text-[#bef264]">
                   https://nagaclub.de
                 </a>
               </p>

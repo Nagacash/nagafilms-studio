@@ -1,6 +1,6 @@
 ---
 title: "Nano Banana 3 est disponible dans Naga Films Studio"
-description: "Nano Banana 3 est maintenant dans le Image Studio : sortie de 1K à 8K, PNG transparents, recherche web facultative et un modèle d'édition pour modifier des images existantes."
+description: "Nano Banana 3 arrive dans Image Studio : de 1K à 8K, PNG transparents, recherche web facultative et un modèle pour retoucher vos images."
 date: 2026-12-12
 locale: fr
 slug: nano-banana-3-est-disponible

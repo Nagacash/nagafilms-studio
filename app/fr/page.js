@@ -3,7 +3,7 @@ import LandingPage from '@/components/landing/LandingPage';
 export const metadata = {
   title: 'Naga Films — studio IA vidéo et image, sans abonnement',
   description:
-    'Image, vidéo, cinéma, lip sync, Naga Film Editor et Motion & VFX avec plus de 200 modèles IA. Achète des packs de crédits, génère et monte dans le studio — sans abonnement, sans clé API. Connexion à Claude via MCP.',
+    'Image, vidéo, cinéma et lip sync avec plus de 200 modèles IA, et un éditeur de films. Packs de crédits, sans abonnement ni clé API.',
   alternates: {
     canonical: '/fr',
     languages: { en: '/', de: '/de', fr: '/fr', es: '/es', 'x-default': '/' },

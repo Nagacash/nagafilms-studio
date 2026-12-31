@@ -1,6 +1,6 @@
 ---
 title: "Fascher: unser KI-Trailer und der Film dahinter"
-description: "Wir haben einen KI-Trailer gemacht, um Fascher zu bewerben, den Spielfilm, an dem wir arbeiten. Was der Trailer ist, was er nicht ist, und wo du dem Projekt folgen kannst."
+description: "Unser KI-Trailer für Fascher, den Spielfilm, an dem wir arbeiten: was der Trailer ist, was er nicht ist und wo du dem Projekt folgen kannst."
 date: 2026-12-18
 locale: de
 slug: fascher-ki-trailer

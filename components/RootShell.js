@@ -1,4 +1,4 @@
-import './globals.css';
+import '@/app/globals.css';
 import { Inter, Geist, Geist_Mono } from 'next/font/google';
 import Providers from '@/components/Providers';
 import { SITE_URL } from '@/lib/blog/config';
@@ -66,9 +66,9 @@ export const metadata = {
   },
 };
 
-export default function RootLayout({ children }) {
+export default function RootShell({ lang = 'en', children }) {
   return (
-    <html lang="en">
+    <html lang={lang}>
       <body className={`${inter.variable} ${geist.variable} ${geistMono.variable}`}>
         <Providers>{children}</Providers>
       </body>

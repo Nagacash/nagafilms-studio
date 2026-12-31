@@ -1,5 +1,5 @@
 ---
-title: "Character Continuity: ein freier Skill, der ein Gesicht über alle Shots hält"
+title: "Character Continuity: freier Skill für ein Gesicht in jedem Shot"
 description: "Ein offener Agent Skill von Naga Films gegen Figurendrift: Casting, Drift-Diagnose, Continuity-Blatt und ein Prüfskript. Mit A/B-Test und seinen Grenzen."
 date: 2026-12-31
 locale: de

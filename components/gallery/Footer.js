@@ -78,7 +78,7 @@ export default function GalleryFooter() {
           <p>© {new Date().getFullYear()} Naga Films · Hamburg</p>
           <p>
             Official brand:{' '}
-            <a href="https://nagaclub.de" target="_blank" rel="noreferrer">Naga Apparel</a>
+            <a href="https://www.nagaclub.de" target="_blank" rel="noreferrer">Naga Apparel</a>
             {' · '}
             Designed by{' '}
             <a href="https://nagacodex.cloud" target="_blank" rel="noreferrer">Naga Codex</a>

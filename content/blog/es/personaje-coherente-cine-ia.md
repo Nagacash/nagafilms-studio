@@ -1,6 +1,6 @@
 ---
-title: "Mantener al mismo personaje en todos los planos de una película con IA"
-description: "Elige al personaje antes de rodar: imagen canon, vistas de frente, perfil y espalda, bloque de identidad fijo y una imagen de prueba. Luego cambia una sola cosa a la vez y compara con la imagen canon."
+title: "El mismo personaje en todos los planos de tu película con IA"
+description: "Elige al personaje antes de rodar: imagen canon, vistas, bloque de identidad y una prueba. Luego cambia una sola cosa cada vez y compara."
 date: 2026-12-08
 locale: es
 slug: personaje-coherente-cine-ia

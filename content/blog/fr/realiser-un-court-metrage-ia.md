@@ -1,5 +1,5 @@
 ---
-title: "Réaliser un court métrage avec l’IA : une méthode qui tient la route"
+title: "Réaliser un court métrage avec l’IA : une méthode solide"
 description: "Sept étapes, du découpage au montage final, avec les outils de Naga Films Studio — et les endroits où les films IA s’effondrent d’habitude."
 date: 2026-12-10
 locale: fr

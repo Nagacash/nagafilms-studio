@@ -43,6 +43,8 @@ export default function BlogShell({ locale, switchTo = {}, children }) {
         <Link href="/policy" className="hover:text-[#bef264]">Privacy</Link>
         {' · '}
         <Link href="/impressum" className="hover:text-[#bef264]">Impressum</Link>
+        {' · '}
+        <a href="https://www.nagaclub.de" target="_blank" rel="noreferrer" className="hover:text-[#bef264]">Naga Apparel</a>
       </footer>
     </div>
   );

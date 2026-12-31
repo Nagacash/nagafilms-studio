@@ -1,6 +1,6 @@
 ---
 title: "Garder le même personnage dans chaque plan d’un film IA"
-description: "Choisir le personnage avant de tourner : image canon, vues de face, de profil et de dos, bloc d’identité verrouillé et image test. Puis ne changer qu’une chose à la fois et contrôler par rapport à l’image canon."
+description: "Choisir le personnage avant de tourner : image canon, vues, bloc d’identité et test. Puis ne changer qu’une chose à la fois et comparer."
 date: 2026-12-08
 locale: fr
 slug: personnage-coherent-film-ia

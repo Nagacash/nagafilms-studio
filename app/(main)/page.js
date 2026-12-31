@@ -3,7 +3,7 @@ import LandingPage from '@/components/landing/LandingPage';
 export const metadata = {
   title: 'Naga Films — AI video and image studio, no subscription',
   description:
-    'AI image, video, cinema, lip sync, Naga Film Editor, and Motion & VFX across 200+ models. Buy credit packs, generate and cut in the studio — no subscription, no API key required. Connect from Claude via MCP.',
+    'AI image, video, cinema and lip sync with 200+ models, plus a film editor. Buy credit packs, no subscription and no API key needed.',
   alternates: {
     canonical: '/',
     languages: { en: '/', de: '/de', fr: '/fr', es: '/es', 'x-default': '/' },

@@ -1,5 +1,5 @@
 ---
-title: "Des prompts d’image qui forment un seul ensemble : un modèle qui marche"
+title: "Des prompts d’image cohérents : un modèle qui marche"
 description: "Comment écrire des prompts pour que dix générations semblent sorties du même shooting, avec la structure derrière les scènes urbaines de Naga Films Studio."
 date: 2026-12-09
 locale: fr

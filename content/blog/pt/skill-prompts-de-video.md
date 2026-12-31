@@ -1,5 +1,5 @@
 ---
-title: "Um plano, uma mudança: uma skill gratuita para melhores prompts de vídeo"
+title: "Um plano, uma mudança: skill grátis para prompts de vídeo"
 description: "O Naga Films Shot Director é uma pequena skill aberta que transforma uma ideia vaga num prompt de vídeo claro. Como funciona, com um teste comparativo."
 date: 2026-12-31
 locale: pt

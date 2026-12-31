@@ -1,6 +1,6 @@
 ---
 title: "Generate from inside Claude: the Naga Films MCP server"
-description: "Add the Naga Films MCP server to Claude and the studio's image and video models become tools in your chat. Here is how it works, how sign-in and credits work, and what it can and cannot do."
+description: "Add the Naga Films MCP server to Claude and use our image and video models in chat: setup, sign-in, credits, and what it can and cannot do."
 date: 2026-12-18
 locale: en
 slug: naga-films-mcp

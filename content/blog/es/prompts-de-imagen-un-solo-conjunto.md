@@ -1,5 +1,5 @@
 ---
-title: "Prompts de imagen que parecen un solo conjunto: una plantilla que funciona"
+title: "Prompts de imagen que parecen un solo set: una plantilla"
 description: "Cómo escribir prompts para que diez generaciones parezcan de la misma sesión de fotos, con la estructura detrás de las escenas urbanas de Naga Films Studio."
 date: 2026-12-09
 locale: es

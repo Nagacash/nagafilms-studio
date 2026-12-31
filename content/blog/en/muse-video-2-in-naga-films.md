@@ -1,6 +1,6 @@
 ---
 title: "Muse Video 2 is now in Naga Films"
-description: "Muse Video 2 is available in the Naga Films video studio: text-to-video, image-to-video, reference-to-video, and video edit and extend. Here is what each one does and how to pick one."
+description: "Muse Video 2 in Naga Films Studio: text, image and reference to video, plus video edit and extend. What each mode does and how to pick one."
 date: 2026-12-18
 locale: en
 slug: muse-video-2-in-naga-films

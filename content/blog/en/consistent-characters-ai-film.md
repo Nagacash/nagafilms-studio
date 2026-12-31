@@ -1,6 +1,6 @@
 ---
 title: "Keeping one character the same across every shot of an AI film"
-description: "Cast the character before you shoot: a canon frame, turnaround images, a locked identity block and a test still. Then change one thing at a time and audit against the canon."
+description: "Cast the character first: canon frame, turnaround images, a locked identity block and a test still. Then change one thing at a time and check the canon."
 date: 2026-12-08
 locale: en
 slug: consistent-characters-ai-film

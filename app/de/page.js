@@ -3,7 +3,7 @@ import LandingPage from '@/components/landing/LandingPage';
 export const metadata = {
   title: 'Naga Films — KI-Studio für Video und Bild, ohne Abo',
   description:
-    'KI-Bilder, Video, Cinema, Lip Sync, Naga Film Editor und Motion & VFX mit über 200 Modellen. Credit-Pakete kaufen, im Studio generieren und schneiden — kein Abo, kein API-Schlüssel nötig. Aus Claude per MCP verbinden.',
+    'KI-Bild, Video, Cinema und Lip Sync mit über 200 Modellen plus Film Editor. Credit-Pakete statt Abo, kein API-Schlüssel nötig.',
   alternates: {
     canonical: '/de',
     languages: { en: '/', de: '/de', fr: '/fr', es: '/es', 'x-default': '/' },

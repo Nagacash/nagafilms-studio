@@ -1,5 +1,5 @@
 ---
-title: "Ein Shot, eine Veränderung: ein freier Skill für bessere Video-Prompts"
+title: "Ein Shot, eine Veränderung: Skill für bessere Video-Prompts"
 description: "Naga Films Shot Director ist ein kleiner offener Skill, der aus einer groben Idee einen klaren Video-Prompt macht. So funktioniert er, mit Vergleichstest."
 date: 2026-12-31
 locale: de

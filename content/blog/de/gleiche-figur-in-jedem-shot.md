@@ -1,6 +1,6 @@
 ---
 title: "Dieselbe Figur in jedem Shot: konsistente Charaktere im KI-Film"
-description: "Die Figur vor dem Dreh festlegen: Canon-Frame, Turnaround-Bilder, fester Identitätsblock und ein Teststill. Danach nur eine Sache auf einmal ändern und gegen den Canon prüfen."
+description: "Figur vor dem Dreh festlegen: Canon-Frame, Turnaround-Bilder, Identitätsblock und Teststill. Danach nur eine Sache ändern und mit dem Canon vergleichen."
 date: 2026-12-08
 locale: de
 slug: gleiche-figur-in-jedem-shot

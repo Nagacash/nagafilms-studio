@@ -1,5 +1,5 @@
 ---
-title: "Prompts de imagem que parecem um só conjunto: um modelo que funciona"
+title: "Prompts de imagem que parecem um só conjunto: um modelo"
 description: "Como escrever prompts para que dez gerações pareçam da mesma sessão fotográfica, com a estrutura por trás das cenas urbanas do Naga Films Studio."
 date: 2026-12-09
 locale: pt

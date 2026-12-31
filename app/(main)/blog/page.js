@@ -3,8 +3,8 @@ import { LOCALES, LOCALE_META, SITE_URL, STRINGS, blogUrl } from '@/lib/blog/con
 import { getPostsByLocale } from '@/lib/blog/posts';
 
 export const metadata = {
-  title: 'Naga Films Blog — AI film, image and video',
-  description: STRINGS.en.description,
+  title: 'Naga Films Blog — choose your language',
+  description: 'The Naga Films blog on AI film, image and video in English, German, French, Spanish and Portuguese.',
   alternates: {
     canonical: `${SITE_URL}/blog`,
     languages: { ...Object.fromEntries(LOCALES.map((l) => [l, blogUrl(l)])), 'x-default': `${SITE_URL}/blog` },

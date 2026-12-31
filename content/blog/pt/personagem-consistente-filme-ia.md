@@ -1,6 +1,6 @@
 ---
 title: "Manter a mesma personagem em todos os planos de um filme com IA"
-description: "Escolher a personagem antes de filmar: imagem canónica, vistas de frente, perfil e costas, bloco de identidade fixo e uma imagem de teste. Depois mudar uma coisa de cada vez e comparar com a imagem canónica."
+description: "Escolher a personagem antes de filmar: imagem canónica, vistas, bloco de identidade e um teste. Depois mudar uma coisa de cada vez."
 date: 2026-12-08
 locale: pt
 slug: personagem-consistente-filme-ia

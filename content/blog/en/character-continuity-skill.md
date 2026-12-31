@@ -1,5 +1,5 @@
 ---
-title: "Character Continuity: a free skill that keeps one face across your shots"
+title: "Character Continuity: a free skill that keeps faces consistent"
 description: "An open agent skill from Naga Films for character drift: casting, drift diagnosis, continuity sheets and an audit script. With the A/B test and its limits."
 date: 2026-12-31
 locale: en

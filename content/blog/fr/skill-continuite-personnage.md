@@ -1,6 +1,6 @@
 ---
-title: "Character Continuity : un skill gratuit pour garder le même visage d’un plan à l’autre"
-description: "Un agent skill ouvert de Naga Films contre la dérive des personnages : casting, diagnostic, fiche de continuité et script d’audit. Avec le test A/B et ses limites."
+title: "Character Continuity : un skill gratuit pour garder un visage"
+description: "Un agent skill ouvert contre la dérive des personnages : casting, diagnostic, fiche de continuité et audit. Avec test A/B et ses limites."
 date: 2026-12-31
 locale: fr
 slug: skill-continuite-personnage

@@ -1,6 +1,6 @@
 ---
 title: "Fascher : notre bande-annonce IA et le film qui se cache derrière"
-description: "Nous avons réalisé une bande-annonce IA pour promouvoir Fascher, le long-métrage sur lequel nous travaillons. Ce qu'est la bande-annonce, ce qu'elle n'est pas, et où suivre le projet."
+description: "Notre bande-annonce IA pour Fascher, le long-métrage en préparation : ce qu’elle est, ce qu’elle n’est pas, et où suivre le projet."
 date: 2026-12-18
 locale: fr
 slug: fascher-trailer-ia

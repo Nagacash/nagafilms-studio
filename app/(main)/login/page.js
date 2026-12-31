@@ -1,7 +1,7 @@
 import { Suspense } from 'react';
 import LoginClient from './LoginClient';
 
-export const metadata = { title: 'Log in — Naga Films Studio' };
+export const metadata = { title: 'Log in — Naga Films Studio', robots: { index: false, follow: true } };
 
 function LoginFallback() {
   return (

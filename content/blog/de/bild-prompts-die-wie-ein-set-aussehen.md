@@ -1,6 +1,6 @@
 ---
-title: "Bild-Prompts, die wie ein Set aussehen: eine Vorlage, die funktioniert"
-description: "Wie du Bild-Prompts so schreibst, dass zehn Generierungen aus demselben Shooting zu stammen scheinen – mit dem Aufbau hinter den Urban-Szenen in Naga Films Studio."
+title: "Bild-Prompts wie aus einem Set: eine Vorlage, die klappt"
+description: "So schreibst du Bild-Prompts, deren Ergebnisse wie aus einem Shooting wirken, mit dem Aufbau der Urban-Szenen aus Naga Films Studio."
 date: 2026-12-09
 locale: de
 slug: bild-prompts-die-wie-ein-set-aussehen

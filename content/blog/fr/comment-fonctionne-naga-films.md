@@ -1,5 +1,5 @@
 ---
-title: "Comment fonctionne Naga Films : de l’inscription au premier clip IA"
+title: "Comment fonctionne Naga Films : du compte au premier clip IA"
 description: "Ce que contient Naga Films Studio, comment les crédits sont facturés et le chemin le plus court entre un compte vide et un clip terminé."
 date: 2026-12-03
 locale: fr
