@@ -157,7 +157,7 @@ function SectionHeading({ title, description, meta }) {
           {title}
         </h2>
         {description ? (
-          <p className="mt-1 text-xs leading-relaxed text-white/55">{description}</p>
+          <p className="mt-1 text-xs leading-relaxed text-white/74">{description}</p>
         ) : null}
       </div>
       {meta ? (
@@ -172,7 +172,7 @@ function SectionHeading({ title, description, meta }) {
 function WorkflowRail({ activeStep = 0, compact = false }) {
   return (
     <ol
-      className={`flex gap-1.5 ${compact ? "overflow-x-auto pb-0.5" : "mt-4"}`}
+      className={`flex gap-1.5 ${compact ? "overflow-x-auto pb-0.5" : "mt-4 flex-col"}`}
       aria-label="Storyboard workflow"
     >
       {WORKFLOW_STEPS.map((step, i) => {
@@ -191,20 +191,20 @@ function WorkflowRail({ activeStep = 0, compact = false }) {
           >
             <p
               className={`text-[9px] font-bold tabular-nums ${
-                done || current ? "text-[#bef264]" : "text-white/35"
+                done || current ? "text-[#bef264]" : "text-white/62"
               }`}
             >
               {step.n}
             </p>
             <p
-              className={`mt-0.5 truncate text-[10px] font-semibold uppercase tracking-[0.06em] ${
-                done || current ? "text-white/85" : "text-white/45"
+              className={`mt-0.5 ${compact ? "truncate" : ""} text-[10px] font-semibold uppercase tracking-[0.06em] ${
+                done || current ? "text-white/85" : "text-white/68"
               }`}
             >
               {step.title}
             </p>
             {!compact && (
-              <p className="mt-1 line-clamp-2 text-[10px] leading-snug text-white/45">
+              <p className="mt-1 text-[11px] leading-snug text-white/68">
                 {step.body}
               </p>
             )}
@@ -229,16 +229,16 @@ function FieldLabel({ children, hint, htmlFor }) {
       {htmlFor ? (
         <label
           htmlFor={htmlFor}
-          className="text-[10px] font-semibold uppercase tracking-[0.16em] text-white/55"
+          className="text-[10px] font-semibold uppercase tracking-[0.16em] text-white/74"
         >
           {children}
         </label>
       ) : (
-        <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-white/55">
+        <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-white/74">
           {children}
         </span>
       )}
-      {hint ? <span className="text-[10px] text-white/40">{hint}</span> : null}
+      {hint ? <span className="text-[10px] text-white/65">{hint}</span> : null}
     </div>
   );
 }
@@ -267,7 +267,7 @@ function EpisodeStepper({ value, min, max, onChange, disabled }) {
       >
         +
       </button>
-      <span className="ml-3 text-[10px] uppercase tracking-wide text-white/35">max {max}</span>
+      <span className="ml-3 text-[10px] uppercase tracking-wide text-white/62">max {max}</span>
     </div>
   );
 }
@@ -342,7 +342,7 @@ function statusTone(status) {
   if (s.includes("process") || s.includes("generat") || s.includes("queue")) {
     return "text-amber-300";
   }
-  return "text-white/50";
+  return "text-white/70";
 }
 
 function CreditHint({ step, ctx, pricing }) {
@@ -758,7 +758,7 @@ export default function StoryboardStudio({ apiKey }) {
 
   if (!apiKey) {
     return (
-      <div className="flex h-full items-center justify-center px-4 text-center text-sm text-white/50">
+      <div className="flex h-full items-center justify-center px-4 text-center text-sm text-white/70">
         Sign in to use Storyboard Studio
       </div>
     );
@@ -781,7 +781,7 @@ export default function StoryboardStudio({ apiKey }) {
             Storyboard
           </p>
           <h2 className="mt-1 text-balance text-lg font-black tracking-tight">Projects</h2>
-          <p className="mt-1 text-xs leading-relaxed text-white/55">
+          <p className="mt-1 text-xs leading-relaxed text-white/74">
             Episodic boards with persistent characters.
           </p>
           {projects.length > 0 && (
@@ -794,7 +794,7 @@ export default function StoryboardStudio({ apiKey }) {
         <div className="custom-scrollbar flex-1 space-y-2 overflow-y-auto p-3">
           {loadingList && <ProjectListSkeleton />}
           {!loadingList && projects.length === 0 && (
-            <p className="px-2 py-4 text-center text-xs text-white/50">
+            <p className="px-2 py-4 text-center text-xs text-white/70">
               No projects yet — create one below.
             </p>
           )}
@@ -818,7 +818,7 @@ export default function StoryboardStudio({ apiKey }) {
                     <p
                       className={`mt-0.5 text-[10px] uppercase tracking-wide tabular-nums ${statusTone(p.status)}`}
                     >
-                      {p.status || "unknown"} · {p.num_episodes ?? "?"} ep
+                      {(p.status || "unknown").replace(/_/g, " ")} · {p.num_episodes ?? "?"} ep
                     </p>
                   </button>
                   <button
@@ -830,7 +830,7 @@ export default function StoryboardStudio({ apiKey }) {
                       e.stopPropagation();
                       handleDeleteProject(p.id);
                     }}
-                    className={`absolute right-2 top-1/2 z-10 -translate-y-1/2 p-1.5 text-white/30 opacity-0 transition-all hover:text-red-400 group-hover:opacity-100 disabled:cursor-not-allowed disabled:opacity-30 ${focusRing}`}
+                    className={`absolute right-2 top-1/2 z-10 -translate-y-1/2 p-1.5 text-white/60 opacity-0 transition-all hover:text-red-400 group-hover:opacity-100 disabled:cursor-not-allowed disabled:opacity-30 ${focusRing}`}
                   >
                     <svg
                       width="14"
@@ -895,7 +895,7 @@ export default function StoryboardStudio({ apiKey }) {
             {busy || pollNote}
             {boardBusy && autoPoll && !busy ? " · board still running" : ""}
             {lastCost?.costCredits != null && !busy ? (
-              <span className="ml-2 tabular-nums text-white/50">
+              <span className="ml-2 tabular-nums text-white/70">
                 Last hold ~{lastCost.costCredits} cr
                 {lastCost.generationId
                   ? ` · gen ${String(lastCost.generationId).slice(0, 8)}`
@@ -910,37 +910,11 @@ export default function StoryboardStudio({ apiKey }) {
             {/* Hero filmstrip — landing-style media treatment */}
             <div className="relative overflow-hidden border-b border-[#ffffff]/20">
               <div ref={heroFilmstripRef} className="relative flex h-36 sm:h-44 lg:h-52">
-                <div className="relative w-[42%] shrink-0 overflow-hidden">
-                  <img
-                    src="/assets/storyboard/panel-street.jpg"
-                    alt="Storyboard wide — rain-soaked neon street"
-                    className={`${STORYBOARD_MEDIA} object-center`}
-                  />
-                </div>
-                <div className="relative w-[33%] shrink-0 overflow-hidden border-l border-[#ffffff]/20">
-                  <video
-                    src="/video/lipsync-mood.mp4"
-                    poster="/hero.jpg"
-                    autoPlay
-                    muted
-                    loop
-                    playsInline
-                    preload="auto"
-                    className={`${STORYBOARD_MEDIA} object-[center_22%]`}
-                  />
-                </div>
-                <div className="relative w-[25%] shrink-0 overflow-hidden border-l border-[#bef264]/20">
-                  <video
-                    src="/video/cinema-mood.mp4"
-                    poster="/assets/storyboard/panel-overhead.jpg"
-                    autoPlay
-                    muted
-                    loop
-                    playsInline
-                    preload="auto"
-                    className={`${STORYBOARD_MEDIA} object-center`}
-                  />
-                </div>
+                <img
+                  src="/assets/showcase/still-05.jpg"
+                  alt="Hamburg harbour cranes at blue hour"
+                  className={`${STORYBOARD_MEDIA} object-[center_55%]`}
+                />
                 <StoryboardMediaOverlays />
               </div>
               <div className="pointer-events-none absolute inset-0 z-[1] flex flex-col justify-end px-4 pb-4 sm:px-6 sm:pb-5">
@@ -967,7 +941,7 @@ export default function StoryboardStudio({ apiKey }) {
                       value={title}
                       onChange={(e) => setTitle(e.target.value)}
                       placeholder="Untitled series"
-                      className={`${fieldClass} min-h-12 px-4 py-3 text-base font-semibold tracking-tight placeholder:font-normal placeholder:text-white/30`}
+                      className={`${fieldClass} min-h-12 px-4 py-3 text-base font-semibold tracking-tight placeholder:font-normal placeholder:text-white/60`}
                     />
                   </section>
 
@@ -981,7 +955,7 @@ export default function StoryboardStudio({ apiKey }) {
                       onChange={(e) => setPrompt(e.target.value)}
                       rows={7}
                       placeholder="Premise, characters, tone, setting — enough for the model to build a coherent multi-episode board…"
-                      className={`${fieldClass} min-h-[10rem] resize-y border-l-2 border-l-[var(--color-primary,#bef264)]/35 bg-black/25 px-4 py-3 text-sm leading-relaxed placeholder:text-white/30 focus:border-l-[var(--color-primary,#bef264)]`}
+                      className={`${fieldClass} min-h-[10rem] resize-y border-l-2 border-l-[var(--color-primary,#bef264)]/35 bg-black/25 px-4 py-3 text-sm leading-relaxed placeholder:text-white/60 focus:border-l-[var(--color-primary,#bef264)]`}
                     />
                   </section>
 
@@ -1010,7 +984,7 @@ export default function StoryboardStudio({ apiKey }) {
                               className={`cursor-pointer px-2.5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.08em] transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-40 ${focusRing} ${
                                 active
                                   ? "bg-[var(--color-primary,#bef264)] text-black"
-                                  : "border border-[var(--border-color)] bg-white/[0.02] text-white/55 hover:border-[#ffffff]/35 hover:text-white/85"
+                                  : "border border-[var(--border-color)] bg-white/[0.02] text-white/74 hover:border-[#ffffff]/35 hover:text-white/85"
                               }`}
                             >
                               {preset}
@@ -1022,13 +996,13 @@ export default function StoryboardStudio({ apiKey }) {
                         value={style}
                         onChange={(e) => setStyle(e.target.value)}
                         placeholder="Or type a custom look…"
-                        className={`${fieldClass} mt-3 min-h-10 px-3 py-2 text-xs text-white/80 placeholder:text-white/25`}
+                        className={`${fieldClass} mt-3 min-h-10 px-3 py-2 text-xs text-white/80 placeholder:text-white/50`}
                       />
                     </div>
                   </section>
 
                   <section className="flex flex-col gap-4 p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
-                    <p className="max-w-md text-xs leading-relaxed text-white/50">
+                    <p className="max-w-md text-xs leading-relaxed text-white/70">
                       Creating a project is{" "}
                       <span className="text-[var(--color-primary,#bef264)]/90">free</span>.
                       Library, shots, and PDF show their credit cost before you run them.
@@ -1047,12 +1021,12 @@ export default function StoryboardStudio({ apiKey }) {
 
               <aside className="border-t border-[var(--border-color)] bg-[var(--bg-card,#0a0812)] p-4 sm:p-5 lg:border-l lg:border-t-0">
                 <div className="mb-5">
-                  <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-white/45">
+                  <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-white/68">
                     Sample output
                   </p>
                   <div className="flex gap-1.5">
                     <StoryboardPanelFrame
-                      src="/assets/storyboard/panel-face.jpg"
+                      src="/assets/showcase/still-14.jpg"
                       alt="Sample character panel"
                       label="Character"
                       className="aspect-[4/5] w-[38%] shrink-0"
@@ -1060,14 +1034,14 @@ export default function StoryboardStudio({ apiKey }) {
                     />
                     <div className="flex flex-1 flex-col gap-1.5">
                       <StoryboardPanelFrame
-                        src="/assets/storyboard/panel-street.jpg"
+                        src="/assets/showcase/still-09.jpg"
                         alt="Sample wide shot panel"
                         label="Wide shot"
                         border="cyan"
                         className="aspect-video w-full"
                       />
                       <StoryboardPanelFrame
-                        src="/assets/storyboard/panel-subway.jpg"
+                        src="/assets/showcase/still-10.jpg"
                         alt="Sample close-up panel"
                         label="Close-up"
                         className="aspect-video w-full"
@@ -1077,7 +1051,7 @@ export default function StoryboardStudio({ apiKey }) {
                   </div>
                 </div>
 
-                <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-white/55">
+                <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-white/74">
                   Workflow
                 </p>
                 <WorkflowRail activeStep={0} />
@@ -1085,7 +1059,7 @@ export default function StoryboardStudio({ apiKey }) {
                   <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#ffffff]/80">
                     Tip
                   </p>
-                  <p className="mt-1.5 text-[11px] leading-relaxed text-white/55">
+                  <p className="mt-1.5 text-[11px] leading-relaxed text-white/74">
                     Write the prompt like a show bible — who, where, and what changes each
                     episode.
                   </p>
@@ -1101,7 +1075,7 @@ export default function StoryboardStudio({ apiKey }) {
                 <button
                   type="button"
                   onClick={() => setSelectedId(null)}
-                  className={`mb-2 cursor-pointer text-xs text-white/55 transition-colors duration-200 hover:text-[var(--color-primary,#bef264)] ${focusRing}`}
+                  className={`mb-2 cursor-pointer text-xs text-white/74 transition-colors duration-200 hover:text-[var(--color-primary,#bef264)] ${focusRing}`}
                 >
                   ← New project
                 </button>
@@ -1113,14 +1087,14 @@ export default function StoryboardStudio({ apiKey }) {
                     selected?.status || project?.status,
                   )}`}
                 >
-                  {selected?.status || project?.status || "—"}
+                  {(selected?.status || project?.status || "—").replace(/_/g, " ")}
                   {loadingDetail ? " · refreshing…" : ""}
                   {boardBusy && autoPoll ? " · live" : ""}
                   {boardProgress != null ? ` · ${boardProgress}%` : ""}
                 </p>
                 <ProgressBar value={boardProgress} />
                 {(project?.prompt || selected?.prompt) && (
-                  <p className="mt-2 max-w-3xl text-sm leading-relaxed text-white/55 line-clamp-3">
+                  <p className="mt-2 max-w-3xl text-sm leading-relaxed text-white/74 line-clamp-3">
                     {project?.prompt || selected?.prompt}
                   </p>
                 )}
@@ -1177,7 +1151,7 @@ export default function StoryboardStudio({ apiKey }) {
             <div className="custom-scrollbar min-h-0 flex-1 space-y-8 overflow-y-auto p-4 sm:p-5">
               <section className="grid gap-3 lg:grid-cols-3">
                 <div className={`p-4 ${panelClass}`}>
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-white/50">
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-white/70">
                     Live progress
                   </p>
                   <label className="mt-3 flex min-h-11 items-center gap-2 text-xs text-white/60">
@@ -1189,7 +1163,7 @@ export default function StoryboardStudio({ apiKey }) {
                     />
                     Auto-poll every {POLL_MS / 1000}s while running
                   </label>
-                  <p className="mt-2 text-xs text-white/50">
+                  <p className="mt-2 text-xs text-white/70">
                     {boardBusy
                       ? "Still running — refresh or wait. MuAPI does not support cancel."
                       : "Idle — polling pauses when nothing is running."}
@@ -1198,7 +1172,7 @@ export default function StoryboardStudio({ apiKey }) {
                 </div>
 
                 <div className={`p-4 lg:col-span-2 ${panelClass}`}>
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-white/50">
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-white/70">
                     Optional webhook
                   </p>
                   <input
@@ -1207,7 +1181,7 @@ export default function StoryboardStudio({ apiKey }) {
                     placeholder="https://your.app/hooks/storyboard"
                     className={`${fieldClass} mt-3 min-h-11 px-3 py-2 text-sm`}
                   />
-                  <p className="mt-2 text-xs text-white/50">
+                  <p className="mt-2 text-xs text-white/70">
                     If set, MuAPI progress events are also sent to this URL. Studio keeps
                     polling either way.
                   </p>
@@ -1236,11 +1210,11 @@ export default function StoryboardStudio({ apiKey }) {
                         key={step}
                         className="border border-white/5 bg-white/[0.02] px-3 py-2"
                       >
-                        <p className="text-xs text-white/50">{label}</p>
+                        <p className="text-xs text-white/70">{label}</p>
                         <p className="text-sm font-bold tabular-nums text-[var(--color-primary,#bef264)]">
                           {est.label}
                         </p>
-                        <p className="text-[10px] text-white/40">{est.note}</p>
+                        <p className="text-[10px] text-white/65">{est.note}</p>
                       </div>
                     );
                   })}
@@ -1268,7 +1242,7 @@ export default function StoryboardStudio({ apiKey }) {
                     type="button"
                     disabled={!!busy || !extractExportUrl(pdfStatus)}
                     onClick={() => openExport(pdfStatus, "PDF")}
-                    className={`${btnGhost} text-white/55 hover:border-white/25`}
+                    className={`${btnGhost} text-white/74 hover:border-white/25`}
                   >
                     Open PDF
                     {pdfStatus ? (
@@ -1280,7 +1254,7 @@ export default function StoryboardStudio({ apiKey }) {
                         {extractExportStatus(pdfStatus)}
                       </span>
                     ) : (
-                      <span className="ml-2 text-[10px] text-white/40">none yet</span>
+                      <span className="ml-2 text-[10px] text-white/65">none yet</span>
                     )}
                   </button>
                 </div>
@@ -1304,7 +1278,7 @@ export default function StoryboardStudio({ apiKey }) {
                       className={`min-h-10 flex-1 rounded-full py-1.5 text-[11px] font-bold uppercase tracking-[0.06em] ${focusRing} ${
                         addTab === id
                           ? "bg-[var(--color-primary,#bef264)]/20 text-[var(--color-primary,#bef264)]"
-                          : "text-white/50 hover:text-white/70"
+                          : "text-white/70 hover:text-white/70"
                       }`}
                     >
                       {label}
@@ -1314,7 +1288,7 @@ export default function StoryboardStudio({ apiKey }) {
 
                 <div className="grid gap-3 sm:grid-cols-3">
                   {addTab === "episode" && (
-                    <label className="text-xs text-white/50">
+                    <label className="text-xs text-white/70">
                       Episode index
                       <input
                         type="number"
@@ -1327,7 +1301,7 @@ export default function StoryboardStudio({ apiKey }) {
                   )}
                   {addTab === "scene" && (
                     <>
-                      <label className="text-xs text-white/50">
+                      <label className="text-xs text-white/70">
                         Episode index
                         <input
                           type="number"
@@ -1339,7 +1313,7 @@ export default function StoryboardStudio({ apiKey }) {
                           className={`${fieldClass} mt-1 min-h-11 px-3 py-2 text-sm tabular-nums text-white`}
                         />
                       </label>
-                      <label className="text-xs text-white/50">
+                      <label className="text-xs text-white/70">
                         Scene index
                         <input
                           type="number"
@@ -1353,7 +1327,7 @@ export default function StoryboardStudio({ apiKey }) {
                   )}
                   {addTab === "shot" && (
                     <>
-                      <label className="text-xs text-white/50">
+                      <label className="text-xs text-white/70">
                         Episode index
                         <input
                           type="number"
@@ -1365,7 +1339,7 @@ export default function StoryboardStudio({ apiKey }) {
                           className={`${fieldClass} mt-1 min-h-11 px-3 py-2 text-sm tabular-nums text-white`}
                         />
                       </label>
-                      <label className="text-xs text-white/50">
+                      <label className="text-xs text-white/70">
                         Scene index
                         <input
                           type="number"
@@ -1375,7 +1349,7 @@ export default function StoryboardStudio({ apiKey }) {
                           className={`${fieldClass} mt-1 min-h-11 px-3 py-2 text-sm tabular-nums text-white`}
                         />
                       </label>
-                      <label className="text-xs text-white/50">
+                      <label className="text-xs text-white/70">
                         Shot index
                         <input
                           type="number"
@@ -1390,14 +1364,14 @@ export default function StoryboardStudio({ apiKey }) {
                 </div>
 
                 {episodeList.length > 0 ? (
-                  <p className="mt-2 text-[10px] text-white/40">
+                  <p className="mt-2 text-[10px] text-white/65">
                     Known episodes:{" "}
                     {episodeList
                       .map((ep) => `#${ep.index} ${ep.title} (${ep.sceneCount} sc)`)
                       .join(" · ")}
                   </p>
                 ) : (
-                  <p className="mt-2 text-[10px] text-white/40">
+                  <p className="mt-2 text-[10px] text-white/65">
                     No episode tree yet — add an episode or generate shots first.
                   </p>
                 )}
@@ -1444,7 +1418,7 @@ export default function StoryboardStudio({ apiKey }) {
                 {showCharacterSkeleton ? (
                   <CharacterCardSkeleton />
                 ) : characters.length === 0 ? (
-                  <p className={`border border-dashed border-[#ffffff]/20 px-4 py-8 text-center text-xs text-white/55 ${panelClass}`}>
+                  <p className={`border border-dashed border-[#ffffff]/20 px-4 py-8 text-center text-xs text-white/74 ${panelClass}`}>
                     No characters yet — run{" "}
                     <strong className="text-[#bef264]/90">Generate library</strong>.
                   </p>
@@ -1463,7 +1437,7 @@ export default function StoryboardStudio({ apiKey }) {
                               <StoryboardMediaOverlays light />
                             </>
                           ) : (
-                            <div className="flex h-full items-center justify-center text-xs text-white/45">
+                            <div className="flex h-full items-center justify-center text-xs text-white/68">
                               No image
                             </div>
                           )}
@@ -1471,7 +1445,7 @@ export default function StoryboardStudio({ apiKey }) {
                         <div className="p-3">
                           <p className="truncate text-sm font-semibold">{c.name}</p>
                           {c.description && (
-                            <p className="mt-1 line-clamp-2 text-xs text-white/50">
+                            <p className="mt-1 line-clamp-2 text-xs text-white/70">
                               {c.description}
                             </p>
                           )}
@@ -1513,7 +1487,7 @@ export default function StoryboardStudio({ apiKey }) {
                 {showShotSkeleton ? (
                   <ShotCardSkeleton />
                 ) : shots.length === 0 ? (
-                  <p className={`border border-dashed border-[#ffffff]/20 px-4 py-10 text-center text-xs text-white/55 ${panelClass}`}>
+                  <p className={`border border-dashed border-[#ffffff]/20 px-4 py-10 text-center text-xs text-white/74 ${panelClass}`}>
                     No shots yet — run{" "}
                     <strong className="text-[#bef264]/90">Generate shots</strong> after the
                     library is ready.
@@ -1543,7 +1517,7 @@ export default function StoryboardStudio({ apiKey }) {
                               <StoryboardMediaOverlays light />
                             </>
                           ) : (
-                            <div className="flex h-full flex-col items-center justify-center gap-1 px-3 text-center text-xs text-white/40">
+                            <div className="flex h-full flex-col items-center justify-center gap-1 px-3 text-center text-xs text-white/65">
                               <span>
                                 {isActiveStoryboardStatus(shot.status)
                                   ? "Generating…"
@@ -1558,7 +1532,7 @@ export default function StoryboardStudio({ apiKey }) {
                           )}
                         </div>
                         <div className="p-3">
-                          <p className="text-[10px] uppercase tracking-wide tabular-nums text-white/50">
+                          <p className="text-[10px] uppercase tracking-wide tabular-nums text-white/70">
                             Ep {shot.episode_index ?? "—"} · Sc {shot.scene_index ?? "—"} ·
                             Shot {shot.shot_index ?? shot.id ?? "—"}
                             {shot.camera ? ` · ${shot.camera}` : ""}

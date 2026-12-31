@@ -23,6 +23,7 @@ import DownloadMenu from "./DownloadMenu.jsx";
 import { AiGeneratedMark, AiFullscreenCaption } from "./AiGeneratedMark.jsx";
 import { removeHistoryEntry, deleteGenerationRecord, loadCharacters, saveCharacters } from "../galleryHistory.js";
 import { getGenerationCharge } from "../walletEvents.js";
+import GalleryKeepBar from "./GalleryKeepBar.jsx";
 
 // ─── helpers ────────────────────────────────────────────────────────────────
 
@@ -1188,6 +1189,7 @@ export default function ImageStudio({
             {filmCraftError || motionError}
           </p>
         )}
+        <GalleryKeepBar entries={history} selectedIds={filmCraftSelected} kind="image" />
         {history.length > 0 ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 w-full pt-8 animate-fade-in-up">
             {history.map((entry, idx) => {
@@ -1454,7 +1456,7 @@ export default function ImageStudio({
                 onInput={handleTextareaInput}
                 placeholder={placeholderText}
                 rows={1}
-                className="w-full bg-transparent border-none text-white text-sm placeholder:text-white/30 focus:outline-none resize-none pt-1 leading-relaxed min-h-[40px] max-h-[150px] md:max-h-[250px] overflow-y-auto custom-scrollbar"
+                className="w-full bg-transparent border-none text-white text-sm placeholder:text-white/50 focus:outline-none resize-none pt-1 leading-relaxed min-h-[40px] max-h-[150px] md:max-h-[250px] overflow-y-auto custom-scrollbar"
               />
             </div>
           </div>

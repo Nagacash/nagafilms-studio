@@ -27,3 +27,18 @@ export const SHOWCASE_CLIPS = [
   { id: "c3", type: "video", src: `${B}/clip-03.mp4`, poster: `${B}/still-03.jpg`, caption: "Bracelet orbit", prompt: `Slow orbit around a brushed gold bracelet on black slate, a lime-green light strip glides across its surface, water droplets shimmer. ${CLIP_STYLE}` },
   { id: "c4", type: "video", src: `${B}/clip-04.mp4`, poster: `${B}/still-05.jpg`, caption: "Harbour drift", prompt: `Aerial drift over Hamburg harbour cranes at blue hour, mist rolling across wet decks, lime-green and white navigation lights blink. ${CLIP_STYLE}` },
 ];
+
+const FILM = "Photorealistic feature film still, 35mm, film grain, natural skin, no text.";
+const film = (n, caption, scene) => ({ id: `f${n}`, type: "image", src: `${B}/film-0${n}.jpg`, caption, prompt: `${scene} ${FILM}` });
+
+export const FILM_STILLS = [
+  film(1, "Opening night", "A young chef in a mustard apron rolls up the shutter of a tiny noodle bar on a rainy night, warm lantern light on wet cobblestones."),
+  film(2, "First pot", "A young chef in a mustard apron lifts fresh noodles from a steaming pot inside a lantern-lit noodle bar, rain at the window."),
+  film(3, "First customer", "Tight close-up of a young chef looking up with a warm smile, lantern light in her eyes, rain behind."),
+  film(4, "First bowl", "Over the shoulder of an elderly customer, a young chef hands a steaming bowl across the counter, both smiling."),
+  film(5, "Sunrise road", "A woman in a denim jacket relaxes by a vintage teal convertible on an empty desert highway at sunrise, anamorphic wide shot."),
+  film(6, "Basement jazz", "An older trumpet player plays with eyes closed in a smoky basement club, amber spotlight, teal shadows."),
+  film(7, "Night crossing", "A man under a clear umbrella crosses a rain-soaked street at night, magenta and cyan reflections, neo-noir."),
+  film(9, "Night shift", "A friendly young chef in a white jacket and headband smiles at the camera in a warm, busy noodle bar."),
+  film(8, "The lighthouse", "A grandfather and child in yellow raincoats by a lighthouse at stormy dusk, waves breaking, golden light on the horizon."),
+];

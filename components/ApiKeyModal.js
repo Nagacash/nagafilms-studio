@@ -54,7 +54,7 @@ export default function ApiKeyModal({ onSave }) {
               value={key}
               onChange={(e) => { setKey(e.target.value); setError(''); }}
               placeholder="Paste your key here..."
-              className="w-full bg-white/5 border border-white/[0.03] rounded-md px-5 py-3 text-sm text-white placeholder:text-white/10 focus:outline-none focus:ring-1 focus:ring-[#00ff88]/30 focus:bg-white/[0.07] transition-all"
+              className="w-full bg-white/5 border border-white/[0.03] rounded-md px-5 py-3 text-sm text-white placeholder:text-white/50 focus:outline-none focus:ring-1 focus:ring-[#00ff88]/30 focus:bg-white/[0.07] transition-all"
               suppressHydrationWarning
             />
             {error && <p className="mt-2 text-red-500/80 text-[11px] font-medium ml-1">{error}</p>}

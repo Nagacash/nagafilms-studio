@@ -2,8 +2,9 @@
 
 import { useEffect, useRef, useState } from "react";
 
-async function saveUrl(url, filename) {
+export async function saveUrl(url, filename) {
   const response = await fetch(url);
+  if (!response.ok) throw new Error(`Download failed (${response.status})`);
   const blob = await response.blob();
   const blobUrl = URL.createObjectURL(blob);
   const a = document.createElement("a");

@@ -207,13 +207,13 @@ export default function CharacterLibrary({ apiKey, onInsertTag }) {
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="Character name"
-            className="mb-2 w-full rounded-md border border-white/10 bg-white/5 px-2.5 py-2 text-xs text-white placeholder:text-white/25 outline-none focus:border-accent/40"
+            className="mb-2 w-full rounded-md border border-white/10 bg-white/5 px-2.5 py-2 text-xs text-white placeholder:text-white/50 outline-none focus:border-accent/40"
           />
           <input
             value={outfit}
             onChange={(e) => setOutfit(e.target.value)}
             placeholder={mode === "sheet" ? "Outfit / costume for sheet" : "Optional description"}
-            className="mb-2 w-full rounded-md border border-white/10 bg-white/5 px-2.5 py-2 text-xs text-white placeholder:text-white/25 outline-none focus:border-accent/40"
+            className="mb-2 w-full rounded-md border border-white/10 bg-white/5 px-2.5 py-2 text-xs text-white placeholder:text-white/50 outline-none focus:border-accent/40"
           />
 
           <input

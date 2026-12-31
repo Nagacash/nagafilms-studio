@@ -7,7 +7,7 @@
  */
 import ShowcaseStrip from "./ShowcaseStrip.jsx";
 
-export default function StudioEmptyState({ label, title, subtitle, steps = [], ideas = [], onPickIdea, showcase = [], docked = false }) {
+export default function StudioEmptyState({ label, title, subtitle, steps = [], ideas = [], onPickIdea, showcase = [], showcaseLabel, showcaseHint, docked = false }) {
   return (
     <div className={`flex flex-col items-center justify-center min-h-full animate-fade-in-up px-4 py-8 ${docked ? "pb-80 lg:pb-8" : "pb-56"}`}>
       <span className="mb-6 rounded-xl border border-white/10 bg-white/5 px-3 py-1 text-[11px] font-medium text-white/50">
@@ -16,7 +16,7 @@ export default function StudioEmptyState({ label, title, subtitle, steps = [], i
       <h1 className="text-4xl sm:text-5xl md:text-6xl font-semibold text-white tracking-[-0.035em] leading-[1.02] mb-4 text-center [text-wrap:balance]">
         {title}
       </h1>
-      <p className="text-white/45 text-sm md:text-base text-center max-w-md leading-relaxed [text-wrap:pretty]">
+      <p className="text-white/68 text-sm md:text-base text-center max-w-md leading-relaxed [text-wrap:pretty]">
         {subtitle}
       </p>
       {steps.length > 0 && (
@@ -26,7 +26,7 @@ export default function StudioEmptyState({ label, title, subtitle, steps = [], i
               <div className="h-full rounded-[calc(1.75rem-0.375rem)] bg-[var(--bg-panel)]/90 p-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
                 <span className="font-mono text-xs tabular-nums text-[#bef264]">{String(i + 1).padStart(2, "0")}</span>
                 <p className="mt-4 text-base font-semibold tracking-[-0.01em] text-white">{title}</p>
-                <p className="mt-1 text-[13px] leading-relaxed text-white/45">{body}</p>
+                <p className="mt-1 text-[13px] leading-relaxed text-white/68">{body}</p>
               </div>
             </li>
           ))}
@@ -46,7 +46,7 @@ export default function StudioEmptyState({ label, title, subtitle, steps = [], i
           ))}
         </div>
       )}
-      <ShowcaseStrip items={showcase} onPick={onPickIdea} />
+      <ShowcaseStrip items={showcase} onPick={onPickIdea} label={showcaseLabel} hint={showcaseHint} />
     </div>
   );
 }

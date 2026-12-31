@@ -8,6 +8,7 @@ import { removeHistoryEntry, deleteGenerationRecord } from "../galleryHistory.js
 import StudioEmptyState from "./StudioEmptyState.jsx";
 import { SHOWCASE_CLIPS, SHOWCASE_STILLS } from "../showcase.js";
 import StudioSpecStrip from "./StudioSpecStrip.jsx";
+import GalleryKeepBar from "./GalleryKeepBar.jsx";
 
 // ─── Constants (inlined from promptUtils) ───────────────────────────────────
 
@@ -733,6 +734,7 @@ export default function CinemaStudio({
       
       {/* ── CENTRAL GALLERY AREA ── */}
       <div className="flex-1 w-full max-w-7xl mx-auto overflow-y-auto custom-scrollbar pb-40 lg:pb-8 px-2 lg:order-2 lg:max-w-none lg:px-6">
+        <GalleryKeepBar entries={history} kind="image" />
         {history.length > 0 ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 w-full pt-4 animate-fade-in-up">
             {history.map((entry, idx) => (
@@ -928,7 +930,7 @@ export default function CinemaStudio({
               <textarea
                 ref={textareaRef}
                 placeholder="Describe your cinema scene..."
-                className="w-full bg-transparent border-none text-white text-sm placeholder:text-white/10 focus:outline-none resize-none pt-1 leading-relaxed min-h-[40px] max-h-[150px] md:max-h-[250px] overflow-y-auto custom-scrollbar disabled:opacity-40"
+                className="w-full bg-transparent border-none text-white text-sm placeholder:text-white/50 focus:outline-none resize-none pt-1 leading-relaxed min-h-[40px] max-h-[150px] md:max-h-[250px] overflow-y-auto custom-scrollbar disabled:opacity-40"
                 rows={1}
                 onInput={handleTextareaInput}
               />

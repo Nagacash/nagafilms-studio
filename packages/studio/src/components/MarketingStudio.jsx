@@ -7,6 +7,7 @@ import { AiGeneratedMark, AiFullscreenCaption } from "./AiGeneratedMark.jsx";
 import { removeHistoryEntry, deleteGenerationRecord } from "../galleryHistory.js";
 import StudioEmptyState from "./StudioEmptyState.jsx";
 import { SHOWCASE_CLIPS, SHOWCASE_STILLS } from "../showcase.js";
+import GalleryKeepBar from "./GalleryKeepBar.jsx";
 
 const SCROLLBAR_STYLE = `
   .custom-scrollbar-thin::-webkit-scrollbar {
@@ -382,6 +383,7 @@ export default function MarketingStudio({ apiKey, droppedFiles, onFilesHandled }
       
       {/* ── MAIN CONTENT AREA ── */}
       <div className="flex-1 overflow-y-auto custom-scrollbar p-6 pb-40">
+        <GalleryKeepBar entries={history} kind="video" />
         {history.length > 0 ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 animate-fade-in-up">
             {history.map((entry, idx) => (
@@ -476,7 +478,7 @@ export default function MarketingStudio({ apiKey, droppedFiles, onFilesHandled }
               onInput={handleTextareaInput}
               placeholder="Describe your ad script... Use @image1 for product, @image2 for avatar."
               rows={1}
-              className="w-full bg-transparent border-none text-white text-sm placeholder:text-white/20 focus:outline-none resize-none pt-1 leading-relaxed min-h-[44px] max-h-[300px] custom-scrollbar font-medium"
+              className="w-full bg-transparent border-none text-white text-sm placeholder:text-white/50 focus:outline-none resize-none pt-1 leading-relaxed min-h-[44px] max-h-[300px] custom-scrollbar font-medium"
             />
           </div>
 

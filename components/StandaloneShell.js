@@ -10,9 +10,16 @@ import StudioLoginGate from './StudioLoginGate';
 import LogoutButton, { logoutEverywhere } from './LogoutButton';
 import StudioTabMoodStrip from './StudioTabMoodStrip';
 import { shellStrings, readShellLang } from '@/lib/studio/shell-i18n';
+import StudioHome from './StudioHome';
 import { STUDIO_AESTHETICS } from '@/lib/studio-aesthetics';
 
 const TABS = [
+  {
+    id: 'home',
+    label: 'Home',
+    blurb: 'Start with a sentence or borrow a prompt from an example.',
+    howTo: '1) Describe it  2) Pick image or video  3) Generate',
+  },
   {
     id: 'image',
     label: 'Image',
@@ -126,7 +133,7 @@ export default function StandaloneShell() {
   const getInitialTab = () => {
     const firstSegment = slug[0];
     if (firstSegment && TABS.find((t) => t.id === firstSegment)) return firstSegment;
-    return 'image';
+    return 'home';
   };
 
   const [apiKey, setApiKey] = useState(null);
@@ -416,7 +423,7 @@ export default function StandaloneShell() {
             </div>
             <div className="flex flex-col items-center">
               <span className="text-xl font-bold text-white">Drop your media here</span>
-              <span className="text-sm text-white/40">Images, videos, or audio files</span>
+              <span className="text-sm text-white/65">Images, videos, or audio files</span>
             </div>
           </div>
         </div>
@@ -426,7 +433,7 @@ export default function StandaloneShell() {
         <div className="flex items-center gap-3">
           <img src="/assets/NAGA_round.png" alt="Naga Films" className="h-8 w-8 object-contain" />
           <span className="hidden text-[14px] font-semibold tracking-[-0.01em] lg:block">
-            Naga Films <span className="font-normal text-white/45">Studio</span>
+            Naga Films <span className="font-normal text-white/68">Studio</span>
           </span>
         </div>
 
@@ -446,14 +453,14 @@ export default function StandaloneShell() {
                 className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-2 text-[13px] font-semibold tracking-[-0.005em] transition-colors ${
                   isActive
                     ? 'bg-white/10 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]'
-                    : 'text-white/50 hover:bg-white/5 hover:text-white'
+                    : 'text-white/70 hover:bg-white/5 hover:text-white'
                 }`}
               >
                 {tabLabel(tab)}
                 {galleryCounts[tab.id] > 0 && (
                   <span
                     className={`rounded-full px-1.5 py-0 text-[10px] font-bold tabular-nums leading-[1.6] ${
-                      isActive ? 'bg-black/20 text-black/70' : 'bg-white/10 text-white/50'
+                      isActive ? 'bg-black/20 text-black/70' : 'bg-white/10 text-white/70'
                     }`}
                   >
                     {galleryCounts[tab.id]}
@@ -512,7 +519,7 @@ export default function StandaloneShell() {
               aria-hidden
             />
             <span className="flex items-baseline gap-1.5 leading-none">
-              <span className="text-[11px] font-medium text-white/40">{t.credits}</span>
+              <span className="text-[11px] font-medium text-white/65">{t.credits}</span>
               <span
                 className={`text-[13px] font-semibold tabular-nums transition-colors ${
                   isEmptyCredits
@@ -558,7 +565,7 @@ export default function StandaloneShell() {
             Settings
           </button>
           <LogoutButton
-            className="inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-[13px] font-medium text-white/45 transition-colors hover:bg-white/5 hover:text-white"
+            className="inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-[13px] font-medium text-white/68 transition-colors hover:bg-white/5 hover:text-white"
           />
         </div>
       </header>
@@ -593,18 +600,18 @@ export default function StandaloneShell() {
       {activeTabMeta && (
         <div className="relative z-10 flex-shrink-0">
           {/* One quiet notice line: local-storage + AI-origin disclosure (kept for compliance) */}
-          <p className="mx-auto max-w-[1680px] px-6 pt-2.5 text-center text-[11.5px] leading-snug text-white/35 lg:px-8">
+          <p className="mx-auto max-w-[1680px] px-6 pt-2.5 text-center text-[11.5px] leading-snug text-white/62 lg:px-8">
             {LOCAL_GALLERY_TABS.has(activeTab) && (
               <>
-                <span className="text-white/50">Local only.</span> {LOCAL_STORAGE_NOTICE}{' '}
+                <span className="text-white/70">Local only.</span> {LOCAL_STORAGE_NOTICE}{' '}
               </>
             )}
             {AI_ORIGIN_NOTICE}{' '}
-            <Link href="/terms" className="text-white/50 underline underline-offset-2 hover:text-[#bef264]">
+            <Link href="/terms" className="text-white/70 underline underline-offset-2 hover:text-[#bef264]">
               Terms
             </Link>
             {' · '}
-            <Link href="/policy#eu-ai-act" className="text-white/50 underline underline-offset-2 hover:text-[#bef264]">
+            <Link href="/policy#eu-ai-act" className="text-white/70 underline underline-offset-2 hover:text-[#bef264]">
               AI Act
             </Link>
           </p>
@@ -620,14 +627,14 @@ export default function StandaloneShell() {
                   className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-2 text-[13px] font-semibold tracking-[-0.005em] ${
                     isActive
                       ? 'bg-[#bef264] text-black shadow-[0_0_16px_rgba(190,242,100,0.2)]'
-                      : 'border border-[#ffffff]/15 text-white/55 hover:border-[#ffffff]/30 hover:text-[#ffffff]'
+                      : 'border border-[#ffffff]/15 text-white/74 hover:border-[#ffffff]/30 hover:text-[#ffffff]'
                   }`}
                 >
                   {tabLabel(tab)}
                   {galleryCounts[tab.id] > 0 && (
                     <span
                       className={`rounded-full px-1.5 py-0 text-[10px] font-bold tabular-nums leading-[1.6] ${
-                        isActive ? 'bg-black/20 text-black/70' : 'bg-white/10 text-white/50'
+                        isActive ? 'bg-black/20 text-black/70' : 'bg-white/10 text-white/70'
                       }`}
                     >
                       {galleryCounts[tab.id]}
@@ -644,6 +651,13 @@ export default function StandaloneShell() {
       <StudioTabMoodStrip aesthetic={activeTab === 'storyboard' || galleryCounts[activeTab] ? null : STUDIO_AESTHETICS[activeTab]} />
 
       <div className="relative z-10 min-h-0 flex-1 ">
+        {activeTab === 'home' && (
+          <StudioHome
+            lang={lang}
+            persist={GALLERY_PERSIST}
+            onOpen={handleTabChange}
+          />
+        )}
         {activeTab === 'image' && (
           <ImageStudio
             apiKey={studioKey}
@@ -678,7 +692,7 @@ export default function StandaloneShell() {
           <LipSyncStudio apiKey={studioKey} droppedFiles={droppedFiles} onFilesHandled={handleFilesHandled} />
         )}
         {activeTab === 'cinema' && <CinemaStudio apiKey={studioKey} />}
-        {activeTab === 'storyboard' && <StoryboardStudio apiKey={studioKey} />}
+        {activeTab === 'storyboard' && <StoryboardStudio apiKey={studioKey} onOpen={handleTabChange} />}
         {activeTab === 'marketing' && (
           <MarketingStudio apiKey={studioKey} droppedFiles={droppedFiles} onFilesHandled={handleFilesHandled} />
         )}
@@ -688,7 +702,7 @@ export default function StandaloneShell() {
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#0a0812]/70 backdrop-blur-md animate-fade-in-up">
           <div className="w-full max-w-sm rounded-xl border border-[#ffffff]/20 bg-[var(--bg-panel)] p-8 shadow-2xl shadow-[#ffffff]/10">
             <h2 className="mb-2 text-lg font-bold text-white">{t.settings}</h2>
-            <p className="mb-8 text-[13px] text-white/55">
+            <p className="mb-8 text-[13px] text-white/74">
               Wallet, gallery, and Naga Film Editor (timeline cut in the browser via Editor
               in the top bar).
             </p>
@@ -697,7 +711,7 @@ export default function StandaloneShell() {
               <div className="rounded-md border border-[#ffffff]/15 bg-[#ffffff]/5 p-4">
                 <label className="mb-2 block text-xs font-bold text-[#ffffff]/80">{t.balance}</label>
                 <div className="text-2xl font-black text-[#bef264]">{balanceLabel}</div>
-                <p className="text-[13px] text-white/35 mt-2">
+                <p className="text-[13px] text-white/62 mt-2">
                   Model costs are shown in the picker. Failed generations restore credits automatically.
                 </p>
                 <Link
@@ -712,7 +726,7 @@ export default function StandaloneShell() {
                 <label className="block text-xs font-bold text-amber-200/80 mb-2">
                   Gallery history
                 </label>
-                <p className="text-[13px] leading-relaxed text-white/45">
+                <p className="text-[13px] leading-relaxed text-white/68">
                   Images and clips from Image, Video, Lip Sync, Cinema, and Marketing studios are{' '}
                   <strong className="text-white/60">not stored on our servers</strong>. They stay in
                   this browser&apos;s local storage only. Clearing site data, switching devices, or
@@ -730,12 +744,12 @@ export default function StandaloneShell() {
                       ? `$${Number(muapiOperatorBalance).toLocaleString(undefined, { maximumFractionDigits: 4 })}`
                       : 'Loading…'}
                   </div>
-                  <p className="text-[13px] text-white/35 mt-2">
+                  <p className="text-[13px] text-white/62 mt-2">
                     Server-side provider float — not shown to regular users.
                   </p>
                   <Link
                     href="/admin"
-                    className="inline-block mt-3 text-[12px] font-semibold text-white/50 hover:text-[#bef264]"
+                    className="inline-block mt-3 text-[12px] font-semibold text-white/70 hover:text-[#bef264]"
                   >
                     Open admin console →
                   </Link>

@@ -28,6 +28,7 @@ import GalleryDeleteButton from "./GalleryDeleteButton.jsx";
 import { AiGeneratedMark, AiFullscreenCaption } from "./AiGeneratedMark.jsx";
 import { removeHistoryEntry, deleteGenerationRecord } from "../galleryHistory.js";
 import { getGenerationCharge } from "../walletEvents.js";
+import GalleryKeepBar from "./GalleryKeepBar.jsx";
 import {
   isI2vModelId,
   isLiveI2vModel,
@@ -1388,6 +1389,7 @@ export default function VideoStudio({
             {filmCraftError || motionError}
           </p>
         )}
+        <GalleryKeepBar entries={history} selectedIds={filmCraftSelected} kind="video" />
         {history.length > 0 ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 w-full pt-8 animate-fade-in-up">
             {history.map((entry, idx) => {
@@ -1872,7 +1874,7 @@ export default function VideoStudio({
                 placeholder={promptPlaceholder}
                 disabled={promptDisabled}
                 rows={1}
-                className="w-full bg-transparent border-none text-white text-sm placeholder:text-white/30 focus:outline-none resize-none pt-1 leading-relaxed min-h-[40px] max-h-[150px] md:max-h-[250px] lg:min-h-[180px] lg:max-h-[40vh] overflow-y-auto custom-scrollbar disabled:opacity-40"
+                className="w-full bg-transparent border-none text-white text-sm placeholder:text-white/50 focus:outline-none resize-none pt-1 leading-relaxed min-h-[40px] max-h-[150px] md:max-h-[250px] lg:min-h-[180px] lg:max-h-[40vh] overflow-y-auto custom-scrollbar disabled:opacity-40"
               />
             </div>
           </div>

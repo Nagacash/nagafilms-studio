@@ -15,6 +15,8 @@ import { AiGeneratedMark, AiFullscreenCaption } from "./AiGeneratedMark.jsx";
 import { removeHistoryEntry, deleteGenerationRecord } from "../galleryHistory.js";
 import StudioEmptyState from "./StudioEmptyState.jsx";
 import StudioSpecStrip from "./StudioSpecStrip.jsx";
+import GalleryKeepBar from "./GalleryKeepBar.jsx";
+import { FILM_STILLS } from "../showcase.js";
 
 // ---------------------------------------------------------------------------
 // Upload button states
@@ -226,7 +228,7 @@ function Dropdown({ isOpen, items, selectedId, onSelect, onClose, anchorRef }) {
           <div className="flex items-start justify-between gap-2">
             <div className="min-w-0">
               <div>{item.name}</div>
-              <div className="text-[10px] text-white/35 font-mono truncate">{item.id}</div>
+              <div className="text-[10px] text-white/62 font-mono truncate">{item.id}</div>
               {item.description && (
                 <div className="text-xs text-muted mt-0.5">
                   {item.description.slice(0, 60)}...
@@ -511,6 +513,13 @@ export default function LipSyncStudio({
     [apiKey],
   );
 
+  // Sample portraits go through the normal upload, so the provider gets a real URL.
+  const useSamplePortrait = async (src) => {
+    switchToImage();
+    const blob = await (await fetch(src)).blob();
+    await handleImageUpload(new File([blob], src.split("/").pop(), { type: blob.type }));
+  };
+
   const handleVideoPick = useCallback(
     async (file) => {
       if (file.size > 50 * 1024 * 1024) {
@@ -766,6 +775,7 @@ export default function LipSyncStudio({
       
       {/* ── CENTRAL GALLERY AREA ── */}
       <div className="flex-1 w-full max-w-7xl mx-auto overflow-y-auto custom-scrollbar pb-40 lg:pb-8 px-2 lg:order-2 lg:max-w-none lg:px-6">
+        <GalleryKeepBar entries={history} kind="video" />
         {history.length > 0 ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 w-full pt-4 animate-fade-in-up">
             {history.map((entry, idx) => (
@@ -837,7 +847,7 @@ export default function LipSyncStudio({
                       {entry.model?.name || entry.model || "Lip Sync"}
                     </span>
                     {entry.resolution && (
-                      <span className="text-[10px] text-white/40">{entry.resolution}</span>
+                      <span className="text-[10px] text-white/65">{entry.resolution}</span>
                     )}
                   </div>
                 </div>
@@ -855,6 +865,10 @@ export default function LipSyncStudio({
               ["Add audio", "Upload speech, or describe the speech style."],
               ["Sync", "Preview the clip and download the take you like."],
             ]}
+            showcaseLabel="Try a portrait"
+            showcaseHint="Tap one to load it"
+            showcase={[2, 7, 5, 1].map((i) => ({ ...FILM_STILLS[i], prompt: FILM_STILLS[i].src }))}
+            onPickIdea={useSamplePortrait}
           />
         )}
       </div>
@@ -874,7 +888,7 @@ export default function LipSyncStudio({
                 type="button"
                 onClick={onSwitch}
                 className={`flex-1 rounded-xl px-3 py-2 text-xs font-medium transition-colors duration-300 ${
-                  inputMode === mode ? "bg-white/10 text-white" : "text-white/45 hover:text-white"
+                  inputMode === mode ? "bg-white/10 text-white" : "text-white/68 hover:text-white"
                 }`}
               >
                 {label}
@@ -898,7 +912,7 @@ export default function LipSyncStudio({
                       fill="none"
                       stroke="currentColor"
                       strokeWidth="2"
-                      className="text-white/40 group-hover:text-accent transition-colors"
+                      className="text-white/65 group-hover:text-accent transition-colors"
                     >
                       <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
                       <circle cx="8.5" cy="8.5" r="1.5" />
@@ -926,7 +940,7 @@ export default function LipSyncStudio({
                   accept="video/*"
                   label="Video"
                   icon={
-                    <VideoIcon className="text-white/40 group-hover:text-accent transition-colors" />
+                    <VideoIcon className="text-white/65 group-hover:text-accent transition-colors" />
                   }
                   onUpload={handleVideoPick}
                   onClear={() => {
@@ -948,7 +962,7 @@ export default function LipSyncStudio({
                 accept="audio/*"
                 label="Audio"
                 icon={
-                  <MicIcon className="text-white/40 group-hover:text-accent transition-colors" />
+                  <MicIcon className="text-white/65 group-hover:text-accent transition-colors" />
                 }
                 onUpload={handleAudioPick}
                 onClear={() => {
@@ -972,7 +986,7 @@ export default function LipSyncStudio({
                   value={prompt}
                   onChange={(e) => setPrompt(e.target.value)}
                   placeholder="Describe speech style..."
-                  className="w-full bg-transparent border-none text-white text-sm placeholder:text-white/10 focus:outline-none resize-none pt-1 leading-relaxed min-h-[40px] max-h-[150px] md:max-h-[250px] overflow-y-auto custom-scrollbar disabled:opacity-40"
+                  className="w-full bg-transparent border-none text-white text-sm placeholder:text-white/50 focus:outline-none resize-none pt-1 leading-relaxed min-h-[40px] max-h-[150px] md:max-h-[250px] overflow-y-auto custom-scrollbar disabled:opacity-40"
                   rows={1}
                 />
               </div>

@@ -1,13 +1,13 @@
 "use client";
 
 /** "Made with Naga" examples. Click a tile to load its prompt. */
-export default function ShowcaseStrip({ items = [], onPick, label = "Made with Naga" }) {
+export default function ShowcaseStrip({ items = [], onPick, label = "Made with Naga", hint = "Tap one to use its prompt" }) {
   if (!items.length) return null;
   return (
     <section className="mt-12 w-full max-w-5xl" aria-label={label}>
       <div className="mb-3 flex items-center justify-between border-b border-white/[0.07] pb-2 font-mono text-[11px] text-white/45">
         <span className="text-white/80">{label}</span>
-        <span>Tap one to use its prompt</span>
+        <span>{hint}</span>
       </div>
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
         {items.map((item) => (
