@@ -6,6 +6,7 @@
  * consistent and guides new users toward their first generation.
  */
 import ShowcaseStrip from "./ShowcaseStrip.jsx";
+import AccentTitle from "./AccentTitle.jsx";
 
 export default function StudioEmptyState({ label, title, subtitle, steps = [], ideas = [], onPickIdea, showcase = [], showcaseLabel, showcaseHint, docked = false }) {
   return (
@@ -14,7 +15,7 @@ export default function StudioEmptyState({ label, title, subtitle, steps = [], i
         {label}
       </span>
       <h1 className="text-4xl sm:text-5xl md:text-6xl font-semibold text-white tracking-[-0.035em] leading-[1.02] mb-4 text-center [text-wrap:balance]">
-        {title}
+        <AccentTitle text={title} />
       </h1>
       <p className="text-white/68 text-sm md:text-base text-center max-w-md leading-relaxed [text-wrap:pretty]">
         {subtitle}

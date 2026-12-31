@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef, useCallback } from "react";
 import ShowcaseStrip from "./ShowcaseStrip.jsx";
+import AccentTitle from "./AccentTitle.jsx";
 import { SHOWCASE_STILLS } from "../showcase.js";
 import { generateImage, generateI2I, uploadFile } from "../muapi.js";
 import {
@@ -1301,7 +1302,7 @@ export default function ImageStudio({
               Image studio
             </span>
             <h1 className="text-4xl sm:text-5xl md:text-6xl font-semibold text-white tracking-[-0.035em] leading-[1.02] mb-5 text-center px-4 [text-wrap:balance]">
-              What do you want to see?
+              <AccentTitle text="What do you want to see?" />
             </h1>
             <p className="text-white/45 text-sm md:text-base text-center max-w-md leading-relaxed [text-wrap:pretty]">
               Describe a scene, character, mood or style. Pick a model below and generate.

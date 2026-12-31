@@ -1,6 +1,7 @@
 "use client";
 
 import React from 'react';
+import AccentTitle from './AccentTitle.jsx';
 import { FaGithub, FaTerminal, FaPlug, FaStar, FaExternalLinkAlt } from 'react-icons/fa';
 
 const FEATURES = [
@@ -71,7 +72,7 @@ export default function McpCliStudio() {
           <div className="px-3 py-1 rounded-xl border border-white/10 bg-white/5 text-[11px] font-bold uppercase tracking-widest text-white/60">
             For developers &amp; AI agents
           </div>
-          <h1 className="text-4xl md:text-5xl font-bold tracking-tight">MCP &amp; CLI</h1>
+          <h1 className="text-4xl md:text-5xl font-bold tracking-tight"><AccentTitle text="MCP & CLI" /></h1>
           <p className="text-white/60 text-base md:text-lg max-w-2xl">
             Use Open Higgsfield AI from your terminal, your IDE, or any MCP-compatible
             assistant. Generate cinematic images, videos, and audio across 100+ models —

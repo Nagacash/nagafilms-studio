@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { FILM_STILLS, SHOWCASE_CLIPS, SHOWCASE_STILLS } from '../packages/studio/src/showcase.js';
+import AccentTitle from '../packages/studio/src/components/AccentTitle.jsx';
 
 const COPY = {
   en: { title: 'What do you want to make?', placeholder: 'A dancer spins on a rooftop at golden hour…', image: 'Image', video: 'Video', go: 'Open in studio', note: 'Nothing is generated or charged until you press Generate.', examples: 'Examples', use: 'Use this prompt', recent: 'Your recent work', local: 'Saved on this device only.' },
@@ -67,7 +68,7 @@ export default function StudioHome({ lang, persist, onOpen }) {
   return (
     <div className="h-full w-full overflow-y-auto custom-scrollbar px-4 pb-24">
       <div className="mx-auto max-w-5xl">
-        <h1 className="pt-10 text-center text-3xl font-bold tracking-tight md:text-4xl">{t.title}</h1>
+        <h1 className="pt-10 text-center text-3xl font-bold tracking-tight md:text-4xl"><AccentTitle text={t.title} /></h1>
         <form
           className="mx-auto mt-6 max-w-2xl rounded-2xl border border-white/10 bg-white/[0.03] p-3 focus-within:border-[#bef264]/50"
           onSubmit={(e) => {
