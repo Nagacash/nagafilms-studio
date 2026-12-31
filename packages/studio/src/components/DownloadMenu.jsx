@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { pollUpscale } from "../upscale-poll.js";
 
 export async function saveUrl(url, filename) {
   const response = await fetch(url);
@@ -69,13 +70,7 @@ export default function DownloadMenu({ url, filename, kind = "image", className 
       let data = await res.json().catch(() => ({}));
       if (!res.ok && res.status !== 202) throw new Error(data.error || `Upscale failed (${res.status})`);
       // Videos can take minutes: poll the signed token until the file is ready.
-      for (let i = 0; !data.url && i < 120; i++) {
-        await sleep(3000);
-        const poll = await fetch(`/api/upscale?token=${encodeURIComponent(data.token)}`, { credentials: "include" });
-        data = await poll.json().catch(() => ({}));
-        if (poll.status !== 202 && !poll.ok) throw new Error(data.error || `Upscale failed (${poll.status})`);
-      }
-      if (!data.url) throw new Error("Still processing after several minutes. Try this again shortly.");
+      data = { url: await pollUpscale(data, { fetch: (...a) => fetch(...a), sleep }) };
       const ext = kind === "video" ? "mp4" : "jpg";
       await saveUrl(data.url, `${filename}-${opt.label.toLowerCase().replace("×", "x")}.${ext}`);
       setOpen(false);
