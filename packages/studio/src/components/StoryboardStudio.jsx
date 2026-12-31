@@ -34,14 +34,14 @@ const POLL_MS = 3500;
 const focusRing =
   "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#bef264)]";
 
-const fieldClass = `w-full rounded-xl border border-[var(--border-color,rgba(255,255,255,0.1))] bg-white/5 outline-none focus:border-[var(--border-accent,rgba(190,242,100,0.25))] ${focusRing}`;
+const fieldClass = `w-full rounded-2xl border border-white/10 bg-black/30 outline-none transition focus:border-[#bef264]/40 ${focusRing}`;
 
-const btnGhost = `inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-xl border border-[var(--border-color,rgba(255,255,255,0.1))] px-3 py-2 text-xs font-semibold uppercase tracking-[0.06em] text-white/60 transition-colors duration-200 hover:border-[var(--border-accent)] hover:text-[var(--color-primary,#bef264)] disabled:cursor-not-allowed disabled:opacity-40 ${focusRing}`;
+const btnGhost = `inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-4 py-2 text-[13px] font-medium text-white/80 transition hover:border-[#bef264]/50 hover:text-white disabled:cursor-not-allowed disabled:opacity-40 ${focusRing}`;
 
-const btnPrimary = `inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-xl bg-[var(--color-primary,#bef264)] px-3 py-2 text-xs font-bold uppercase tracking-[0.06em] text-black transition-colors duration-200 hover:bg-[var(--color-primary-hover,#d9f99d)] disabled:cursor-not-allowed disabled:opacity-40 ${focusRing}`;
+const btnPrimary = `inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-full bg-[#bef264] px-5 py-2 text-[13px] font-bold text-black shadow-[0_0_30px_-8px_rgba(190,242,100,0.6)] transition hover:brightness-110 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-40 disabled:shadow-none ${focusRing}`;
 
 const panelClass =
-  "rounded-2xl border border-[var(--border-color,rgba(255,255,255,0.15))] bg-[var(--bg-panel,#12101a)] shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]";
+  "rounded-3xl border border-white/10 bg-gradient-to-b from-white/[0.06] to-white/[0.02]";
 
 const cardHover =
   "transition-colors duration-200 motion-reduce:transition-none hover:border-[#ffffff]/35";
@@ -56,26 +56,10 @@ const STYLE_PRESETS = [
 ];
 
 const WORKFLOW_STEPS = [
-  {
-    n: "01",
-    title: "Create shell",
-    body: "Name the series and lock your premise. Free — no credits held.",
-  },
-  {
-    n: "02",
-    title: "Add episode",
-    body: "Use Manual add. Everything else builds on an episode.",
-  },
-  {
-    n: "03",
-    title: "Library + shots",
-    body: "Character identities, then frame-by-frame boards.",
-  },
-  {
-    n: "04",
-    title: "Export PDF",
-    body: "Consolidated board for review and handoff.",
-  },
+  { n: "01", title: "Your story", body: "Name it and describe it. Free." },
+  { n: "02", title: "Characters", body: "People and places that stay the same in every shot." },
+  { n: "03", title: "Shots", body: "The pictures, scene by scene." },
+  { n: "04", title: "PDF", body: "Your whole storyboard in one document." },
 ];
 
 const STORYBOARD_MEDIA = "h-full w-full scale-[1.04] object-cover";
@@ -96,55 +80,6 @@ function StoryboardMediaOverlays({ light = false }) {
       <div className="pointer-events-none absolute -top-8 left-1/4 h-24 w-32 rounded-full bg-[#ffffff]/[0.1] blur-[60px]" />
       <div className="pointer-events-none absolute bottom-0 right-0 h-20 w-28 rounded-full bg-[#bef264]/[0.08] blur-[50px]" />
     </>
-  );
-}
-
-function StoryboardPanelFrame({
-  src,
-  alt,
-  label,
-  type = "image",
-  poster,
-  className = "",
-  objectPosition = "center",
-  border = "pink",
-  videoRef,
-}) {
-  const borderCls =
-    border === "cyan" ? "border-[#bef264]/25" : "border-[#ffffff]/25";
-
-  return (
-    <div className={`relative overflow-hidden ${borderCls} border ${className}`}>
-      {type === "video" ? (
-        <video
-          ref={videoRef}
-          src={src}
-          poster={poster}
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="auto"
-          className={STORYBOARD_MEDIA}
-          style={{ objectPosition }}
-        />
-      ) : (
-        <img
-          src={src}
-          alt={alt}
-          className={STORYBOARD_MEDIA}
-          style={{ objectPosition }}
-        />
-      )}
-      <StoryboardMediaOverlays light />
-      {label ? (
-        <div className="absolute bottom-0 left-0 right-0 z-[1] bg-gradient-to-t from-[#0a0812]/75 to-transparent px-2 py-1.5">
-          <span className="text-[8px] font-bold uppercase tracking-[0.12em] text-[#bef264]/90">
-            {label}
-          </span>
-        </div>
-      ) : null}
-    </div>
   );
 }
 
@@ -172,7 +107,7 @@ function SectionHeading({ title, description, meta }) {
 function WorkflowRail({ activeStep = 0, compact = false }) {
   return (
     <ol
-      className={`flex gap-1.5 ${compact ? "overflow-x-auto pb-0.5" : "mt-4 flex-col"}`}
+      className={`flex gap-1.5 ${compact ? "overflow-x-auto pb-0.5" : "mt-4 grid sm:grid-cols-2 lg:grid-cols-4"}`}
       aria-label="Storyboard workflow"
     >
       {WORKFLOW_STEPS.map((step, i) => {
@@ -181,7 +116,7 @@ function WorkflowRail({ activeStep = 0, compact = false }) {
         return (
           <li
             key={step.n}
-            className={`min-w-0 flex-1 border px-2 py-2 transition-colors duration-200 motion-reduce:transition-none ${
+            className={`min-w-0 flex-1 rounded-2xl border p-3 transition-colors duration-200 motion-reduce:transition-none ${
               done
                 ? "border-[#bef264]/35 bg-[#bef264]/8"
                 : current
@@ -215,26 +150,18 @@ function WorkflowRail({ activeStep = 0, compact = false }) {
   );
 }
 
-function deriveWorkflowStep({ selectedId, characters, shots, pdfStatus }) {
-  if (!selectedId) return 0;
-  if (extractExportUrl(pdfStatus)) return 4;
-  if (shots.length > 0) return 3;
-  if (characters.length > 0) return 2;
-  return 1;
-}
-
 function FieldLabel({ children, hint, htmlFor }) {
   return (
     <div className="mb-2 flex items-baseline justify-between gap-2">
       {htmlFor ? (
         <label
           htmlFor={htmlFor}
-          className="text-[10px] font-semibold uppercase tracking-[0.16em] text-white/74"
+          className="text-[12px] font-semibold text-white/74"
         >
           {children}
         </label>
       ) : (
-        <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-white/74">
+        <span className="text-[12px] font-semibold text-white/74">
           {children}
         </span>
       )}
@@ -251,11 +178,11 @@ function EpisodeStepper({ value, min, max, onChange, disabled }) {
         disabled={disabled || value <= min}
         onClick={() => onChange(Math.max(min, value - 1))}
         aria-label="Fewer episodes"
-        className={`inline-flex h-11 w-11 items-center justify-center border border-[var(--border-color)] bg-white/[0.02] text-lg text-white/70 transition-colors hover:border-[var(--border-accent)] hover:text-[var(--color-primary,#bef264)] disabled:cursor-not-allowed disabled:opacity-30 ${focusRing}`}
+        className={`inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-lg text-white/70 transition-colors hover:border-[var(--border-accent)] hover:text-[var(--color-primary,#bef264)] disabled:cursor-not-allowed disabled:opacity-30 ${focusRing}`}
       >
         −
       </button>
-      <div className="flex h-11 min-w-[3.5rem] items-center justify-center border-y border-[var(--border-color)] bg-black/20 px-3 tabular-nums text-sm font-semibold">
+      <div className="flex h-11 min-w-[3.5rem] items-center justify-center px-3 tabular-nums text-sm font-semibold">
         {value}
       </div>
       <button
@@ -263,7 +190,7 @@ function EpisodeStepper({ value, min, max, onChange, disabled }) {
         disabled={disabled || value >= max}
         onClick={() => onChange(Math.min(max, value + 1))}
         aria-label="More episodes"
-        className={`inline-flex h-11 w-11 items-center justify-center border border-[var(--border-color)] bg-white/[0.02] text-lg text-white/70 transition-colors hover:border-[var(--border-accent)] hover:text-[var(--color-primary,#bef264)] disabled:cursor-not-allowed disabled:opacity-30 ${focusRing}`}
+        className={`inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-lg text-white/70 transition-colors hover:border-[var(--border-accent)] hover:text-[var(--color-primary,#bef264)] disabled:cursor-not-allowed disabled:opacity-30 ${focusRing}`}
       >
         +
       </button>
@@ -405,7 +332,6 @@ export default function StoryboardStudio({ apiKey }) {
   const [addShotIndex, setAddShotIndex] = useState(1);
   const [addDescription, setAddDescription] = useState("");
   const pollBusyRef = useRef(false);
-  const heroFilmstripRef = useRef(null);
   const shownFailureRef = useRef(null);
 
   const selected = useMemo(
@@ -450,16 +376,6 @@ export default function StoryboardStudio({ apiKey }) {
       cancelled = true;
     };
   }, []);
-
-  useEffect(() => {
-    if (selectedId) return undefined;
-    const root = heroFilmstripRef.current;
-    if (!root) return undefined;
-    root.querySelectorAll("video").forEach((el) => {
-      void el.play().catch(() => {});
-    });
-    return undefined;
-  }, [selectedId]);
 
   const refreshList = useCallback(async () => {
     if (!apiKey) return;
@@ -512,7 +428,9 @@ export default function StoryboardStudio({ apiKey }) {
           getStoryboardLibrary(apiKey, id).catch(() => null),
           getStoryboardPdfStatus(apiKey, id).catch(() => null),
         ]);
-        setProject(proj);
+        setProject(
+          shotPayload?.episodes ? { ...proj, episodes: shotPayload.episodes } : proj,
+        );
         const nested = flattenStoryboardShots(proj);
         const flat = flattenStoryboardShots(shotPayload);
         setShots(flat.length ? flat : nested);
@@ -756,6 +674,46 @@ export default function StoryboardStudio({ apiKey }) {
       return res;
     });
 
+  // A shot lives inside a scene; without one the server fails the request and refunds it.
+  const needsScene =
+    addTab === "shot" &&
+    episodeList.find((ep) => ep.index === addShotEpisode)?.raw.scenes?.length === 0;
+
+  const pdfUrl = extractExportUrl(pdfStatus);
+  const libraryDone =
+    characters.length > 0 || /library|shot/i.test(String(project?.status || selected?.status));
+  const workflowStep = shots.length ? (pdfUrl ? 4 : 3) : libraryDone ? 2 : 1;
+  const nextStep = shots.length
+    ? pdfUrl
+      ? {
+          title: "Your storyboard is ready",
+          body: "Open the PDF, or change any shot below.",
+          label: "Open PDF",
+          run: () => openExport(pdfStatus, "PDF"),
+        }
+      : {
+          title: "Next: export the PDF",
+          body: "Check the shots below, then put them in one document.",
+          label: "Generate PDF",
+          step: "generatePdf",
+          run: handleGeneratePdf,
+        }
+    : libraryDone
+      ? {
+          title: "Next: make the shots",
+          body: "Turns your story into pictures, shot by shot. Takes a few minutes.",
+          label: "Generate shots",
+          step: "generateShots",
+          run: handleGenerateShots,
+        }
+      : {
+          title: "Next: create your characters",
+          body: "Designs the people and places so they look the same in every shot.",
+          label: "Create characters",
+          step: "generateLibrary",
+          run: handleGenerateLibrary,
+        };
+
   if (!apiKey) {
     return (
       <div className="flex h-full items-center justify-center px-4 text-center text-sm text-white/70">
@@ -766,16 +724,10 @@ export default function StoryboardStudio({ apiKey }) {
 
   const showCharacterSkeleton = loadingDetail && selectedId && characters.length === 0;
   const showShotSkeleton = loadingDetail && selectedId && shots.length === 0;
-  const workflowStep = deriveWorkflowStep({
-    selectedId,
-    characters,
-    shots,
-    pdfStatus,
-  });
 
   return (
     <div className="flex h-full min-h-0 flex-col bg-[var(--bg-app,#0a0812)] text-white lg:flex-row">
-      <aside className="flex max-h-[40vh] w-full shrink-0 flex-col border-b border-[var(--border-color,rgba(255,255,255,0.1))] bg-[var(--bg-card,#080808)] lg:max-h-none lg:w-[min(100%,20rem)] lg:border-b-0 lg:border-r">
+      <aside className="flex max-h-[40vh] w-full shrink-0 flex-col border-b border-[var(--border-color,rgba(255,255,255,0.1))] bg-white/[0.02] lg:max-h-none lg:w-[min(100%,17rem)] lg:border-b-0 lg:border-r">
         <div className="border-b border-[var(--border-color)] p-4">
           <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#bef264]/75">
             Storyboard
@@ -907,31 +859,16 @@ export default function StoryboardStudio({ apiKey }) {
 
         {!selectedId ? (
           <div className="custom-scrollbar flex min-h-0 flex-1 flex-col overflow-y-auto">
-            {/* Hero filmstrip — landing-style media treatment */}
-            <div className="relative overflow-hidden border-b border-[#ffffff]/20">
-              <div ref={heroFilmstripRef} className="relative flex h-36 sm:h-44 lg:h-52">
-                <img
-                  src="/assets/showcase/still-05.jpg"
-                  alt="Hamburg harbour cranes at blue hour"
-                  className={`${STORYBOARD_MEDIA} object-[center_55%]`}
-                />
-                <StoryboardMediaOverlays />
-              </div>
-              <div className="pointer-events-none absolute inset-0 z-[1] flex flex-col justify-end px-4 pb-4 sm:px-6 sm:pb-5">
-                <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#bef264]/85">
-                  New project
-                </p>
-                <h1 className="mt-0.5 text-balance text-2xl font-black tracking-tight sm:text-3xl">
-                  Storyboard
-                </h1>
-                <p className="mt-1.5 max-w-xl text-xs leading-relaxed text-white/70 sm:text-sm">
-                  Set up a series shell, then run library → shots → PDF when you are ready.
-                  Credits are held per step and restored if a step fails.
-                </p>
-              </div>
+            <div className="px-4 pt-8 text-center">
+              <h1 className="text-3xl font-black tracking-tight md:text-5xl">
+                Build a <span className="bg-gradient-to-r from-[#bef264] to-[#5eead4] bg-clip-text text-transparent">series</span>
+              </h1>
+              <p className="mx-auto mt-2 max-w-xl text-[14px] text-white/70">
+                Episodes with the same characters: library, shots, then a PDF. Credits are held per step and returned if a step fails.
+              </p>
             </div>
 
-            <div className="grid flex-1 lg:grid-cols-[minmax(0,1fr)_18rem] xl:grid-cols-[minmax(0,1fr)_20rem]">
+            <div className="mx-auto w-full max-w-4xl pb-10">
               <div className="p-4 sm:p-6">
                 <div className={`divide-y divide-[var(--border-color)] ${panelClass}`}>
                   <section className="p-4 sm:p-5">
@@ -981,7 +918,7 @@ export default function StoryboardStudio({ apiKey }) {
                               type="button"
                               disabled={!!busy}
                               onClick={() => setStyle(preset)}
-                              className={`cursor-pointer px-2.5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.08em] transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-40 ${focusRing} ${
+                              className={`cursor-pointer rounded-full px-3.5 py-1.5 text-[12px] font-medium capitalize transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-40 ${focusRing} ${
                                 active
                                   ? "bg-[var(--color-primary,#bef264)] text-black"
                                   : "border border-[var(--border-color)] bg-white/[0.02] text-white/74 hover:border-[#ffffff]/35 hover:text-white/85"
@@ -1019,52 +956,10 @@ export default function StoryboardStudio({ apiKey }) {
                 </div>
               </div>
 
-              <aside className="border-t border-[var(--border-color)] bg-[var(--bg-card,#0a0812)] p-4 sm:p-5 lg:border-l lg:border-t-0">
-                <div className="mb-5">
-                  <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-white/68">
-                    Sample output
-                  </p>
-                  <div className="flex gap-1.5">
-                    <StoryboardPanelFrame
-                      src="/assets/showcase/still-14.jpg"
-                      alt="Sample character panel"
-                      label="Character"
-                      className="aspect-[4/5] w-[38%] shrink-0"
-                      objectPosition="center top"
-                    />
-                    <div className="flex flex-1 flex-col gap-1.5">
-                      <StoryboardPanelFrame
-                        src="/assets/showcase/still-09.jpg"
-                        alt="Sample wide shot panel"
-                        label="Wide shot"
-                        border="cyan"
-                        className="aspect-video w-full"
-                      />
-                      <StoryboardPanelFrame
-                        src="/assets/showcase/still-10.jpg"
-                        alt="Sample close-up panel"
-                        label="Close-up"
-                        className="aspect-video w-full"
-                        objectPosition="center top"
-                      />
-                    </div>
-                  </div>
-                </div>
-
-                <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-white/74">
-                  Workflow
-                </p>
+              <div className="px-4 sm:px-6">
+                <p className="text-center text-[11px] font-semibold uppercase tracking-[0.2em] text-white/60">How it works</p>
                 <WorkflowRail activeStep={0} />
-                <div className="mt-4 border border-[#ffffff]/15 bg-[#ffffff]/5 p-3">
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#ffffff]/80">
-                    Tip
-                  </p>
-                  <p className="mt-1.5 text-[11px] leading-relaxed text-white/74">
-                    Write the prompt like a show bible — who, where, and what changes each
-                    episode.
-                  </p>
-                </div>
-              </aside>
+              </div>
             </div>
           </div>
         ) : (
@@ -1111,33 +1006,6 @@ export default function StoryboardStudio({ apiKey }) {
                 <button
                   type="button"
                   disabled={!!busy}
-                  onClick={handleGenerateLibrary}
-                  className={`${btnGhost} flex-1 sm:flex-none`}
-                >
-                  {busy === "Generating library…" ? busy : "Generate library"}
-                  {busy !== "Generating library…" && (
-                    <CreditHint step="generateLibrary" ctx={estimateCtx} pricing={pricing} />
-                  )}
-                </button>
-                <button
-                  type="button"
-                  disabled={!!busy}
-                  onClick={handleGenerateShots}
-                  className={`${btnPrimary} flex-1 sm:flex-none`}
-                >
-                  {busy === "Generating shots…" ? busy : "Generate shots"}
-                  {busy !== "Generating shots…" && (
-                    <span className="text-[10px] font-semibold tabular-nums text-black/60">
-                      {
-                        estimateStoryboardCredits("generateShots", estimateCtx, pricing)
-                          .label
-                      }
-                    </span>
-                  )}
-                </button>
-                <button
-                  type="button"
-                  disabled={!!busy}
                   onClick={() => handleDeleteProject()}
                   className={`inline-flex min-h-11 flex-1 items-center justify-center rounded-xl border border-red-500/20 px-3 py-2 text-xs font-semibold uppercase tracking-[0.06em] text-red-300/80 transition-colors hover:bg-red-500/10 disabled:cursor-not-allowed disabled:opacity-40 sm:flex-none ${focusRing}`}
                 >
@@ -1149,9 +1017,207 @@ export default function StoryboardStudio({ apiKey }) {
             </header>
 
             <div className="custom-scrollbar min-h-0 flex-1 space-y-8 overflow-y-auto p-4 sm:p-5">
+              <section className={`flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between ${panelClass}`}>
+                <div>
+                  <h2 className="text-lg font-bold">{boardBusy ? "Working on it…" : nextStep.title}</h2>
+                  <p className="mt-1 text-[13px] text-white/70">
+                    {boardBusy ? "This page updates by itself." : nextStep.body}
+                  </p>
+                  <ProgressBar value={boardProgress} />
+                </div>
+                <button
+                  type="button"
+                  disabled={!!busy || boardBusy}
+                  onClick={nextStep.run}
+                  className={`${btnPrimary} min-h-12 shrink-0 px-8 text-sm normal-case`}
+                >
+                  {nextStep.label}
+                  {nextStep.step && (
+                    <span className="text-[11px] font-semibold tabular-nums text-black/60">
+                      {estimateStoryboardCredits(nextStep.step, estimateCtx, pricing).label}
+                    </span>
+                  )}
+                </button>
+              </section>
+
+              <section>
+                <SectionHeading
+                  title="Character library"
+                  description="Persistent identities for this series."
+                  meta={characters.length ? `${characters.length} chars` : null}
+                />
+                {showCharacterSkeleton ? (
+                  <CharacterCardSkeleton />
+                ) : characters.length === 0 ? (
+                  <p className={`border border-dashed border-[#ffffff]/20 px-4 py-8 text-center text-xs text-white/74 ${panelClass}`}>
+                    No characters yet. Make them under More options → Redo characters.
+                  </p>
+                ) : (
+                  <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+                    {characters.map((c) => (
+                      <div key={c.id} className={`overflow-hidden ${panelClass} ${cardHover}`}>
+                        <div className="relative aspect-[4/5] overflow-hidden bg-white/[0.03]">
+                          {c.image_url ? (
+                            <>
+                              <img
+                                src={c.image_url}
+                                alt={c.name || "Character"}
+                                className="h-full w-full scale-[1.02] object-cover transition-transform duration-300 motion-reduce:transition-none motion-reduce:scale-100"
+                              />
+                              <StoryboardMediaOverlays light />
+                            </>
+                          ) : (
+                            <div className="flex h-full items-center justify-center text-xs text-white/68">
+                              No image
+                            </div>
+                          )}
+                        </div>
+                        <div className="p-3">
+                          <p className="truncate text-sm font-semibold">{c.name}</p>
+                          {c.description && (
+                            <p className="mt-1 line-clamp-2 text-xs text-white/70">
+                              {c.description}
+                            </p>
+                          )}
+                          <button
+                            type="button"
+                            disabled={!!busy}
+                            onClick={() => handleRegenCharacter(c)}
+                            className={`mt-2 inline-flex min-h-10 cursor-pointer items-center gap-1.5 text-[11px] font-semibold text-[var(--color-primary,#bef264)]/80 transition-colors duration-200 hover:text-[var(--color-primary,#bef264)] disabled:cursor-not-allowed disabled:opacity-40 ${focusRing}`}
+                          >
+                            {busy === `Regenerating ${c.name}…` ? busy : "Regenerate →"}
+                            {busy !== `Regenerating ${c.name}…` && (
+                              <CreditHint
+                                step="regenCharacter"
+                                ctx={estimateCtx}
+                                pricing={pricing}
+                              />
+                            )}
+                          </button>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </section>
+
+              <section>
+                <SectionHeading
+                  title="Shots"
+                  description={
+                    shots.length
+                      ? `${shots.length} shot${shots.length === 1 ? "" : "s"}${
+                          shots.filter((s) => s.image_url).length
+                            ? ` · ${shots.filter((s) => s.image_url).length} with frames`
+                            : ""
+                        }`
+                      : "Frame grid for this project"
+                  }
+                />
+                {showShotSkeleton ? (
+                  <ShotCardSkeleton />
+                ) : shots.length === 0 ? (
+                  <p className={`border border-dashed border-[#ffffff]/20 px-4 py-10 text-center text-xs text-white/74 ${panelClass}`}>
+                    No shots yet. Press Generate shots above.
+                  </p>
+                ) : (
+                  <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                    {shots.map((shot) => (
+                      <article
+                        key={
+                          shot.id ||
+                          `${shot.episode_index}-${shot.scene_index}-${shot.shot_index}`
+                        }
+                        className={`overflow-hidden ${panelClass} ${cardHover}`}
+                      >
+                        <div className="relative aspect-video overflow-hidden bg-white/[0.03]">
+                          {shot.image_url ? (
+                            <>
+                              <img
+                                src={shot.image_url}
+                                alt={
+                                  shot.description
+                                    ? `Shot: ${shot.description.slice(0, 80)}`
+                                    : `Episode ${shot.episode_index} scene ${shot.scene_index} shot ${shot.shot_index}`
+                                }
+                                className="h-full w-full scale-[1.02] object-cover transition-transform duration-300 motion-reduce:transition-none motion-reduce:scale-100"
+                              />
+                              <StoryboardMediaOverlays light />
+                            </>
+                          ) : (
+                            <div className="flex h-full flex-col items-center justify-center gap-1 px-3 text-center text-xs text-white/65">
+                              <span>
+                                {isActiveStoryboardStatus(shot.status)
+                                  ? "Generating…"
+                                  : "Pending / no frame"}
+                              </span>
+                              {shot.progress != null && (
+                                <span className="tabular-nums text-[var(--color-primary,#bef264)]/70">
+                                  {shot.progress}%
+                                </span>
+                              )}
+                            </div>
+                          )}
+                        </div>
+                        <div className="p-3">
+                          <p className="text-[10px] uppercase tracking-wide tabular-nums text-white/70">
+                            Ep {shot.episode_index ?? "—"} · Sc {shot.scene_index ?? "—"} ·
+                            Shot {shot.shot_index ?? shot.id ?? "—"}
+                            {shot.camera ? ` · ${shot.camera}` : ""}
+                          </p>
+                          <p className="mt-1 line-clamp-3 text-xs leading-relaxed text-white/70">
+                            {shot.description || "No description"}
+                          </p>
+                          <ProgressBar value={shot.progress} />
+                          <div className="mt-2 flex items-center justify-between gap-2">
+                            <span
+                              className={`text-[10px] uppercase ${statusTone(shot.status)}`}
+                            >
+                              {shot.status}
+                            </span>
+                            {shot.id != null && (
+                              <button
+                                type="button"
+                                disabled={!!busy}
+                                onClick={() => handleRegenShot(shot)}
+                                className={`inline-flex min-h-10 cursor-pointer items-center gap-1.5 text-[11px] font-semibold text-[var(--color-primary,#bef264)]/80 transition-colors duration-200 hover:text-[var(--color-primary,#bef264)] disabled:cursor-not-allowed disabled:opacity-40 ${focusRing}`}
+                              >
+                                {busy === `Regenerating shot ${shot.id}…`
+                                  ? "Regenerating…"
+                                  : "Regenerate"}
+                                {busy !== `Regenerating shot ${shot.id}…` && (
+                                  <CreditHint
+                                    step="regenShot"
+                                    ctx={estimateCtx}
+                                    pricing={pricing}
+                                  />
+                                )}
+                              </button>
+                            )}
+                          </div>
+                        </div>
+                      </article>
+                    ))}
+                  </div>
+                )}
+              </section>
+
+              <details className="space-y-8">
+                <summary className="cursor-pointer text-[13px] font-semibold text-white/70 hover:text-white">
+                  More options
+                </summary>
+              <div className="flex flex-wrap gap-2">
+                <button type="button" disabled={!!busy} onClick={handleGenerateLibrary} className={btnGhost}>
+                  Redo characters <CreditHint step="generateLibrary" ctx={estimateCtx} pricing={pricing} />
+                </button>
+                <button type="button" disabled={!!busy} onClick={handleGenerateShots} className={btnGhost}>
+                  Redo shots <CreditHint step="generateShots" ctx={estimateCtx} pricing={pricing} />
+                </button>
+              </div>
+
               <section className="grid gap-3 lg:grid-cols-3">
                 <div className={`p-4 ${panelClass}`}>
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-white/70">
+                  <p className="text-[12px] font-semibold text-white/70">
                     Live progress
                   </p>
                   <label className="mt-3 flex min-h-11 items-center gap-2 text-xs text-white/60">
@@ -1172,7 +1238,7 @@ export default function StoryboardStudio({ apiKey }) {
                 </div>
 
                 <div className={`p-4 lg:col-span-2 ${panelClass}`}>
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-white/70">
+                  <p className="text-[12px] font-semibold text-white/70">
                     Optional webhook
                   </p>
                   <input
@@ -1384,9 +1450,14 @@ export default function StoryboardStudio({ apiKey }) {
                   className={`${fieldClass} mt-3 resize-y px-3 py-2 text-sm`}
                 />
 
+                {needsScene && (
+                  <p className="mt-2 text-xs text-amber-300">
+                    Episode {addShotEpisode} has no scene yet. Press Generate shots, or add a scene first.
+                  </p>
+                )}
                 <button
                   type="button"
-                  disabled={!!busy}
+                  disabled={!!busy || needsScene}
                   onClick={handleAdd}
                   className={`${btnPrimary} mt-3`}
                 >
@@ -1408,171 +1479,7 @@ export default function StoryboardStudio({ apiKey }) {
                   )}
                 </button>
               </section>
-
-              <section>
-                <SectionHeading
-                  title="Character library"
-                  description="Persistent identities for this series."
-                  meta={characters.length ? `${characters.length} chars` : null}
-                />
-                {showCharacterSkeleton ? (
-                  <CharacterCardSkeleton />
-                ) : characters.length === 0 ? (
-                  <p className={`border border-dashed border-[#ffffff]/20 px-4 py-8 text-center text-xs text-white/74 ${panelClass}`}>
-                    No characters yet — run{" "}
-                    <strong className="text-[#bef264]/90">Generate library</strong>.
-                  </p>
-                ) : (
-                  <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-                    {characters.map((c) => (
-                      <div key={c.id} className={`overflow-hidden ${panelClass} ${cardHover}`}>
-                        <div className="relative aspect-[4/5] overflow-hidden bg-white/[0.03]">
-                          {c.image_url ? (
-                            <>
-                              <img
-                                src={c.image_url}
-                                alt={c.name || "Character"}
-                                className="h-full w-full scale-[1.02] object-cover transition-transform duration-300 motion-reduce:transition-none motion-reduce:scale-100"
-                              />
-                              <StoryboardMediaOverlays light />
-                            </>
-                          ) : (
-                            <div className="flex h-full items-center justify-center text-xs text-white/68">
-                              No image
-                            </div>
-                          )}
-                        </div>
-                        <div className="p-3">
-                          <p className="truncate text-sm font-semibold">{c.name}</p>
-                          {c.description && (
-                            <p className="mt-1 line-clamp-2 text-xs text-white/70">
-                              {c.description}
-                            </p>
-                          )}
-                          <button
-                            type="button"
-                            disabled={!!busy}
-                            onClick={() => handleRegenCharacter(c)}
-                            className={`mt-2 inline-flex min-h-10 cursor-pointer items-center gap-1.5 text-[11px] font-semibold text-[var(--color-primary,#bef264)]/80 transition-colors duration-200 hover:text-[var(--color-primary,#bef264)] disabled:cursor-not-allowed disabled:opacity-40 ${focusRing}`}
-                          >
-                            {busy === `Regenerating ${c.name}…` ? busy : "Regenerate →"}
-                            {busy !== `Regenerating ${c.name}…` && (
-                              <CreditHint
-                                step="regenCharacter"
-                                ctx={estimateCtx}
-                                pricing={pricing}
-                              />
-                            )}
-                          </button>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </section>
-
-              <section>
-                <SectionHeading
-                  title="Shots"
-                  description={
-                    shots.length
-                      ? `${shots.length} shot${shots.length === 1 ? "" : "s"}${
-                          shots.filter((s) => s.image_url).length
-                            ? ` · ${shots.filter((s) => s.image_url).length} with frames`
-                            : ""
-                        }`
-                      : "Frame grid for this project"
-                  }
-                />
-                {showShotSkeleton ? (
-                  <ShotCardSkeleton />
-                ) : shots.length === 0 ? (
-                  <p className={`border border-dashed border-[#ffffff]/20 px-4 py-10 text-center text-xs text-white/74 ${panelClass}`}>
-                    No shots yet — run{" "}
-                    <strong className="text-[#bef264]/90">Generate shots</strong> after the
-                    library is ready.
-                  </p>
-                ) : (
-                  <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                    {shots.map((shot) => (
-                      <article
-                        key={
-                          shot.id ||
-                          `${shot.episode_index}-${shot.scene_index}-${shot.shot_index}`
-                        }
-                        className={`overflow-hidden ${panelClass} ${cardHover}`}
-                      >
-                        <div className="relative aspect-video overflow-hidden bg-white/[0.03]">
-                          {shot.image_url ? (
-                            <>
-                              <img
-                                src={shot.image_url}
-                                alt={
-                                  shot.description
-                                    ? `Shot: ${shot.description.slice(0, 80)}`
-                                    : `Episode ${shot.episode_index} scene ${shot.scene_index} shot ${shot.shot_index}`
-                                }
-                                className="h-full w-full scale-[1.02] object-cover transition-transform duration-300 motion-reduce:transition-none motion-reduce:scale-100"
-                              />
-                              <StoryboardMediaOverlays light />
-                            </>
-                          ) : (
-                            <div className="flex h-full flex-col items-center justify-center gap-1 px-3 text-center text-xs text-white/65">
-                              <span>
-                                {isActiveStoryboardStatus(shot.status)
-                                  ? "Generating…"
-                                  : "Pending / no frame"}
-                              </span>
-                              {shot.progress != null && (
-                                <span className="tabular-nums text-[var(--color-primary,#bef264)]/70">
-                                  {shot.progress}%
-                                </span>
-                              )}
-                            </div>
-                          )}
-                        </div>
-                        <div className="p-3">
-                          <p className="text-[10px] uppercase tracking-wide tabular-nums text-white/70">
-                            Ep {shot.episode_index ?? "—"} · Sc {shot.scene_index ?? "—"} ·
-                            Shot {shot.shot_index ?? shot.id ?? "—"}
-                            {shot.camera ? ` · ${shot.camera}` : ""}
-                          </p>
-                          <p className="mt-1 line-clamp-3 text-xs leading-relaxed text-white/70">
-                            {shot.description || "No description"}
-                          </p>
-                          <ProgressBar value={shot.progress} />
-                          <div className="mt-2 flex items-center justify-between gap-2">
-                            <span
-                              className={`text-[10px] uppercase ${statusTone(shot.status)}`}
-                            >
-                              {shot.status}
-                            </span>
-                            {shot.id != null && (
-                              <button
-                                type="button"
-                                disabled={!!busy}
-                                onClick={() => handleRegenShot(shot)}
-                                className={`inline-flex min-h-10 cursor-pointer items-center gap-1.5 text-[11px] font-semibold text-[var(--color-primary,#bef264)]/80 transition-colors duration-200 hover:text-[var(--color-primary,#bef264)] disabled:cursor-not-allowed disabled:opacity-40 ${focusRing}`}
-                              >
-                                {busy === `Regenerating shot ${shot.id}…`
-                                  ? "Regenerating…"
-                                  : "Regenerate"}
-                                {busy !== `Regenerating shot ${shot.id}…` && (
-                                  <CreditHint
-                                    step="regenShot"
-                                    ctx={estimateCtx}
-                                    pricing={pricing}
-                                  />
-                                )}
-                              </button>
-                            )}
-                          </div>
-                        </div>
-                      </article>
-                    ))}
-                  </div>
-                )}
-              </section>
+              </details>
             </div>
           </div>
         )}

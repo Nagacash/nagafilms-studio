@@ -12,7 +12,7 @@ const V1_URL = typeof window !== 'undefined' ? '/api/v1' : 'https://api.muapi.ai
 export function isActiveStoryboardStatus(status) {
   const s = String(status || '').toLowerCase();
   if (!s) return false;
-  if (/(fail|error|cancel|complete|ready|succeed|done|idle|draft)/.test(s)) {
+  if (/(fail|error|cancel|complete|ready|succeed|done|idle|draft|generated|created)/.test(s)) {
     return false;
   }
   return /(process|generat|queue|pending|runn|progress|start|creat|wait)/.test(s);
@@ -199,7 +199,8 @@ export async function getStoryboardPdfStatus(apiKey, id) {
 }
 
 export async function getStoryboardShots(apiKey, id) {
-  const data = await storyboardFetch(`/storyboard-projects/${id}/shots`, apiKey);
+  const res = await storyboardFetch(`/storyboard-projects/${id}/shots`, apiKey);
+  const data = res?.data ?? res;
   if (Array.isArray(data)) return data;
   if (Array.isArray(data?.shots)) return data.shots;
   if (Array.isArray(data?.items)) return data.items;
@@ -207,7 +208,8 @@ export async function getStoryboardShots(apiKey, id) {
 }
 
 export async function getStoryboardLibrary(apiKey, id) {
-  return storyboardFetch(`/storyboard-projects/${id}/library`, apiKey);
+  const res = await storyboardFetch(`/storyboard-projects/${id}/library`, apiKey);
+  return res?.data ?? res;
 }
 
 export async function addStoryboardEpisode(apiKey, payload) {
@@ -340,8 +342,8 @@ export function flattenStoryboardShots(projectOrShots) {
         shots.push(
           normalizeShot({
             ...shot,
-            episode_index: ep.episode_index ?? ep.index ?? ep.number,
-            scene_index: scene.scene_index ?? scene.index ?? scene.number,
+            episode_index: ep.episode_index ?? ep.index ?? ep.number ?? ep.episode_number,
+            scene_index: scene.scene_index ?? scene.index ?? scene.number ?? scene.scene_number,
             episode_title: ep.title || ep.name,
             scene_title: scene.title || scene.name || scene.location,
           }),
@@ -410,7 +412,7 @@ export function extractEpisodes(project) {
   if (!Array.isArray(episodes)) return [];
   return episodes.map((ep, i) => ({
     id: ep.id ?? ep.episode_id,
-    index: ep.episode_index ?? ep.index ?? ep.number ?? i + 1,
+    index: ep.episode_index ?? ep.index ?? ep.number ?? ep.episode_number ?? i + 1,
     title: ep.title || ep.name || `Episode ${i + 1}`,
     sceneCount: Array.isArray(ep.scenes) ? ep.scenes.length : 0,
     raw: ep,
