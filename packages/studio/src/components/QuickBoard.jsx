@@ -298,6 +298,7 @@ export default function QuickBoard({ apiKey, onOpen }) {
               ))}
               <select value={ratio} onChange={(e) => setRatio(e.target.value)} aria-label="Frame shape" className="rounded-lg border border-white/10 bg-[#111] px-2 py-1.5 text-[13px]">
                 <option value="16:9">16:9 wide</option>
+                <option value="21:9">21:9 cinema</option>
                 <option value="9:16">9:16 tall</option>
                 <option value="1:1">1:1 square</option>
               </select>

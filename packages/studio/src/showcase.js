@@ -29,7 +29,7 @@ export const SHOWCASE_CLIPS = [
 ];
 
 const FILM = "Photorealistic feature film still, 35mm, film grain, natural skin, no text.";
-const film = (n, caption, scene) => ({ id: `f${n}`, type: "image", src: `${B}/film-0${n}.jpg`, caption, prompt: `${scene} ${FILM}` });
+const film = (n, caption, scene) => ({ id: `f${n}`, type: "image", src: `${B}/film-${String(n).padStart(2, "0")}.jpg`, caption, prompt: `${scene} ${FILM}` });
 
 export const FILM_STILLS = [
   film(1, "Opening night", "A young chef in a mustard apron rolls up the shutter of a tiny noodle bar on a rainy night, warm lantern light on wet cobblestones."),
@@ -41,4 +41,6 @@ export const FILM_STILLS = [
   film(7, "Night crossing", "A man under a clear umbrella crosses a rain-soaked street at night, magenta and cyan reflections, neo-noir."),
   film(9, "Night shift", "A friendly young chef in a white jacket and headband smiles at the camera in a warm, busy noodle bar."),
   film(8, "The lighthouse", "A grandfather and child in yellow raincoats by a lighthouse at stormy dusk, waves breaking, golden light on the horizon."),
+  film(10, "Storm warning", "Aerial wide shot of a tall stone lighthouse in a black storm sea, a keeper in a yellow raincoat beside the lit lamp, lightning on the horizon."),
+  film(11, "Lighting the lamp", "A lighthouse keeper in her sixties with silver braids and a yellow raincoat lights the great glass lamp while lightning strikes over the sea."),
 ];
