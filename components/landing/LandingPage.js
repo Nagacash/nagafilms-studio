@@ -158,6 +158,20 @@ export default function LandingPage({ lang = 'en' }) {
       </section>
 
       {/* how it works */}
+      <section className="relative z-10 border-t border-white/[0.06] py-16">
+        <div className="mx-auto max-w-6xl px-6">
+          <video
+            className="rise-scroll aspect-video w-full rounded-2xl border border-white/10 bg-black"
+            src="/video/promo.mp4"
+            poster="/video/promo.jpg"
+            aria-label="Naga Films Studio"
+            controls
+            playsInline
+            preload="none"
+          />
+        </div>
+      </section>
+
       <section id="how-it-works" className="relative z-10 border-t border-white/[0.06] py-24">
         <div className="mx-auto max-w-6xl px-6">
           <p className={EYEBROW}>{t.onboarding.eyebrow}</p>

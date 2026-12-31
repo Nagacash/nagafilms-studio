@@ -201,3 +201,17 @@ body {
 @keyframes hero-scroll {
   to { transform: translateY(12%) scale(1.18); }
 }
+
+/* Landing promo: the player grows into place as it scrolls into view. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .rise-scroll {
+      animation: rise-scroll linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 45%;
+    }
+  }
+}
+@keyframes rise-scroll {
+  from { transform: translateY(3rem) scale(0.82); opacity: 0.35; }
+}
