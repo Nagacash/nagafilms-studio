@@ -261,8 +261,17 @@ export async function processLipSync(apiKey, params) {
     return submitAndPoll(endpoint, payload, apiKey, params.onRequestId, 900);
 }
 
+// iPhone photos are HEIC, which most browsers cannot display (and models may not
+// read), so they are turned into JPEG before upload. The decoder loads only then.
+async function heicToJpeg(file) {
+    if (!/\.hei[cf]$/i.test(file.name) && !/^image\/hei[cf]/.test(file.type)) return file;
+    const { heicTo } = await import('heic-to');
+    const jpeg = await heicTo({ blob: file, type: 'image/jpeg', quality: 0.9 });
+    return new File([jpeg], file.name.replace(/\.hei[cf]$/i, '') + '.jpg', { type: 'image/jpeg' });
+}
+
 export async function uploadFile(apiKey, original, onProgress) {
-    const file = await shrinkVideo(original);
+    const file = await shrinkVideo(await heicToJpeg(original));
     return new Promise((resolve, reject) => {
         const url = `${V1_URL}/upload_file`;
         const formData = new FormData();
