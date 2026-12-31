@@ -1214,7 +1214,7 @@ export default function ImageStudio({
                 <AiGeneratedMark className="absolute top-2 left-2 z-10" />
                 {canSelect && (
                   <label
-                    className="absolute bottom-3 left-3 z-10 flex items-center gap-2 rounded-md bg-black/70 px-2 py-1 text-[11px] text-white/80 backdrop-blur-md border border-white/10 cursor-pointer"
+                    className="absolute top-9 left-2 z-10 flex items-center gap-2 rounded-md bg-black/70 px-2 py-1 text-[11px] text-white/80 backdrop-blur-md border border-white/10 cursor-pointer"
                     onClick={(e) => e.stopPropagation()}
                   >
                     <input
