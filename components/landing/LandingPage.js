@@ -338,28 +338,31 @@ export default function LandingPage({ lang = 'en' }) {
             <h2 className="mt-3 text-2xl font-bold tracking-tight md:text-3xl">{t.showcase.title}</h2>
             <p className="mt-4 max-w-lg text-[15px] leading-relaxed text-white/45">{t.showcase.body}</p>
 
-            <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-              {SHOWCASE_CLIPS.map((clip) => {
-                const copy = t.showcase.clips[clip.id] || { title: clip.title, caption: clip.caption };
-                return (
-                  <article key={clip.id} className="overflow-hidden border border-white/10 bg-[#080808]">
-                    <LandingShowcaseClip src={clip.src} poster={clip.poster} className="aspect-video w-full object-cover" />
-                    <div className="border-t border-white/[0.06] p-4">
-                      <h3 className="text-[14px] font-bold tracking-tight">{copy.title}</h3>
-                      <p className="mt-1 text-[12px] leading-relaxed text-white/40">{copy.caption}</p>
-                      {clip.studioHref && (
-                        <Link
-                          href={clip.studioHref}
-                          className="mt-3 inline-flex text-[11px] font-semibold uppercase tracking-[0.08em] text-[#bef264]/80 hover:text-[#bef264]"
-                        >
-                          {t.showcase.cta}
-                        </Link>
-                      )}
-                    </div>
-                  </article>
-                );
-              })}
-            </div>
+            {/* featured clips get a wider row of their own, so the grid below stays even */}
+            {[true, false].map((featured) => (
+              <div key={String(featured)} className={featured ? 'mt-12 grid gap-8 md:grid-cols-2' : 'mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-3'}>
+                {SHOWCASE_CLIPS.filter((clip) => !!clip.featured === featured).map((clip) => {
+                  const copy = t.showcase.clips[clip.id] || { title: clip.title, caption: clip.caption };
+                  return (
+                    <article key={clip.id} className="overflow-hidden border border-white/10 bg-[#080808]">
+                      <LandingShowcaseClip src={clip.src} poster={clip.poster} className="aspect-video w-full object-cover" />
+                      <div className="border-t border-white/[0.06] p-4">
+                        <h3 className="text-[14px] font-bold tracking-tight">{copy.title}</h3>
+                        <p className="mt-1 text-[12px] leading-relaxed text-white/40">{copy.caption}</p>
+                        {clip.studioHref && (
+                          <Link
+                            href={clip.studioHref}
+                            className="mt-3 inline-flex text-[11px] font-semibold uppercase tracking-[0.08em] text-[#bef264]/80 hover:text-[#bef264]"
+                          >
+                            {t.showcase.cta}
+                          </Link>
+                        )}
+                      </div>
+                    </article>
+                  );
+                })}
+              </div>
+            ))}
           </div>
         </section>
       )}
