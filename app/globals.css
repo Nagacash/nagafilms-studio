@@ -187,3 +187,17 @@ body {
   /* Fade the edges so the colour never ends in a hard line. */
   mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent);
 }
+
+/* Landing hero: the clip drifts and zooms as you scroll away. Browsers without scroll timelines show it still. */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-scroll {
+      animation: hero-scroll linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 100svh;
+    }
+  }
+}
+@keyframes hero-scroll {
+  to { transform: translateY(12%) scale(1.18); }
+}

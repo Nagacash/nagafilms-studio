@@ -110,7 +110,7 @@ export default function LandingPage({ lang = 'en' }) {
 
       {/* hero — full-bleed animated portrait */}
       <section className="relative z-10 flex min-h-[100svh] flex-col justify-end overflow-hidden">
-        <LandingHeroVideo className="absolute inset-0 h-full w-full scale-[1.04] object-cover object-[center_20%]" />
+        <LandingHeroVideo className="hero-scroll absolute inset-0 h-full w-full scale-[1.04] object-cover object-[center_20%]" />
         <NeonMediaOverlays />
 
         <div className="relative z-10 mx-auto w-full max-w-6xl px-6 pb-16 pt-32 md:pb-20 md:pt-40">
