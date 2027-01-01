@@ -24,8 +24,8 @@ const OPTIONS = {
   ],
   video: [
     { label: "Original", note: "Clip as generated", factor: null },
-    { label: "2×", note: "Upscaled", factor: 2 },
-    { label: "4×", note: "Upscaled", factor: 4 },
+    { label: "1080p", note: "Upscaled", factor: 2 },
+    { label: "4K", note: "Upscaled", factor: 4 },
   ],
 };
 
@@ -64,7 +64,7 @@ export default function DownloadMenu({ url, filename, kind = "image", className 
       // Videos can take minutes. A job already paid for is resumed, not charged again.
       const done = await upscale({ kind, url, factor: opt.factor }, { fetch: (...a) => fetch(...a), sleep, storage: localStorage });
       const ext = kind === "video" ? "mp4" : "jpg";
-      await saveUrl(done.url, `${filename}-${opt.label.toLowerCase().replace("×", "x")}.${ext}`);
+      await saveUrl(done.url, `${filename}-${opt.label.toLowerCase()}.${ext}`);
       done.forget();
       setOpen(false);
     } catch (err) {

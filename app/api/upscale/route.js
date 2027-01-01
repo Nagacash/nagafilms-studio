@@ -12,16 +12,11 @@ import {
   isPredictionDone,
 } from '@/lib/muapi-server';
 import { clientKey, rateLimit, tooMany } from '@/lib/rate-limit';
+import { upscaleJob } from '@/lib/upscale-models';
 
 export const maxDuration = 60;
 
 // Download-only upscales. Charges credits, writes no generation row, so nothing lands in history.
-const KINDS = {
-  // ai-image-upscaler takes no factor: it returns a fixed 4x result. Its MuAPI endpoint is ai-image-upscale.
-  image: { model: 'ai-image-upscaler', endpoint: 'ai-image-upscale', field: 'image_url' },
-  video: { model: 'topaz-video-upscale', field: 'video_url' },
-};
-
 const startSchema = z.object({
   kind: z.enum(['image', 'video']).default('image'),
   url: z.string().url().max(2048).startsWith('https://'),
@@ -99,11 +94,11 @@ export async function POST(req) {
     return NextResponse.json({ error: 'Invalid request' }, { status: 400 });
   }
   const { kind, url, factor } = parsed.data;
-  const { model, endpoint = model, field } = KINDS[kind];
+  const { model, endpoint, params } = upscaleJob(kind, url, factor);
 
   let cost;
   try {
-    cost = await estimateModelCredits(model, { [field]: url, upscale_factor: factor });
+    cost = await estimateModelCredits(model, params);
   } catch (err) {
     if (err instanceof PriceUnavailableError) return NextResponse.json({ error: err.message, code: err.code }, { status: 503 });
     throw err;
@@ -117,7 +112,7 @@ export async function POST(req) {
     const { requestId } = await submitImageGeneration({
       model,
       prompt: 'upscale',
-      params: kind === 'video' ? { endpoint, [field]: url, upscale_factor: factor } : { endpoint, [field]: url },
+      params: { endpoint, ...params },
     });
     // Return at once with a token. The browser polls GET, so no request
     // holds a serverless function past its time limit.
