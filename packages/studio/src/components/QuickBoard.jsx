@@ -109,7 +109,7 @@ export default function QuickBoard({ apiKey, onOpen }) {
 
   function promptFor(i, hasReference) {
     if (!hasReference) return `${CAMERA[i]}. ${sceneText(i)} No text or lettering.`;
-    return `Make a NEW shot from the same film, clearly different from the reference image in camera distance, angle and pose. ${CAMERA[i]}. Keep only the same people, outfits, place and lighting. Story: ${sceneText(i)} No text or lettering.`;
+    return `Make a NEW shot from the same film, clearly different from the reference image in camera distance, angle and pose. ${CAMERA[i]}. Keep only the same people, outfits, place and lighting. Every face must be exactly the person in the reference: same face shape, age, skin, hair, beard colour and earrings. Light faces clearly, never in deep shadow. Story: ${sceneText(i)} No text or lettering.`;
   }
 
   // Without uploaded references, one clear character picture is made first and
