@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { pollUpscale } from "../upscale-poll.js";
+import { upscale } from "../upscale-poll.js";
 
 export async function saveUrl(url, filename) {
   const response = await fetch(url);
@@ -61,18 +61,11 @@ export default function DownloadMenu({ url, filename, kind = "image", className 
     }
     setBusy(opt.label);
     try {
-      const res = await fetch("/api/upscale", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        credentials: "include",
-        body: JSON.stringify({ kind, url, factor: opt.factor }),
-      });
-      let data = await res.json().catch(() => ({}));
-      if (!res.ok && res.status !== 202) throw new Error(data.error || `Upscale failed (${res.status})`);
-      // Videos can take minutes: poll the signed token until the file is ready.
-      data = { url: await pollUpscale(data, { fetch: (...a) => fetch(...a), sleep }) };
+      // Videos can take minutes. A job already paid for is resumed, not charged again.
+      const done = await upscale({ kind, url, factor: opt.factor }, { fetch: (...a) => fetch(...a), sleep, storage: localStorage });
       const ext = kind === "video" ? "mp4" : "jpg";
-      await saveUrl(data.url, `${filename}-${opt.label.toLowerCase().replace("×", "x")}.${ext}`);
+      await saveUrl(done.url, `${filename}-${opt.label.toLowerCase().replace("×", "x")}.${ext}`);
+      done.forget();
       setOpen(false);
     } catch (err) {
       setError(err.message);
